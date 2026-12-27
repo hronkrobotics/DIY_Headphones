@@ -1,0 +1,49 @@
+{
+ "title": "The rail in its pocket",
+ "text": "We let the end of a rail lie loose in its pocket with the real small gaps and bent it as far as when putting it on. The pocket walls used 49 % of their strength, and the gaps let each cup wobble by about 2 mm.",
+ "peak": 0.639,
+ "parts": {
+  "shoulder_R": {
+   "use": 0.487,
+   "at": [
+    67.1,
+    12.0,
+    123.4
+   ],
+   "MPa": {
+    "along": 11.9,
+    "across": 9.6,
+    "shear": 13.3
+   },
+   "moves": 0.26
+  },
+  "cover_R": {
+   "use": 0.349,
+   "at": [
+    67.1,
+    12.0,
+    123.4
+   ],
+   "MPa": {
+    "along": 32.3,
+    "across": -6.8,
+    "shear": 0.8
+   },
+   "moves": 0.41
+  },
+  "rail_front": {
+   "use": 0.639,
+   "at": [
+    29.8,
+    20.3,
+    136.5
+   ],
+   "MPa": {
+    "along": 59.0,
+    "across": -16.1,
+    "shear": 2.8
+   },
+   "moves": 2.1
+  }
+ }
+}

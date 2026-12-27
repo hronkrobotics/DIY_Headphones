@@ -1,0 +1,17 @@
+.venv/
+.venv-blender/
+.venv-fea/
+__pycache__/
+.claude/
+# made again by cad/all.sh, only needed for the pictures
+cad/out/cache/
+cad/out/fea/
+cad/out/frames/
+cad/out/log/
+cad/out/tex/
+cad/out/*.npz
+cad/out/*.png
+cad/out/t_*
+cad/out/step/headphones.step
+__tracked_surface.stl
+.wrangler/

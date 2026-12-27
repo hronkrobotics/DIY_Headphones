@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>if (location.hostname === "hronkrobotics.github.io") location.replace("https://rook.hronk.ca/" + location.pathname.split("/").slice(2).join("/") + location.hash)</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sound: ROOK headphones</title>
+    <meta name="description" content="How to measure and tune the sound of the headphones." />
+    <meta property="og:title" content="Sound: ROOK headphones" />
+    <meta property="og:description" content="How to measure and tune the sound of the headphones." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rook.hronk.ca/sound" />
+    <meta property="og:image" content="https://rook.hronk.ca/img/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://rook.hronk.ca/sound" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="site-header"><div class="inner"><a class="brand" href="./" aria-label="ROOK, start page"><svg viewBox="-1.2 -1.2 36.8 17.3" role="img" aria-label="ROOK"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M12.2 3.1A4.9 3.1 0 0 1 22 3.1"/><g stroke="#d9571c"><rect x="9" y="4.85" width="6.4" height="10" rx="3.2"/><rect x="18.8" y="4.85" width="6.4" height="10" rx="3.2"/></g><path stroke="currentColor" d="M0 14.85V4.85H3a2.6 2.6 0 0 1 0 5.2H0M3 10.05 5.6 14.85M28.6 4.85V14.85M34.2 4.85 28.6 10.65M30.6 8.65 34.4 14.85"/></g></svg></a><nav class="site-nav" aria-label="Site"><a href="build.html">Build</a><a href="parts.html">Parts</a><a href="wiring.html">Wiring</a><a href="sound.html" aria-current="page">Sound</a><a href="strength.html">Strength</a><a href="fits.html">Fits</a><a href="https://github.com/hronkrobotics/DIY_Headphones">GitHub</a></nav></div></header>
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Guides"><ul><li><a href="build.html">Build</a></li><li><a href="parts.html">Parts</a></li><li><a href="wiring.html">Wiring</a></li><li><a href="sound.html" aria-current="page">Sound</a></li><li><a href="strength.html">Strength</a></li><li><a href="fits.html">Fits</a></li></ul></nav>
+      <main id="main"><article class="prose">
+<h1>Sound</h1>
+<p>The goal: left and right alike, clean bass, no harsh peak. Then an equaliser does the rest. Change <strong>one thing at a time</strong> and measure it five times, taking the headphones off and on again each time. A difference smaller than the spread of those five is not real.</p>
+<h2 id="what-you-need">What you need <a class="anchor" href="#what-you-need" aria-label="Link to this part">#</a></h2>
+<ul>
+<li>A USB measurement microphone, for example miniDSP UMIK-1, and the free program <a href="https://www.roomeqwizard.com/">REW</a>.</li>
+<li>The printed <code>test_plate</code>. It stands in for the side of a head: headphone on one side, microphone in the other. Good for bass and for comparing, <strong>not</strong> for judging treble.</li>
+<li>For the final equaliser, an ear simulator with a rubber ear. Without one, tune by ear against headphones you know.</li>
+</ul>
+<p>Do tests 1 to 6 with the drivers wired to a normal headphone jack. Then a problem in the electronics cannot confuse you.</p>
+<h2 id="the-tests">The tests <a class="anchor" href="#the-tests" aria-label="Link to this part">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Change</th>
+<th>Good if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Are the two drivers alike?</td>
+<td>swap them in the same baffle</td>
+<td>within 2 dB from 100 Hz to 5 kHz. If not, buy better drivers first.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Is the cup airtight?</td>
+<td>tape over the hinge slot, buttons and seams</td>
+<td>the tape changes nothing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Does the cushion seal?</td>
+<td>normal, then with glasses</td>
+<td>glasses cost less than 6 dB of bass</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Felt on the vent hole?</td>
+<td>one layer, two layers, closed with tape</td>
+<td>most even bass, no hump at 100 to 300 Hz</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Wool in the cup?</td>
+<td>0, 1, 2 g of polyester fill</td>
+<td>smoothest from 200 Hz to 2 kHz</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Harsh treble?</td>
+<td>0, 1, 2 felt rings in front of the driver edge</td>
+<td>the peak between 3 and 9 kHz gets lower, voices stay clear</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Distortion</td>
+<td>85 dB, then 95 dB</td>
+<td>below 1 % above 100 Hz, below 3 % at 50 Hz</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Do the electronics add anything?</td>
+<td>headphone jack, then the full chain</td>
+<td>same curve within 0.5 dB, no hiss in a quiet room</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Better than the headphones you have now?</td>
+<td>same songs, same loudness within 0.5 dB, a friend switches</td>
+<td>you pick yours in at least 12 of 16 blind tries</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write the results in <a href="https://github.com/hronkrobotics/DIY_Headphones/blob/main/acoustics/log.csv">acoustics/log.csv</a>.</p>
+<h2 id="what-to-expect">What to expect <a class="anchor" href="#what-to-expect" aria-label="Link to this part">#</a></h2>
+<p><a class="full" href="img/bass.png" title="Open in full size"><img src="img/bass.png" alt="Calculated bass with a good seal, a leak, an open vent and a smaller cup" width="1680" height="900" loading="lazy" /></a></p>
+<p>A leaking cushion costs far more bass than anything else, so fix the seal first. An open vent gives more bass but a hole near 170 Hz. Felt closes that hole.</p>
+<h2 id="the-equaliser">The equaliser <a class="anchor" href="#the-equaliser" aria-label="Link to this part">#</a></h2>
+<p>Export the average of your measurements from REW as text, then:</p>
+<pre><code>python acoustics/fit_eq.py right_ear.txt
+</code></pre>
+<p>It writes nine filters. Put them into Equalizer APO on Windows or any parametric equaliser on your phone. The seller says the Bluetooth board has its own equaliser that you set over USB-C from a PC. If that works, use it: then the sound is right with every phone.</p>
+
+      </article><nav class="next" aria-label="Next guide"><a href="wiring.html">← Wiring</a><a href="strength.html">Strength →</a></nav></main>
+      <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#the-tests">The tests</a></li><li><a href="#what-to-expect">What to expect</a></li><li><a href="#the-equaliser">The equaliser</a></li></ul></nav>
+    </div>
+    <footer class="site-footer"><div class="container inner"><p>ROOK is open source under the MIT license. Print it, change it, share it.</p><p><a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files</a></p></div></footer>
+    <script type="module" src="js/guide.js"></script>
+  </body>
+</html>

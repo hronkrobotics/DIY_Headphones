@@ -1,0 +1,49 @@
+{
+ "title": "Something heavy on top in a bag",
+ "text": "We laid 30 kg on one cup resting on its cushion. The plate sinks 1.1 mm and the most loaded spot uses 54 % of its strength.",
+ "peak": 0.539,
+ "parts": {
+  "face_R": {
+   "use": 0.539,
+   "at": [
+    108.5,
+    3.3,
+    -18.9
+   ],
+   "MPa": {
+    "along": 19.9,
+    "across": 0.0,
+    "shear": 0.0
+   },
+   "moves": 1.05
+  },
+  "shell_R": {
+   "use": 0.397,
+   "at": [
+    99.2,
+    36.1,
+    -12.1
+   ],
+   "MPa": {
+    "along": 6.5,
+    "across": 9.4,
+    "shear": 5.6
+   },
+   "moves": 0.83
+  },
+  "baffle_R": {
+   "use": 0.227,
+   "at": [
+    67.9,
+    -19.3,
+    34.4
+   ],
+   "MPa": {
+    "along": 3.2,
+    "across": 6.7,
+    "shear": 1.4
+   },
+   "moves": 0.03
+  }
+ }
+}

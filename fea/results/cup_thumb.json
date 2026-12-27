@@ -1,0 +1,35 @@
+{
+ "title": "A firm thumb on the outer plate",
+ "text": "We pressed with 5 kg in the middle of the outer plate. It moves 0.3 mm and uses 19 % of its strength.",
+ "peak": 0.192,
+ "parts": {
+  "face_R": {
+   "use": 0.192,
+   "at": [
+    108.5,
+    3.3,
+    -18.9
+   ],
+   "MPa": {
+    "along": 7.1,
+    "across": 0.0,
+    "shear": 0.0
+   },
+   "moves": 0.27
+  },
+  "shell_R": {
+   "use": 0.069,
+   "at": [
+    106.1,
+    26.3,
+    -3.4
+   ],
+   "MPa": {
+    "along": 1.3,
+    "across": 1.9,
+    "shear": 0.6
+   },
+   "moves": 0.14
+  }
+ }
+}

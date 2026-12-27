@@ -1,0 +1,63 @@
+{
+ "title": "Twisting one cup",
+ "text": "We grabbed one cup and turned it to the front. The band is very willing to twist: the cup moves 42 mm with only 7 N before the plastic gets near its limit.",
+ "peak": 0.973,
+ "parts": {
+  "shoulder_R": {
+   "use": 0.657,
+   "at": [
+    68.1,
+    -12.0,
+    122.8
+   ],
+   "MPa": {
+    "along": 48.6,
+    "across": 0.0,
+    "shear": 3.4
+   },
+   "moves": 20.63
+  },
+  "cover_R": {
+   "use": 0.804,
+   "at": [
+    65.6,
+    12.0,
+    124.3
+   ],
+   "MPa": {
+    "along": 20.3,
+    "across": -21.2,
+    "shear": 19.7
+   },
+   "moves": 7.39
+  },
+  "rail_front": {
+   "use": 0.973,
+   "at": [
+    66.9,
+    21.0,
+    126.6
+   ],
+   "MPa": {
+    "along": 80.8,
+    "across": 13.9,
+    "shear": 1.1
+   },
+   "moves": 7.28
+  },
+  "rail_back": {
+   "use": 0.789,
+   "at": [
+    7.9,
+    -21.7,
+    137.9
+   ],
+   "MPa": {
+    "along": 103.7,
+    "across": 17.7,
+    "shear": 1.5
+   },
+   "moves": 9.14
+  }
+ }
+}

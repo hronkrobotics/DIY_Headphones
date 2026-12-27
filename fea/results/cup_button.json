@@ -1,0 +1,35 @@
+{
+ "title": "Pressing the buttons hard",
+ "text": "We pushed a button with 3 kg and the power switch with 4 kg. The wall moves at most 0.1 mm and uses 20 % of its strength.",
+ "peak": 0.195,
+ "parts": {
+  "shell_L": {
+   "use": 0.195,
+   "at": [
+    -71.0,
+    -3.0,
+    -51.5
+   ],
+   "MPa": {
+    "along": 3.6,
+    "across": 5.9,
+    "shear": 1.0
+   },
+   "moves": 0.07
+  },
+  "face_L": {
+   "use": 0.048,
+   "at": [
+    -106.1,
+    0.8,
+    -41.2
+   ],
+   "MPa": {
+    "along": 1.1,
+    "across": 1.4,
+    "shear": 0.3
+   },
+   "moves": 0.01
+  }
+ }
+}

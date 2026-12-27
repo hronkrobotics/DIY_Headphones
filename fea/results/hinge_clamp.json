@@ -1,0 +1,77 @@
+{
+ "title": "Hinge screws tightened",
+ "text": "The two screws of the hinge press the halves onto the ball with about 16 N each. The most loaded spot used 10 % of its strength.",
+ "peak": 0.097,
+ "parts": {
+  "socket_in_R": {
+   "use": 0.094,
+   "at": [
+    76.7,
+    -3.7,
+    42.8
+   ],
+   "MPa": {
+    "along": 2.6,
+    "across": -3.2,
+    "shear": 2.3
+   },
+   "moves": 0.02
+  },
+  "socket_out_R": {
+   "use": 0.097,
+   "at": [
+    89.1,
+    -4.7,
+    47.5
+   ],
+   "MPa": {
+    "along": 3.2,
+    "across": 2.5,
+    "shear": 1.5
+   },
+   "moves": 0.02
+  },
+  "pad_in_R": {
+   "use": 0.063,
+   "at": [
+    77.6,
+    3.8,
+    39.6
+   ],
+   "MPa": {
+    "along": 0.5,
+    "across": -1.2,
+    "shear": 0.7
+   },
+   "moves": 0.06
+  },
+  "pad_out_R": {
+   "use": 0.07,
+   "at": [
+    90.8,
+    3.8,
+    43.2
+   ],
+   "MPa": {
+    "along": 0.6,
+    "across": -0.7,
+    "shear": 0.7
+   },
+   "moves": 0.07
+  },
+  "arm_R": {
+   "use": 0.031,
+   "at": [
+    84.1,
+    2.2,
+    40.1
+   ],
+   "MPa": {
+    "along": 2.3,
+    "across": -0.1,
+    "shear": 0.1
+   },
+   "moves": 0.0
+  }
+ }
+}

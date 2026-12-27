@@ -1,0 +1,32 @@
+{
+ "no_resistors": {
+  "v": 2.0,
+  "mW": 125.0,
+  "dB": 127,
+  "clips": true
+ },
+ "chosen_10k_1k": {
+  "v": 0.36,
+  "mW": 4.1,
+  "dB": 112,
+  "clips": false
+ },
+ "chosen_10k_1k_quieter_driver": {
+  "v": 0.36,
+  "mW": 4.1,
+  "dB": 106,
+  "clips": false
+ },
+ "louder_4k7_1k": {
+  "v": 0.71,
+  "mW": 15.6,
+  "dB": 118,
+  "clips": false
+ },
+ "hours": {
+  "80": 15.7,
+  "120": 10.5,
+  "160": 7.9
+ },
+ "wh": 7.4
+}

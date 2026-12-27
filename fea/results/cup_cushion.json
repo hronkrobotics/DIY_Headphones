@@ -1,0 +1,21 @@
+{
+ "title": "Pulling the cushion off",
+ "text": "We pulled on the magnet step with 6 kg, held only by the six screws. It bends 0.03 mm and uses 6 % of its strength.",
+ "peak": 0.061,
+ "parts": {
+  "baffle_R": {
+   "use": 0.061,
+   "at": [
+    67.8,
+    22.8,
+    35.5
+   ],
+   "MPa": {
+    "along": 2.1,
+    "across": -2.0,
+    "shear": 1.3
+   },
+   "moves": 0.03
+  }
+ }
+}

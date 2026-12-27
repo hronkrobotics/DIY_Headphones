@@ -1,0 +1,49 @@
+{
+ "title": "Headband on an average head",
+ "text": "We spread the band as far as an average head does. Each cup presses with about 4.6 N and the plastic uses 45 % of its strength.",
+ "peak": 0.45,
+ "parts": {
+  "shoulder_R": {
+   "use": 0.255,
+   "at": [
+    67.7,
+    11.9,
+    123.0
+   ],
+   "MPa": {
+    "along": 18.8,
+    "across": -0.5,
+    "shear": 1.0
+   },
+   "moves": 19.37
+  },
+  "cover_R": {
+   "use": 0.299,
+   "at": [
+    66.9,
+    12.0,
+    123.5
+   ],
+   "MPa": {
+    "along": 4.8,
+    "across": 9.6,
+    "shear": 3.0
+   },
+   "moves": 10.28
+  },
+  "rail_front": {
+   "use": 0.45,
+   "at": [
+    65.1,
+    19.1,
+    124.1
+   ],
+   "MPa": {
+    "along": 33.3,
+    "across": 1.8,
+    "shear": 0.7
+   },
+   "moves": 10.07
+  }
+ }
+}

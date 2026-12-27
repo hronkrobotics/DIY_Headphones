@@ -1,0 +1,49 @@
+{
+ "title": "Putting it on a wide head",
+ "text": "We pulled the cups as far apart as it takes to put them on a wide head. The plastic uses 73 % of its strength.",
+ "peak": 0.737,
+ "parts": {
+  "shoulder_R": {
+   "use": 0.458,
+   "at": [
+    68.4,
+    12.0,
+    122.6
+   ],
+   "MPa": {
+    "along": 33.9,
+    "across": 0.9,
+    "shear": 2.5
+   },
+   "moves": 31.14
+  },
+  "cover_R": {
+   "use": 0.43,
+   "at": [
+    66.0,
+    12.0,
+    124.1
+   ],
+   "MPa": {
+    "along": 7.6,
+    "across": 11.2,
+    "shear": 7.1
+   },
+   "moves": 16.48
+  },
+  "rail_front": {
+   "use": 0.737,
+   "at": [
+    65.1,
+    19.1,
+    124.1
+   ],
+   "MPa": {
+    "along": 54.5,
+    "across": 2.8,
+    "shear": 1.1
+   },
+   "moves": 16.11
+  }
+ }
+}

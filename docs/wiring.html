@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>if (location.hostname === "hronkrobotics.github.io") location.replace("https://rook.hronk.ca/" + location.pathname.split("/").slice(2).join("/") + location.hash)</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Wiring: ROOK headphones</title>
+    <meta name="description" content="How the battery, boards, buttons and speakers are connected, and how to test them safely." />
+    <meta property="og:title" content="Wiring: ROOK headphones" />
+    <meta property="og:description" content="How the battery, boards, buttons and speakers are connected, and how to test them safely." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rook.hronk.ca/wiring" />
+    <meta property="og:image" content="https://rook.hronk.ca/img/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://rook.hronk.ca/wiring" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="site-header"><div class="inner"><a class="brand" href="./" aria-label="ROOK, start page"><svg viewBox="-1.2 -1.2 36.8 17.3" role="img" aria-label="ROOK"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M12.2 3.1A4.9 3.1 0 0 1 22 3.1"/><g stroke="#d9571c"><rect x="9" y="4.85" width="6.4" height="10" rx="3.2"/><rect x="18.8" y="4.85" width="6.4" height="10" rx="3.2"/></g><path stroke="currentColor" d="M0 14.85V4.85H3a2.6 2.6 0 0 1 0 5.2H0M3 10.05 5.6 14.85M28.6 4.85V14.85M34.2 4.85 28.6 10.65M30.6 8.65 34.4 14.85"/></g></svg></a><nav class="site-nav" aria-label="Site"><a href="build.html">Build</a><a href="parts.html">Parts</a><a href="wiring.html" aria-current="page">Wiring</a><a href="sound.html">Sound</a><a href="strength.html">Strength</a><a href="fits.html">Fits</a><a href="https://github.com/hronkrobotics/DIY_Headphones">GitHub</a></nav></div></header>
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Guides"><ul><li><a href="build.html">Build</a></li><li><a href="parts.html">Parts</a></li><li><a href="wiring.html" aria-current="page">Wiring</a></li><li><a href="sound.html">Sound</a></li><li><a href="strength.html">Strength</a></li><li><a href="fits.html">Fits</a></li></ul></nav>
+      <main id="main"><article class="prose">
+<h1>Wiring</h1>
+<p><a class="full" href="img/wiring.svg" title="Open in full size"><img src="img/wiring.svg" alt="Wiring diagram" loading="lazy" /></a></p>
+<p>The battery, its charger and the power switch sit together in the left cup. Only <strong>four thin wires</strong> go through the headband to the right cup: 5 V, ground, and the sound for the left speaker. Every wire and plug is drawn at its real size in the CAD, and there is room for all of them.</p>
+<p>No datasheet exists for the Bluetooth board and the charger, only shop pages. So check every pin with a multimeter before you solder.</p>
+<h2 id="what-plugs-into-what">What plugs into what <a class="anchor" href="#what-plugs-into-what" aria-label="Link to this part">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">Plug</th>
+<th>Joins</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>A</strong></td>
+<td>battery and charger</td>
+<td>PH 2.0 mm, 2 pins</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>B</strong></td>
+<td>left cup and headband</td>
+<td>PH 2.0 mm, 4 pins</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>C</strong></td>
+<td>left speaker</td>
+<td>1.25 mm, 2 pins</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>D</strong></td>
+<td>right cup and headband</td>
+<td>PH 2.0 mm, 4 pins</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>E</strong></td>
+<td>right speaker</td>
+<td>1.25 mm, 2 pins</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>F</strong></td>
+<td>sound from the Bluetooth board to the amplifier</td>
+<td>XH 2.54 mm, 3 pins, the cable comes with the board</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>G</strong></td>
+<td>AUX socket and Bluetooth board</td>
+<td>XH 2.54 mm, 3 pins, already on the AUX socket</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the battery, both speakers and the headband come off without a soldering iron.</p>
+<h2 id="left-cup">Left cup <a class="anchor" href="#left-cup" aria-label="Link to this part">#</a></h2>
+<p><a class="full" href="img/wiring_left.webp" title="Open in full size"><img src="img/wiring_left.webp" alt="Left cup with all cables" width="1600" height="1156" loading="lazy" /></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Colour</th>
+<th style="text-align:right">Cut to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery, plug <strong>A</strong></td>
+<td>charger B+ and B−</td>
+<td>red, black</td>
+<td style="text-align:right">6 cm</td>
+</tr>
+<tr>
+<td>Charger 5 V output +</td>
+<td>power switch, contact 1</td>
+<td>red</td>
+<td style="text-align:right">3 cm</td>
+</tr>
+<tr>
+<td>Power switch, contact 2</td>
+<td>plug <strong>B</strong>, 5 V</td>
+<td>red</td>
+<td style="text-align:right">3 cm</td>
+</tr>
+<tr>
+<td>Charger output −</td>
+<td>plug <strong>B</strong>, ground</td>
+<td>black</td>
+<td style="text-align:right">3 cm</td>
+</tr>
+<tr>
+<td>Power switch, contact 2</td>
+<td>+ of its light</td>
+<td>red</td>
+<td style="text-align:right">2 cm</td>
+</tr>
+<tr>
+<td>Charger output −</td>
+<td>− of its light</td>
+<td>black</td>
+<td style="text-align:right">4 cm</td>
+</tr>
+<tr>
+<td>Charger B+</td>
+<td>battery button</td>
+<td>red</td>
+<td style="text-align:right">5 cm</td>
+</tr>
+<tr>
+<td>Battery button</td>
+<td>+ of the battery lights</td>
+<td>red</td>
+<td style="text-align:right">7 cm</td>
+</tr>
+<tr>
+<td>− of the battery lights</td>
+<td>charger B−</td>
+<td>black</td>
+<td style="text-align:right">3 cm</td>
+</tr>
+<tr>
+<td>Plug <strong>B</strong>, left + and left −</td>
+<td>plug <strong>C</strong>, left speaker</td>
+<td>white, blue</td>
+<td style="text-align:right">8 cm</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The switch sits behind the charger, because it is rated for only 0.3 A and charging needs up to 1 A.</li>
+<li>The battery lights get current only while you press the button, so they never empty the battery.</li>
+<li>Check the voltage of the switch light first: some are made for 5 V, some for 12 V.</li>
+</ul>
+<h2 id="right-cup">Right cup <a class="anchor" href="#right-cup" aria-label="Link to this part">#</a></h2>
+<p><a class="full" href="img/wiring_right.webp" title="Open in full size"><img src="img/wiring_right.webp" alt="Right cup with all cables" width="1600" height="1156" loading="lazy" /></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Colour</th>
+<th style="text-align:right">Cut to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plug <strong>D</strong>, 5 V and ground</td>
+<td>amplifier board, 5 V and ground</td>
+<td>red, black</td>
+<td style="text-align:right">7 cm</td>
+</tr>
+<tr>
+<td>Plug <strong>D</strong>, left + and left −</td>
+<td>amplifier board, left + and left −</td>
+<td>white, blue</td>
+<td style="text-align:right">7 cm</td>
+</tr>
+<tr>
+<td>Amplifier board, 5 V and ground</td>
+<td>Bluetooth board, output leg and metal tab of the 78M05</td>
+<td>red, black</td>
+<td style="text-align:right">13 cm</td>
+</tr>
+<tr>
+<td>Amplifier board, right + and right −</td>
+<td>plug <strong>E</strong>, right speaker</td>
+<td>yellow, green</td>
+<td style="text-align:right">6 cm</td>
+</tr>
+<tr>
+<td>Bluetooth board AUX OUT, plug <strong>F</strong></td>
+<td>amplifier board, sound in</td>
+<td></td>
+<td style="text-align:right">6 cm</td>
+</tr>
+<tr>
+<td>AUX socket</td>
+<td>Bluetooth board AUX IN, plug <strong>G</strong></td>
+<td></td>
+<td style="text-align:right">9 cm</td>
+</tr>
+<tr>
+<td>All three buttons, one wire each, joined</td>
+<td>key row, hole 4 from the USB end</td>
+<td>black</td>
+<td style="text-align:right">5 cm</td>
+</tr>
+<tr>
+<td>Middle button</td>
+<td>hole 5: play and pause</td>
+<td>red</td>
+<td style="text-align:right">5 cm</td>
+</tr>
+<tr>
+<td>Back button</td>
+<td>hole 6: previous, hold for quieter</td>
+<td>red</td>
+<td style="text-align:right">5 cm</td>
+</tr>
+<tr>
+<td>Front button</td>
+<td>hole 7: next, hold for louder</td>
+<td>red</td>
+<td style="text-align:right">5 cm</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Do not use the round power socket</strong> of the Bluetooth board, that one wants 8 to 24 V. The 78M05 is the flat black regulator between the two blue capacitors.</li>
+<li>The sockets for <strong>F</strong> and <strong>G</strong> look the same. Find out with a multimeter which one is connected to the AUX IN jack. Both cables reach either socket.</li>
+<li>Give each speaker its own two wires. Never join the minus wires of the two speakers.</li>
+</ul>
+<h2 id="amplifier-board">Amplifier board <a class="anchor" href="#amplifier-board" aria-label="Link to this part">#</a></h2>
+<p><a class="full" href="img/amplifier.webp" title="Open in full size"><img src="img/amplifier.webp" alt="Amplifier board with its connections" width="1600" height="853" loading="lazy" /></a></p>
+<p>A piece of perfboard with 14 × 9 holes carries the amplifier, six resistors and a capacitor. It slides into two rails at the front of the right cup.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Connect it with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 V</td>
+<td>amplifier VCC, + of the 470 µF capacitor, wire to the Bluetooth board</td>
+</tr>
+<tr>
+<td>Ground</td>
+<td>amplifier GND and CTRL, − of the capacitor, wire to the Bluetooth board</td>
+</tr>
+<tr>
+<td>Sound left</td>
+<td>10 kΩ, then amplifier L+</td>
+</tr>
+<tr>
+<td>Sound right</td>
+<td>10 kΩ, then amplifier R+</td>
+</tr>
+<tr>
+<td>Sound ground</td>
+<td>10 kΩ, then amplifier L−. Another 10 kΩ, then amplifier R−</td>
+</tr>
+<tr>
+<td>Between L+ and L−</td>
+<td>2 kΩ</td>
+</tr>
+<tr>
+<td>Between R+ and R−</td>
+<td>2 kΩ</td>
+</tr>
+<tr>
+<td>Amplifier L and G</td>
+<td>left + and left −</td>
+</tr>
+<tr>
+<td>Amplifier R and G</td>
+<td>right + and right −</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The resistors protect your ears.</strong> The Bluetooth board is far too loud for headphones. Without them these speakers could reach about 127 dB, which damages hearing at once. With them the loudest possible level is about 112 dB. If your speakers are not 106 dB, calculate again with <code>python electrical/levels.py</code>.</p>
+<p>Do not connect the sound ground with the power ground on this board. The amplifier then cancels the noise between the boards.</p>
+<h2 id="the-cable-through-the-headband">The cable through the headband <a class="anchor" href="#the-cable-through-the-headband" aria-label="Link to this part">#</a></h2>
+<p><a class="full" href="img/cables.webp" title="Open in full size"><img src="img/cables.webp" alt="The headphones with see-through plastic, the cable runs from cup to cup" width="1600" height="928" loading="lazy" /></a></p>
+<ul>
+<li><strong>In the headband</strong> red and black lie in the groove of the back rail, white and blue in the front rail. The soft mesh covers them.</li>
+<li><strong>In each shoulder</strong> all four come together in a thin braided sleeve and go down through the printed arm.</li>
+<li><strong>In each cup</strong> a loop of 10 cm gives the cable room when you pull the headband longer. Two small cable ties after the loop take every pull, so nothing ever pulls on the plug.</li>
+</ul>
+<p><a href="build.html#19-lay-the-wires-into-the-rails">Build, step 19</a> shows how to lay them in.</p>
+<h2 id="test-on-the-table-in-this-order">Test on the table, in this order <a class="anchor" href="#test-on-the-table-in-this-order" aria-label="Link to this part">#</a></h2>
+<p>Stop at the first failure.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Do this</th>
+<th>Good if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Battery on the charger, nothing else</td>
+<td>4.9 to 5.2 V at the output, and less than 0.2 mA from the battery</td>
+</tr>
+<tr>
+<td>2</td>
+<td>270 Ω at the output for 5 minutes</td>
+<td>The 5 V stay on. Some chargers switch off when little current flows. If yours does, use another one.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>50 Ω, 5 W at the output for 10 minutes</td>
+<td>nothing gets hotter than 50 °C</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Charge the battery</td>
+<td>at most 1 A, stops at 4.2 V</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Add the Bluetooth board, connect a phone</td>
+<td>it plays. Note the current.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Add the amplifier board, with 33 Ω resistors instead of speakers</td>
+<td>less than 10 mV DC at each output</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Loudest 1 kHz tone</td>
+<td>about 0.4 V AC, never above 0.8 V</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Add the speakers, <strong>not on your head</strong></td>
+<td>both play, no hiss, no loud pop</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Play while charging</td>
+<td>no whine. If there is, do not listen while charging.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Play until the battery is empty</td>
+<td>note the hours. 10 hours need about 120 mA.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="safety">Safety <a class="anchor" href="#safety" aria-label="Link to this part">#</a></h2>
+<p>Use only a battery with protection. Shops do not agree on plus and minus in these plugs, so <strong>measure the plug of your battery before you connect it</strong>. Charge it the first time on a surface that cannot burn, and stay with it. Never charge the headphones while you wear them. Start every listening test at the lowest volume.</p>
+
+      </article><nav class="next" aria-label="Next guide"><a href="parts.html">← Parts</a><a href="sound.html">Sound →</a></nav></main>
+      <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-plugs-into-what">What plugs into what</a></li><li><a href="#left-cup">Left cup</a></li><li><a href="#right-cup">Right cup</a></li><li><a href="#amplifier-board">Amplifier board</a></li><li><a href="#the-cable-through-the-headband">The cable through the headband</a></li><li><a href="#test-on-the-table-in-this-order">Test on the table, in this order</a></li><li><a href="#safety">Safety</a></li></ul></nav>
+    </div>
+    <footer class="site-footer"><div class="container inner"><p>ROOK is open source under the MIT license. Print it, change it, share it.</p><p><a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files</a></p></div></footer>
+    <script type="module" src="js/guide.js"></script>
+  </body>
+</html>

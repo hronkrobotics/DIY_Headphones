@@ -1,0 +1,12 @@
+{
+  // The website as a static Cloudflare Worker. Nothing runs on the server. How to publish: README.md in this folder
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "rook-headphones",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "../docs",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "rook.hronk.ca", "custom_domain": true }]
+}
