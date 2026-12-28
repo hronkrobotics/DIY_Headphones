@@ -59,11 +59,11 @@ PARTS = [
 | --- | ---: | --- | --- |
 | `arm` | 2 | PET-CF | none |
 | `shoulder` | 2 | PET-CF | yes |
-| `socket_nose`, the outer halves of the hinges | 2 + 2 spare | PET-CF | none |
-| `socket`, the inner halves of the hinges | 2 + 2 spare | PET-CF | none |
+| `socket_nose`, the outer halves of the hinges | 2 + 2 spare | PET-CF | under the two ears |
+| `socket`, the inner halves of the hinges | 2 + 2 spare | PET-CF | under the two ears |
 | `cover_right` `cover_left`, the lids | 1 + 1 | PET-CF | under the two ears, with a brim |
 | `cradle`, holds the battery | 1 | PET-CF | under the four ears |
-| `usb_tray`, holds the charger | 1 | PET-CF | none |
+| `usb_tray`, holds the charger | 1 | PET-CF | under the raised half |
 | `clamp`, the rings for the speakers | 2 | PET-CF | none |
 | `shell_right` `shell_left` | 1 + 1 | ASA or ASA-GF | inside only |
 | `face_right` `face_left`, the outer plates | 1 + 1 | ASA or ASA-GF | none |
