@@ -8,13 +8,14 @@ from scipy.interpolate import CubicSpline, make_interp_spline
 from scipy.spatial import cKDTree
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); CACHE = HERE/'out/cache'
 from shapes import *
-import bought, made, band
+import bought, made, band, bender
 
 # name: (function, material, group)
 MADE = dict(baffle=(made.baffle, 'ring'), shell_right=(lambda: made.shell('R'), 'shell'), shell_left=(lambda: made.shell('L'), 'shell'), face_right=(lambda: made.face('R'), 'face'), face_left=(lambda: made.face('L'), 'face'), cradle=(made.cradle, 'petg'), usb_tray=(made.usb_tray, 'petg'), clamp=(made.clamp, 'petg'), light=(made.light, 'clear'),
-            arm=(made.arm, 'arm'), socket=(made.socket, 'petg'), pad=(made.pad, 'soft'), slide_ring=(made.slide_ring, 'soft'), shoulder=(band.shoulder, 'dark'), cover_right=(band.cover_right, 'dark'), cover_left=(band.cover_left, 'dark'), rail=(band.rail, 'rail'), mesh=(band.mesh, 'soft'), test_plate=(made.test_plate, 'petg'))
+            arm=(made.arm, 'arm'), socket=(made.socket, 'petg'), socket_nose=(made.socket_nose, 'petg'), pad=(made.pad, 'soft'), slide_ring=(made.slide_ring, 'soft'), shoulder=(band.shoulder, 'dark'), cover_right=(band.cover_right, 'dark'), cover_left=(band.cover_left, 'dark'), mesh=(band.mesh, 'soft'), test_plate=(made.test_plate, 'petg'),
+            tool_body=(bender.body, 'tool'), tool_yoke=(bender.yoke, 'tool2'), tool_knob=(bender.knob, 'tool2'), tool_gauge=(bender.gauge, 'tool2'))
 FLAT = dict(mesh=band.mesh_flat, pad=made.pad_flat)                          # soft parts are printed flat and bend when you put them in
-CUT = dict(holders=(made.holders, 'zinc'), set_screw=(band.set_screw, 'steel'), driver_screws=(made.driver_screws, 'steel'), oring=(made.orings, 'black'), tray_screw=(made.tray_screw, 'steel'), lid_screw=(band.lid_screw, 'steel'), inserts_right=(lambda: made.inserts('R'), 'gold'), inserts_left=(lambda: made.inserts('L'), 'gold'),
+CUT = dict(holders=(made.holders, 'zinc'), steel=(band.steel, 'steel'), set_screw=(band.set_screw, 'steel'), driver_screws=(made.driver_screws, 'steel'), oring=(made.orings, 'black'), spacers=(made.spacers, 'gold'), tray_screw=(made.tray_screw, 'steel'), lid_screw=(band.lid_screw, 'steel'), inserts_right=(lambda: made.inserts('R'), 'gold'), inserts_left=(lambda: made.inserts('L'), 'gold'),
            slot_seal=(made.slot_seal, 'foam'), screws_right=(lambda: made.screws('R'), 'steel'), screws_left=(lambda: made.screws('L'), 'steel'))
 BOUGHT = dict(foam=(bought.cushion_foam, 'knit'), frame=(bought.cushion_frame, 'black'), magnets=(bought.cushion_magnet, 'zinc'), basket=(bought.basket_mesh, 'mesh'), driver=(bought.driver, None), bluetooth=(bought.xy_la02, None), audio_board=(bought.audio_board, None), plug4=(lambda: bought.plug(PLUG4, 4, 2.0), None), plug2=(lambda: bought.plug(PLUG2, 2, 2.0), None), plugm=(lambda: bought.plug(PLUGM, 2, 1.25), None), xh_plug=(bought.xh_plug, None),
               ziptie=(bought.cable_tie, 'black'), shrink=(bought.shrink, 'black'), charger=(bought.charger, None), gauge=(bought.gauge, None), battery=(bought.battery, None), button=(bought.button, None), switch=(bought.switch, None), aux=(bought.aux, None))
@@ -57,7 +58,8 @@ ALL = {**MADE, **CUT, **BOUGHT, **CABLES}
 VF = CACHE/'volumes.json'; VOL = json.loads(VF.read_text()) if VF.exists() else {}      # a sudden jump means a lost piece
 def stamp(n=None):
     if n in CABLES: return hashlib.md5(json.dumps(next(q for q in WIRES if 'cable_'+q['id'] == n)['wires']).encode()).hexdigest()[:10]
-    fs = ('params.py', 'shapes.py', 'bought.py', 'made.py', 'band.py')+('wires.json',)*WF.exists() if n is None else ('params.py', 'shapes.py', dict(plug4='bought.py', plug2='bought.py', plugm='bought.py').get(n, 'made.py') if ALL[n][0].__name__ == '<lambda>' else pathlib.Path(ALL[n][0].__code__.co_filename).name)
+    src = None if n is None else dict(plug4='bought.py', plug2='bought.py', plugm='bought.py').get(n, 'made.py') if ALL[n][0].__name__ == '<lambda>' else pathlib.Path(ALL[n][0].__code__.co_filename).name
+    fs = ('params.py', 'shapes.py', 'bought.py', 'made.py', 'band.py', 'fit.py')+('wires.json',)*WF.exists() if n is None else ('params.py', 'shapes.py', src)+('fit.py',)*(src == 'band.py' or n in ('arm', 'slide_ring'))+('roll.py',)*(src == 'bender.py')
     return hashlib.md5(b''.join((HERE/f).read_bytes() for f in fs)).hexdigest()[:10]
 def make(n):
     t = time.time(); f, mat = ALL[n]; r = f(); r = r if isinstance(r, dict) else {mat: r}; assert all(s and s.solids() for s in r.values()), f'{n} came out empty'; ok = all(s.is_valid for v in r.values() for s in v.solids()); st = stamp(n)
@@ -86,9 +88,9 @@ def layout():
     "(copy, part, place in the cup, cup) for the cups and (copy, part, place in the world, None) for the band"
     L = []; hinge = Pos(0, PIN_Y, PIN_Z); lean = hinge * Rot(-LEAN, 0, 0)
     for c in 'RL':
-        for n in ('foam', 'frame', 'magnets', 'basket', 'holders', 'baffle', 'clamp', 'driver_screws', 'oring', 'slot_seal'): L.append((n, n, Location(), c))
+        for n in ('foam', 'frame', 'magnets', 'basket', 'holders', 'baffle', 'clamp', 'driver_screws', 'oring', 'spacers', 'slot_seal'): L.append((n, n, Location(), c))
         L += [(q, q+('_right' if c == 'R' else '_left'), Location(), c) for q in ('shell', 'face', 'screws', 'inserts')]
-        L += [('arm', 'arm', lean, c), ('slide_ring', 'slide_ring', lean, c)]+[(f'{q}_{k}', q, hinge * Rot(a, 0, 0), c) for q in ('socket', 'pad') for k, a in (('out', 0), ('in', 180))]
+        L += [('arm', 'arm', lean, c), ('slide_ring', 'slide_ring', lean, c)]+[(f'{q}_{k}', q+'_nose' if q+k == 'socketout' else q, hinge * Rot(a, 0, 0), c) for q in ('socket', 'pad') for k, a in (('out', 0), ('in', 180))]
     L += [('driver', 'driver', Pos(0, DR_Y, 0) * Rot(0, 0, TABS[c]-115) * Pos(0, -DR_Y, 0), c) for c in 'RL']+[(n, n.split('_')[0], loc, c) for c in 'RL' for n, loc in PLUGS[c].items()]
     L += [(f'xh_{k}', 'xh_plug', BOARD * Pos(*made.bought_xh[k], BT_T), 'R') for k in 'AB']+[('audio_board', 'audio_board', made.AUDIO_AT.location, 'R')]
     L += [('bluetooth', 'bluetooth', BOARD, 'R'), ('aux', 'aux', made.AUX_AT.location, 'R')]
@@ -96,7 +98,7 @@ def layout():
     L += [('switch', 'switch', made.BTN_AT[270].location, 'L'), ('charger', 'charger', made.USB_AT.location * Pos(0, 2.8, 2.3) * Rot(90, 0, 0), 'L'), ('usb_tray', 'usb_tray', made.USB_AT.location, 'L'), ('tray_screw', 'tray_screw', made.USB_AT.location, 'L'), ('gauge', 'gauge', made.GAUGE_AT.location * Pos(0, 0, 2.3) * Rot(180, 0, 0), 'L'), ('light', 'light', made.GAUGE_AT.location, 'L'), ('cradle', 'cradle', Location(), 'L'),
           ('battery', 'battery', Pos(0, made.BAT_Y, Z_PCB+BT_T-.3-BAT[2]), 'L')]
     turn = Rot(0, 0, 180); W = [(n+k, n, loc, None) for n in ('shoulder', 'set_screw', 'lid_screw') for k, loc in (('_R', Location()), ('_L', turn))]
-    W += [('cover_R', 'cover_right', Location(), None), ('cover_L', 'cover_left', turn, None), ('rail_front', 'rail', Location(), None), ('rail_back', 'rail', turn, None), ('mesh', 'mesh', Location(), None)]
+    W += [('cover_R', 'cover_right', Location(), None), ('cover_L', 'cover_left', turn, None), ('steel_front', 'steel', Location(), None), ('steel_back', 'steel', turn, None), ('mesh', 'mesh', Location(), None)]
     L += [(f'tie_{k}', 'ziptie', made.tie_at(c).location * Pos(s*4.85, 0, 0), c) for c in 'RL' for k, s in ((1, -1), (2, 1))]+[('shrink', 'shrink', SPLICE, 'R')]
     C = [('cable_'+q['id'], 'cable_'+q['id'], Location(), q['cup']) for q in WIRES]
     return [(f'{n}_{c}', p, CUP[c]*loc, c) for n, p, loc, c in L]+W+[(n, p, CUP[c]*loc if c else loc, c) for n, p, loc, c in C]

@@ -88,11 +88,11 @@ Do not connect the sound ground with the power ground on this board. The amplifi
 
 ![The headphones with see-through plastic, the cable runs from cup to cup](docs/img/cables.webp)
 
-- **In the headband** red and black lie in the groove of the back rail, white and blue in the front rail. The soft mesh covers them.
+- **In the headband** the wires lie on the steel strips inside the two edges of the soft mesh: red and black in the back edge, white and blue in the front edge.
 - **In each shoulder** all four come together in a thin braided sleeve and go down through the printed arm.
 - **In each cup** a loop of 10 cm gives the cable room when you pull the headband longer. Two small cable ties after the loop take every pull, so nothing ever pulls on the plug.
 
-[Build, step 19](BUILD.md#19-lay-the-wires-into-the-rails) shows how to lay them in.
+[Build, step 21](BUILD.md#21-lay-the-wires-on-the-steel) shows how to lay them in.
 
 ## Test on the table, in this order
 

@@ -4,6 +4,8 @@
   "name": "rook-headphones",
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
+  // stops the upload if a page breaks a rule or shows an old picture
+  "build": { "command": "..\\.venv\\Scripts\\python -X utf8 check.py rules pictures" },
   "assets": {
     "directory": "../docs",
     "not_found_handling": "404-page"

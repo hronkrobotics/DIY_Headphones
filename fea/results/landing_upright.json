@@ -1,6 +1,18 @@
 {
+ "model": "860e30aa",
  "title": "Landing on the bottom of both cups",
- "text": "It should survive this fall: the headband and arms spring back.",
- "peak": 0.19,
- "parts": {}
+ "text": "Nothing breaks and nothing stays bent.",
+ "peak": 0.48,
+ "parts": {
+  "hinge": {
+   "use": 0.48
+  },
+  "arm": {
+   "use": 0.171
+  },
+  "steel": {
+   "use": 0.663,
+   "stays": 0.0
+  }
+ }
 }

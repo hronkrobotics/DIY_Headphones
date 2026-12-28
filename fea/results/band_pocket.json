@@ -1,49 +1,51 @@
 {
- "title": "The rail in its pocket",
- "text": "We let the end of a rail lie loose in its pocket with the real small gaps and bent it as far as when putting it on. The pocket walls used 49 % of their strength, and the gaps let each cup wobble by about 2 mm.",
- "peak": 0.639,
+ "title": "The steel in its slot",
+ "text": "We let the end of a strip lie loose in its slot with the real small gaps and bent it as far as when putting it on. The walls of the slot used 36 % of their strength.",
+ "peak": 0.405,
+ "scale": 1,
  "parts": {
   "shoulder_R": {
-   "use": 0.487,
+   "use": 0.361,
    "at": [
-    67.1,
-    12.0,
-    123.4
+    49.7,
+    12.1,
+    125.6
    ],
    "MPa": {
-    "along": 11.9,
-    "across": 9.6,
-    "shear": 13.3
+    "along": 8.9,
+    "across": 11.3,
+    "shear": 3.9
+   },
+   "moves": 0.35
+  },
+  "cover_R": {
+   "use": 0.05,
+   "at": [
+    52.6,
+    0.0,
+    123.9
+   ],
+   "MPa": {
+    "along": 0.8,
+    "across": 0.7,
+    "shear": 1.1
    },
    "moves": 0.26
   },
-  "cover_R": {
-   "use": 0.349,
+  "steel_front": {
+   "use": 0.405,
    "at": [
-    67.1,
-    12.0,
-    123.4
+    8.3,
+    22.0,
+    148.1
    ],
    "MPa": {
-    "along": 32.3,
-    "across": -6.8,
-    "shear": 0.8
+    "along": 405.5,
+    "across": 8.9,
+    "shear": 64.7
    },
-   "moves": 0.41
-  },
-  "rail_front": {
-   "use": 0.639,
-   "at": [
-    29.8,
-    20.3,
-    136.5
-   ],
-   "MPa": {
-    "along": 59.0,
-    "across": -16.1,
-    "shear": 2.8
-   },
-   "moves": 2.1
+   "moves": 4.27
   }
- }
+ },
+ "model": "860e30aa"
 }

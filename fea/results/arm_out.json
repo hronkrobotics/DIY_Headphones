@@ -1,63 +1,65 @@
 {
  "title": "Cup pushed sideways",
- "text": "With the arm pulled all the way out, the cup was pushed with 25 N, about the weight of 2.5 kg. The most loaded spot used 33 % of its strength; it would take about 77 N to damage it.",
- "peak": 0.328,
+ "text": "With the arm pulled all the way out, the cup was pushed with 25 N, about the weight of 2.5 kg. The most loaded spot used 31 % of its strength; it would take about 77 N to damage it.",
+ "peak": 0.308,
+ "scale": 1,
  "parts": {
   "shoulder_R": {
-   "use": 0.313,
+   "use": 0.189,
    "at": [
-    74.5,
-    -13.4,
-    118.6
+    57.6,
+    -12.1,
+    115.6
    ],
    "MPa": {
-    "along": 23.1,
-    "across": 3.6,
-    "shear": 1.3
+    "along": 1.7,
+    "across": 4.9,
+    "shear": 3.1
    },
-   "moves": 0.43
+   "moves": 0.68
   },
   "cover_R": {
-   "use": 0.0,
+   "use": 0.043,
    "at": [
-    72.7,
-    2.5,
-    119.9
+    52.6,
+    0.1,
+    123.9
    ],
    "MPa": {
-    "along": 0.0,
-    "across": -0.0,
-    "shear": 0.0
+    "along": 2.5,
+    "across": -1.6,
+    "shear": 1.1
    },
-   "moves": 0.0
+   "moves": 0.01
   },
   "lid_screw_R": {
-   "use": 0.0,
+   "use": 0.011,
    "at": [
-    73.6,
-    0.9,
-    122.8
+    57.7,
+    -0.2,
+    121.9
    ],
    "MPa": {
-    "along": 0.0,
-    "across": 0.0,
-    "shear": 0.0
+    "along": 2.2,
+    "across": 4.2,
+    "shear": 3.3
    },
-   "moves": 0.0
+   "moves": 0.01
   },
   "arm_R": {
-   "use": 0.328,
+   "use": 0.308,
    "at": [
-    90.1,
-    1.8,
-    16.9
+    76.5,
+    1.9,
+    71.8
    ],
    "MPa": {
-    "along": 24.2,
-    "across": 3.7,
-    "shear": 1.7
+    "along": 22.8,
+    "across": 4.2,
+    "shear": 0.4
    },
-   "moves": 1.33
+   "moves": 1.65
   }
- }
+ },
+ "model": "860e30aa"
 }

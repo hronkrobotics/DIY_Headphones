@@ -1,49 +1,51 @@
 {
  "title": "Headband on an average head",
- "text": "We spread the band as far as an average head does. Each cup presses with about 4.6 N and the plastic uses 45 % of its strength.",
- "peak": 0.45,
+ "text": "We spread the band as far as an average head does. Each cup presses with about 4.2 N. The steel uses 33 % of its strength.",
+ "peak": 0.328,
+ "scale": 1,
+ "model": "860e30aa",
  "parts": {
   "shoulder_R": {
-   "use": 0.255,
+   "use": 0.322,
    "at": [
-    67.7,
-    11.9,
-    123.0
+    55.6,
+    17.0,
+    121.5
    ],
    "MPa": {
-    "along": 18.8,
-    "across": -0.5,
-    "shear": 1.0
+    "along": 6.0,
+    "across": 8.9,
+    "shear": 4.8
    },
-   "moves": 19.37
+   "moves": 23.32
   },
   "cover_R": {
-   "use": 0.299,
+   "use": 0.036,
    "at": [
-    66.9,
-    12.0,
-    123.5
+    52.6,
+    0.6,
+    123.8
    ],
    "MPa": {
-    "along": 4.8,
-    "across": 9.6,
-    "shear": 3.0
+    "along": 0.5,
+    "across": 0.5,
+    "shear": 0.8
    },
-   "moves": 10.28
+   "moves": 9.79
   },
-  "rail_front": {
-   "use": 0.45,
+  "steel_front": {
+   "use": 0.346,
    "at": [
-    65.1,
-    19.1,
-    124.1
+    6.6,
+    18.0,
+    147.5
    ],
    "MPa": {
-    "along": 33.3,
-    "across": 1.8,
-    "shear": 0.7
+    "along": 375.9,
+    "across": 120.1,
+    "shear": 12.5
    },
-   "moves": 10.07
+   "moves": 9.97
   }
  }
 }

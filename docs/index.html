@@ -4,204 +4,271 @@
     <meta charset="utf-8" />
     <script>if (location.hostname === "hronkrobotics.github.io") location.replace("https://rook.hronk.ca/" + location.pathname.split("/").slice(2).join("/") + location.hash)</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>ROOK, headphones you print yourself</title>
-    <meta name="description" content="Bluetooth headphones you can 3D print and build at home: 50 mm speakers, soft cushions that click on, and every part can be replaced." />
-    <meta property="og:title" content="ROOK, headphones you print yourself" />
-    <meta property="og:description" content="Bluetooth headphones you can 3D print and build at home: 50 mm speakers, soft cushions that click on, and every part can be replaced." />
+    <title>ROOK: open-source Bluetooth headphones to print and build at home</title>
+    <meta name="description" content="Print and build your own Bluetooth headphones. CAD files, wiring, a guide with a picture for every step, and tests of how strong they are." />
+    <meta property="og:title" content="ROOK: open-source Bluetooth headphones to print and build at home" />
+    <meta property="og:description" content="Print and build your own Bluetooth headphones. CAD files, wiring, a guide with a picture for every step, and tests of how strong they are." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rook.hronk.ca/" />
     <meta property="og:image" content="https://rook.hronk.ca/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://rook.hronk.ca/" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/site.css" />
+    <noscript><link rel="stylesheet" href="css/plain.css" /></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to the text</a>
-    <header class="site-header"><div class="inner"><a class="brand" href="./" aria-label="ROOK, start page"><svg viewBox="-1.2 -1.2 36.8 17.3" role="img" aria-label="ROOK"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M12.2 3.1A4.9 3.1 0 0 1 22 3.1"/><g stroke="#d9571c"><rect x="9" y="4.85" width="6.4" height="10" rx="3.2"/><rect x="18.8" y="4.85" width="6.4" height="10" rx="3.2"/></g><path stroke="currentColor" d="M0 14.85V4.85H3a2.6 2.6 0 0 1 0 5.2H0M3 10.05 5.6 14.85M28.6 4.85V14.85M34.2 4.85 28.6 10.65M30.6 8.65 34.4 14.85"/></g></svg></a><nav class="site-nav" aria-label="Site"><a href="build.html">Build</a><a href="parts.html">Parts</a><a href="wiring.html">Wiring</a><a href="sound.html">Sound</a><a href="strength.html">Strength</a><a href="fits.html">Fits</a><a href="https://github.com/hronkrobotics/DIY_Headphones">GitHub</a></nav></div></header>
     <main id="main">
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-text">
-            <h1>ROOK</h1>
-            <p class="tagline">Bluetooth headphones you 3D print and build at home. Big 50 mm speakers, soft cushions that click on, and every part can be replaced.</p>
-            <div class="links">
-              <a class="button primary" href="build.html">Build them</a>
-              <a class="button secondary" href="parts.html">Parts, about C$290</a>
-              <a class="button" href="https://github.com/hronkrobotics/DIY_Headphones"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Code</a>
-            </div>
-            <p class="status">Designed and tested on the computer, not built yet</p>
-          </div>
-          <div class="hero-stage">
-            <img id="hero" src="img/hero_graphite.webp" width="1900" height="1500" alt="The ROOK headphones: rounded cups with an orange ring, knitted ear cushions and a printed headband with a soft mesh" fetchpriority="high" />
-            <div class="swatches" role="group" aria-label="Colour of the plastic"><button type="button" data-colour="graphite" data-look="{&quot;shell&quot;:&quot;#383b40&quot;,&quot;face&quot;:&quot;#33363b&quot;,&quot;ring&quot;:&quot;#c8501a&quot;,&quot;dark&quot;:&quot;#17181a&quot;,&quot;rail&quot;:&quot;#17181a&quot;,&quot;knit&quot;:[&quot;#1d1f22&quot;,&quot;#6a6e75&quot;]}" aria-pressed="true" aria-label="Graphite" title="Graphite" style="--a:#383b40;--b:#c8501a"></button><button type="button" data-colour="black" data-look="{&quot;shell&quot;:&quot;#1b1c1e&quot;,&quot;face&quot;:&quot;#1b1c1e&quot;,&quot;ring&quot;:&quot;#1b1c1e&quot;,&quot;dark&quot;:&quot;#141517&quot;,&quot;rail&quot;:&quot;#141517&quot;,&quot;knit&quot;:[&quot;#111214&quot;,&quot;#3e4146&quot;]}" aria-pressed="false" aria-label="Black" title="Black" style="--a:#1b1c1e;--b:#1b1c1e"></button><button type="button" data-colour="sand" data-look="{&quot;shell&quot;:&quot;#c9c0b0&quot;,&quot;face&quot;:&quot;#bfb6a6&quot;,&quot;ring&quot;:&quot;#8d8577&quot;,&quot;dark&quot;:&quot;#2a2927&quot;,&quot;rail&quot;:&quot;#2a2927&quot;,&quot;knit&quot;:[&quot;#4a463f&quot;,&quot;#8f887b&quot;]}" aria-pressed="false" aria-label="Sand" title="Sand" style="--a:#c9c0b0;--b:#8d8577"></button><button type="button" data-colour="grey" data-look="{&quot;shell&quot;:&quot;#d4d6d9&quot;,&quot;face&quot;:&quot;#cccfd3&quot;,&quot;ring&quot;:&quot;#c8501a&quot;,&quot;dark&quot;:&quot;#1d1f22&quot;,&quot;rail&quot;:&quot;#1d1f22&quot;,&quot;knit&quot;:[&quot;#1d1f22&quot;,&quot;#62666d&quot;]}" aria-pressed="false" aria-label="Grey" title="Grey" style="--a:#d4d6d9;--b:#c8501a"></button><button type="button" data-colour="forest" data-look="{&quot;shell&quot;:&quot;#3e4f45&quot;,&quot;face&quot;:&quot;#38483f&quot;,&quot;ring&quot;:&quot;#c9a45a&quot;,&quot;dark&quot;:&quot;#1a1d1b&quot;,&quot;rail&quot;:&quot;#1a1d1b&quot;,&quot;knit&quot;:[&quot;#1c211e&quot;,&quot;#5a665e&quot;]}" aria-pressed="false" aria-label="Forest" title="Forest" style="--a:#3e4f45;--b:#c9a45a"></button><button type="button" data-colour="blue" data-look="{&quot;shell&quot;:&quot;#3b5673&quot;,&quot;face&quot;:&quot;#354e69&quot;,&quot;ring&quot;:&quot;#e2dccf&quot;,&quot;dark&quot;:&quot;#17191c&quot;,&quot;rail&quot;:&quot;#17191c&quot;,&quot;knit&quot;:[&quot;#1b222b&quot;,&quot;#5a6b80&quot;]}" aria-pressed="false" aria-label="Blue" title="Blue" style="--a:#3b5673;--b:#e2dccf"></button><span id="colour" aria-live="polite">Print it in graphite</span></div>
-          </div>
+      <header class="title column">
+        <h1>ROOK: Open‑Source Bluetooth Headphones to Print and Build at Home</h1>
+        <div class="by">
+          <p><a href="https://haroon.hronk.ca">Haroon Khalid</a></p>
+          <p>Designed and tested on the computer, not built yet</p>
+        </div>
+        <div class="buttons">
+          <a href="build.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5C6.5 2.4 4 2 1.5 2.3v10.4C4 12.4 6.5 12.9 8 14c1.5-1.1 4-1.6 6.5-1.3V2.3C12 2 9.5 2.4 8 3.5zM8 3.5V14"/></svg>Build guide</a>
+          <a href="parts.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5H14M5.5 8H14M5.5 12.5H14M2 3.5h.5M2 8h.5M2 12.5h.5"/></svg>Parts</a>
+          <a href="https://github.com/hronkrobotics/DIY_Headphones"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12M9.3 2.5 6.7 13.5"/></svg>Code</a>
+        </div>
+      </header>
+
+      <div class="strip-box"><div class="strip" tabindex="0" role="group" aria-label="Short films of the headphones"><video muted loop playsinline preload="none" poster="img/clip_turn.webp" width="600" height="400" aria-label="The whole pair turns once"><source src="video/clip_turn.mp4" type="video/mp4" /></video><video muted loop playsinline preload="none" poster="img/clip_wear.webp" width="600" height="400" aria-label="The band opens and goes over a head"><source src="video/clip_wear.mp4" type="video/mp4" /></video><video muted loop playsinline preload="none" poster="img/clip_hinge.webp" width="600" height="400" aria-label="A cup tilts around its ball"><source src="video/clip_hinge.mp4" type="video/mp4" /></video><video muted loop playsinline preload="none" poster="img/clip_cushion.webp" width="600" height="400" aria-label="The cushion clicks on"><source src="video/clip_cushion.mp4" type="video/mp4" /></video><video muted loop playsinline preload="none" poster="img/clip_size.webp" width="600" height="400" aria-label="The arms slide out and in"><source src="video/clip_size.mp4" type="video/mp4" /></video><video muted loop playsinline preload="none" poster="img/clip_bend.webp" width="600" height="400" aria-label="The steel runs through the bending tool"><source src="video/clip_bend.mp4" type="video/mp4" /></video><video muted loop playsinline preload="none" poster="img/clip_apart.webp" width="600" height="400" aria-label="A cup comes apart"><source src="video/clip_apart.mp4" type="video/mp4" /></video><video muted loop playsinline preload="none" poster="img/clip_test_band_open.webp" width="600" height="400" aria-label="The computer pulls the band open"><source src="video/clip_test_band_open.mp4" type="video/mp4" /></video></div><button class="strip-stop" type="button" hidden>Pause</button></div>
+
+      <section class="abstract">
+        <div class="column">
+          <h2>Abstract</h2>
+          <p>ROOK is a pair of wireless over-ear headphones that you print and build yourself. Each cup holds a 50 mm speaker. The Bluetooth board and the amplifier sit in the right cup, the battery sits in the left one. Two strips of spring steel run through a soft printed mesh and press the cups on. You bend them once, with a printed tool. The ear cushions hold with magnets, and everything else is held by screws and plugs, so you can replace every part. The parts cost about C$310. The CAD files, the wiring, a guide with a picture for every step and all strength tests are free to use. Nobody has built a pair yet. The computer has checked how it fits together and how strong it is, but the sound and the comfort still have to be measured.</p>
         </div>
       </section>
 
-      <section id="how-it-works">
-        <div class="container">
-          <h2 class="section-title">How it works</h2>
-          <p class="section-lead">Two cups on a springy printed band. The right cup holds the electronics, the left one the battery, so both sides weigh nearly the same.</p>
-          <div class="motions">
-            <figure class="panel">
-              <div class="demo-frame">
-                <video muted loop playsinline preload="none" poster="img/film_wear.webp" width="1280" height="800" aria-label="The band opens, goes over a head and presses the cups on gently"><source src="video/wear.mp4" type="video/mp4" /></video>
-                <button class="film-toggle" type="button" hidden>Pause</button>
-              </div>
-              <figcaption>
-                <h3>The band is the spring</h3>
-                <p>Two printed rails bend and press the cups on gently. A soft printed mesh between them rests on your head. Too tight or too loose? Print other rails.</p>
-              </figcaption>
-            </figure>
-            <figure class="panel">
-              <div class="demo-frame">
-                <video muted loop playsinline preload="none" poster="img/film_cushion.webp" width="1280" height="800" aria-label="The ear cushion comes off the right cup and clicks back on"><source src="video/cushion.mp4" type="video/mp4" /></video>
-                <button class="film-toggle" type="button" hidden>Pause</button>
-              </div>
-              <figcaption>
-                <h3>The cushions click on</h3>
-                <p>These common oval cushions have magnets on their back. Small magnets in the cup catch them. You change them without any tool.</p>
-              </figcaption>
-            </figure>
+      <section class="column">
+        <h2>ROOK</h2>
+        <figure>
+          <div class="abc">
+            <span><img src="img/worn.webp" width="1500" height="1250" alt="The headphones on the head of a display dummy" loading="lazy" /><b>A</b></span>
+            <span><img src="img/apart.webp" width="2000" height="1100" alt="One cup taken apart: outer plate, Bluetooth board, shell, speaker, baffle and cushion in a row" loading="lazy" /><b>B</b></span>
+            <span><img src="img/cushion.webp" width="1600" height="1100" alt="The ear cushion next to its cup, with the magnets that hold it" loading="lazy" /><b>C</b></span>
           </div>
-          <div class="hinge panel">
-            <div>
-              <h3>The hinge is a ball</h3>
-              <p>Each arm ends in a ball. Two printed halves hold it, like a phone holder in a car. Two screws press the halves together: tighten them, and the cup tilts harder.</p>
-              <p>So the cup lies flat on your head by itself. The arm slides up and down in the headband, and a small screw stops it at both ends.</p>
-            </div>
-            <div class="demo-frame">
-              <video muted loop playsinline preload="none" poster="img/film_hinge.webp" width="1280" height="800" aria-label="A see-through cup tilts around the orange ball at the end of the arm"><source src="video/hinge.mp4" type="video/mp4" /></video>
-              <button class="film-toggle" type="button" hidden>Pause</button>
-            </div>
+          <figcaption><strong>A</strong> The whole pair. <strong>B</strong> The right cup, taken apart. <strong>C</strong> The cushion comes off without a tool.</figcaption>
+        </figure>
+        <p>Two cups hang on a springy headband. Almost everything is printed: stiff plastic for the arms and the hinges, tough plastic for the cups, soft plastic for the mesh. The electronics are ready-made boards that you connect with a few wires. The battery and the boards sit on different sides, so both cups weigh nearly the same.</p>
+      </section>
+
+      <section class="column">
+        <h2>How it works</h2>
+        <div class="beside">
+          <div class="words">
+            <h3>The headband is the spring</h3>
+            <p>Two thin strips of steel hide in the edges of the soft mesh and press the cups on. If they press too much or too little, take them out and bend them again.</p>
           </div>
-          <ol class="flow" aria-label="The way of the sound">
-            <li><strong>Phone or cable</strong>Bluetooth, or a 3.5 mm cable in the AUX socket</li>
-            <li><strong>Bluetooth board</strong>turns the stream into a clean audio signal</li>
-            <li><strong>Amplifier</strong>makes it strong enough for both speakers</li>
-            <li><strong>Two 50 mm speakers</strong>play straight into the cushions</li>
-          </ol>
+          <video controls muted loop playsinline preload="none" poster="img/film_wear.webp" width="1280" height="800" aria-label="The band opens, goes over a head and presses the cups on"><source src="video/wear.mp4" type="video/mp4" /></video>
+        </div>
+        <div class="beside">
+          <div class="words">
+            <h3>It fits small and large heads</h3>
+            <p>Each arm slides in and out of the headband along the same curve, so the cups stay flat on your ears. A small screw stops the arm at both ends.</p>
+          </div>
+          <video controls muted loop playsinline preload="none" poster="img/film_size.webp" width="1280" height="800" aria-label="Both arms slide out of the headband and back in"><source src="video/size.mp4" type="video/mp4" /></video>
+        </div>
+        <div class="beside">
+          <div class="words">
+            <h3>The hinge is a ball</h3>
+            <p>Two printed halves hold the ball at the end of the arm, like a phone holder in a car. Tighten the two screws and the cup tilts harder. A nose on the outer half stops the arm at the end of its swing.</p>
+          </div>
+          <video controls muted loop playsinline preload="none" poster="img/film_hinge.webp" width="1280" height="800" aria-label="A see-through cup tilts around the ball at the end of the arm"><source src="video/hinge.mp4" type="video/mp4" /></video>
+        </div>
+        <div class="beside">
+          <div class="words">
+            <h3>The cushions click on</h3>
+            <p>Common oval cushions have magnets on their back. Small magnets in the cup catch them. They are pressed into the plastic without glue and end flush with it.</p>
+          </div>
+          <video controls muted loop playsinline preload="none" poster="img/film_cushion.webp" width="1280" height="800" aria-label="The ear cushion comes off the right cup and clicks back on"><source src="video/cushion.mp4" type="video/mp4" /></video>
+        </div>
+        <div class="beside">
+          <div class="words">
+            <h3>You bend the steel at home</h3>
+            <p>The strips come flat from the shop. A printed tool with three ball bearings rolls them round, and a printed gauge shows when the curve is right.</p>
+          </div>
+          <video controls muted loop playsinline preload="none" poster="img/film_bend.webp" width="1280" height="800" aria-label="A flat strip of steel runs between three rollers and comes out curved"><source src="video/bend.mp4" type="video/mp4" /></video>
         </div>
       </section>
 
-      <section id="inside" class="tint">
-        <div class="container">
-          <h2 class="section-title">Inside a cup</h2>
-          <p class="section-lead">The right cup, cut in half. The boards sit flat against the outside, so most of the cup is air. That air gives the speaker its bass.</p>
-          <figure class="named"><div class="shot"><img src="img/cutaway.webp" width="1800" height="1180" alt="The right cup cut in half from the front, with every part inside" loading="lazy" /><svg class="lines" viewBox="0 0 1800 1180" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M423 71L843 180"/><path d="M423 71L843 180"/><path class="under" d="M423 201L669 160"/><path d="M423 201L669 160"/><path class="under" d="M423 425L623 429"/><path d="M423 425L623 429"/><path class="under" d="M423 673L566 676"/><path d="M423 673L566 676"/><path class="under" d="M423 932L703 975"/><path d="M423 932L703 975"/><path class="under" d="M423 1121L776 1118"/><path d="M423 1121L776 1118"/><path class="under" d="M1377 59L839 59"/><path d="M1377 59L839 59"/><path class="under" d="M1377 201L1113 175"/><path d="M1377 201L1113 175"/><path class="under" d="M1377 354L972 221"/><path d="M1377 354L972 221"/><path class="under" d="M1377 555L781 490"/><path d="M1377 555L781 490"/><path class="under" d="M1377 944L957 1022"/><path d="M1377 944L957 1022"/></svg><span class="dot" style="--x:46.82%;--y:15.27%" aria-hidden="true">1</span><span class="dot" style="--x:37.17%;--y:13.58%" aria-hidden="true">2</span><span class="dot" style="--x:34.61%;--y:36.37%" aria-hidden="true">3</span><span class="dot" style="--x:31.45%;--y:57.29%" aria-hidden="true">4</span><span class="dot" style="--x:39.08%;--y:82.64%" aria-hidden="true">5</span><span class="dot" style="--x:43.13%;--y:94.73%" aria-hidden="true">6</span><span class="dot" style="--x:46.61%;--y:5.00%" aria-hidden="true">7</span><span class="dot" style="--x:61.82%;--y:14.83%" aria-hidden="true">8</span><span class="dot" style="--x:53.99%;--y:18.74%" aria-hidden="true">9</span><span class="dot" style="--x:43.39%;--y:41.55%" aria-hidden="true">10</span><span class="dot" style="--x:53.14%;--y:86.64%" aria-hidden="true">11</span><div aria-hidden="true"><span class="name l" style="--x:22.7%;--y:6%">Ball hinge<small>lets the cup tilt</small></span><span class="name l" style="--x:22.7%;--y:17%">Shell<small>printed</small></span><span class="name l" style="--x:22.7%;--y:36%">Bluetooth board</span><span class="name l" style="--x:22.7%;--y:57%">Outer plate<small>the board hangs on it</small></span><span class="name l" style="--x:22.7%;--y:79%">Air<small>gives the bass</small></span><span class="name l" style="--x:22.7%;--y:95%">Button</span><span class="name r" style="--x:77.3%;--y:5%">Arm<small>slides, wires inside</small></span><span class="name r" style="--x:77.3%;--y:17%">Cushion</span><span class="name r" style="--x:77.3%;--y:30%">Small magnets<small>hold the cushion</small></span><span class="name r" style="--x:77.3%;--y:47%">Speaker, 50 mm</span><span class="name r" style="--x:77.3%;--y:80%">Baffle<small>printed, in any colour</small></span></div></div><ol class="legend"><li><div><strong>Ball hinge</strong> <small>lets the cup tilt</small></div></li><li><div><strong>Shell</strong> <small>printed</small></div></li><li><div><strong>Bluetooth board</strong> </div></li><li><div><strong>Outer plate</strong> <small>the board hangs on it</small></div></li><li><div><strong>Air</strong> <small>gives the bass</small></div></li><li><div><strong>Button</strong> </div></li><li><div><strong>Arm</strong> <small>slides, wires inside</small></div></li><li><div><strong>Cushion</strong> </div></li><li><div><strong>Small magnets</strong> <small>hold the cushion</small></div></li><li><div><strong>Speaker, 50 mm</strong> </div></li><li><div><strong>Baffle</strong> <small>printed, in any colour</small></div></li></ol></figure>
-        </div>
+      <section class="column">
+        <h2>Inside</h2>
+        <p>Music comes in over Bluetooth or through a cable. The Bluetooth board turns it into an audio signal, the amplifier makes that signal strong enough, and the two speakers play it straight into the cushions. The battery sits right beside its charger. Only four thin wires cross the headband.</p>
+        <div class="tabs"><div class="tab-list" role="tablist"><button type="button" role="tab" id="inside-0" aria-controls="inside-0-panel" aria-selected="true" tabindex="0">The right cup, cut in half</button><button type="button" role="tab" id="inside-1" aria-controls="inside-1-panel" aria-selected="false" tabindex="-1">Cables</button><button type="button" role="tab" id="inside-2" aria-controls="inside-2-panel" aria-selected="false" tabindex="-1">Buttons and lights</button><button type="button" role="tab" id="inside-3" aria-controls="inside-3-panel" aria-selected="false" tabindex="-1">Colours</button></div><div class="panel" role="tabpanel" id="inside-0-panel" aria-labelledby="inside-0"><div class="scroll"><img src="img/cutaway_labels.webp" width="1600" height="1049" alt="The right cup cut in half. From the outside in: outer plate, Bluetooth board, air, speaker, baffle, cushion. The ball hinge sits at the top, a button at the bottom" loading="lazy" /></div><p>The boards sit flat against the outside, so most of the cup is air. That air gives the speaker its bass.</p></div><div class="panel" role="tabpanel" id="inside-1-panel" aria-labelledby="inside-1" hidden><div class="scroll"><img src="img/cables.webp" width="1600" height="928" alt="The headphones with see-through plastic, from the back: a thin cable runs from the left cup up through the arm, across the headband and down into the right cup" loading="lazy" /></div><p>Seven small plugs join everything. The <a href="wiring.html">wiring page</a> shows every wire.</p></div><div class="panel" role="tabpanel" id="inside-2-panel" aria-labelledby="inside-2" hidden><div class="pair"><img src="img/buttons_right.webp" width="1600" height="1200" alt="The right cup from below. Middle button: play and pause. Front button: next, hold for louder. Back button: previous, hold for quieter. Beside them the AUX socket" loading="lazy" /><img src="img/buttons_left.webp" width="1600" height="1200" alt="The left cup from below: USB-C socket, power switch with a light ring, battery button and four small battery lights" loading="lazy" /></div><p>Press the small button on the left cup, and four bars show how full the battery is.</p></div><div class="panel" role="tabpanel" id="inside-3-panel" aria-labelledby="inside-3" hidden><div class="colours"><figure><img src="img/hero_graphite.webp" width="1900" height="1500" alt="The headphones printed in graphite" loading="lazy" /><figcaption>Graphite</figcaption></figure><figure><img src="img/hero_black.webp" width="1900" height="1500" alt="The headphones printed in black" loading="lazy" /><figcaption>Black</figcaption></figure><figure><img src="img/hero_sand.webp" width="1900" height="1500" alt="The headphones printed in sand" loading="lazy" /><figcaption>Sand</figcaption></figure><figure><img src="img/hero_grey.webp" width="1900" height="1500" alt="The headphones printed in grey" loading="lazy" /><figcaption>Grey</figcaption></figure><figure><img src="img/hero_forest.webp" width="1900" height="1500" alt="The headphones printed in forest" loading="lazy" /><figcaption>Forest</figcaption></figure><figure><img src="img/hero_blue.webp" width="1900" height="1500" alt="The headphones printed in blue" loading="lazy" /><figcaption>Blue</figcaption></figure></div></div></div>
       </section>
 
-      <section id="wiring">
-        <div class="container">
-          <h2 class="section-title">Where the cables go</h2>
-          <p class="section-lead">The battery sits right beside its charger in the left cup. Only four thin wires go to the other side, hidden in the rails of the headband.</p>
-          <figure class="named"><div class="shot"><img src="img/xray.webp" width="2000" height="1160" alt="The headphones with see-through plastic, from the back: a thin cable runs from the left cup up through the arm, across the headband and down into the right cup" loading="lazy" /><svg class="lines" viewBox="0 0 2000 1160" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M470 104L975 154"/><path d="M470 104L975 154"/><path class="under" d="M470 557L593 591"/><path d="M470 557L593 591"/><path class="under" d="M470 766L608 719"/><path d="M470 766L608 719"/><path class="under" d="M470 1021L642 891"/><path d="M470 1021L642 891"/><path class="under" d="M1530 557L1366 627"/><path d="M1530 557L1366 627"/><path class="under" d="M1530 719L1418 789"/><path d="M1530 719L1418 789"/><path class="under" d="M1530 882L1393 728"/><path d="M1530 882L1393 728"/><path class="under" d="M1530 1044L1360 1018"/><path d="M1530 1044L1360 1018"/></svg><span class="dot" style="--x:48.75%;--y:13.30%" aria-hidden="true">1</span><span class="dot" style="--x:29.67%;--y:50.95%" aria-hidden="true">2</span><span class="dot" style="--x:30.38%;--y:62.00%" aria-hidden="true">3</span><span class="dot" style="--x:32.11%;--y:76.84%" aria-hidden="true">4</span><span class="dot" style="--x:68.31%;--y:54.03%" aria-hidden="true">5</span><span class="dot" style="--x:70.92%;--y:68.06%" aria-hidden="true">6</span><span class="dot" style="--x:69.65%;--y:62.72%" aria-hidden="true">7</span><span class="dot" style="--x:68.00%;--y:87.76%" aria-hidden="true">8</span><div aria-hidden="true"><span class="name l" style="--x:22.7%;--y:9%">Four thin wires<small>5 volts, ground and the sound for the left ear</small></span><span class="name l" style="--x:22.7%;--y:48%">Loop<small>gives length when you pull the band</small></span><span class="name l" style="--x:22.7%;--y:66%">Battery<small>right beside its charger</small></span><span class="name l" style="--x:22.7%;--y:88%">Charger and switch</span><span class="name r" style="--x:77.3%;--y:48%">The same loop</span><span class="name r" style="--x:77.3%;--y:62%">Bluetooth board</span><span class="name r" style="--x:77.3%;--y:76%">Amplifier<small>behind the speaker</small></span><span class="name r" style="--x:77.3%;--y:90%">Buttons</span></div></div><ol class="legend"><li><div><strong>Four thin wires</strong> <small>5 volts, ground and the sound for the left ear</small></div></li><li><div><strong>Loop</strong> <small>gives length when you pull the band</small></div></li><li><div><strong>Battery</strong> <small>right beside its charger</small></div></li><li><div><strong>Charger and switch</strong> </div></li><li><div><strong>The same loop</strong> </div></li><li><div><strong>Bluetooth board</strong> </div></li><li><div><strong>Amplifier</strong> <small>behind the speaker</small></div></li><li><div><strong>Buttons</strong> </div></li></ol></figure>
-          <h3 class="sub-title">What plugs into what</h3>
-          <p class="section-lead">Seven small plugs. You can take out the battery, the speakers and the headband without a soldering iron.</p>
-          <div class="controls">
-            <div class="panel numbered"><figure class="named"><div class="shot"><img src="img/plugs_L.webp" width="1188" height="1300" alt="The left cup from the inside, with every cable: battery, charger, power switch, battery button and the cable of the headband" loading="lazy" /><span class="dot" style="--x:84.12%;--y:43.78%" aria-hidden="true">A</span><span class="dot" style="--x:45.52%;--y:89.86%" aria-hidden="true">B</span><span class="dot" style="--x:79.35%;--y:46.02%" aria-hidden="true">C</span></div><h3>Left cup</h3><ul class="legend letters"><li data-k="A"><div><strong>Battery</strong> and its charger</div></li><li data-k="B"><div><strong>Headband</strong> four wires to the other cup</div></li><li data-k="C"><div><strong>Left speaker</strong></div></li></ul></figure></div>
-            <div class="panel numbered"><figure class="named"><div class="shot"><img src="img/plugs_R.webp" width="1188" height="1300" alt="The right cup from the inside, with every cable: the cable of the headband with its loop, the amplifier board, the Bluetooth board, three buttons and the AUX socket" loading="lazy" /><span class="dot" style="--x:54.48%;--y:89.86%" aria-hidden="true">D</span><span class="dot" style="--x:20.65%;--y:46.00%" aria-hidden="true">E</span><span class="dot" style="--x:51.61%;--y:30.46%" aria-hidden="true">F</span><span class="dot" style="--x:40.55%;--y:30.46%" aria-hidden="true">G</span></div><h3>Right cup</h3><ul class="legend letters"><li data-k="D"><div><strong>Headband</strong> four wires from the other cup</div></li><li data-k="E"><div><strong>Right speaker</strong></div></li><li data-k="F"><div><strong>Sound</strong> from Bluetooth to the amplifier</div></li><li data-k="G"><div><strong>AUX socket</strong></div></li></ul></figure></div>
-          </div>
-          <div class="links"><a class="button secondary" href="wiring.html">Wiring, wire by wire</a></div>
-        </div>
-      </section>
-
-      <section id="parts" class="tint">
-        <div class="container">
-          <h2 class="section-title">Every part, taken apart</h2>
-          <p class="section-lead">This is the real CAD model. Pull the slider, turn it with your finger or mouse, and point at a part to see what it does.</p>
+      <section class="column">
+        <h2>Take it apart</h2>
+        <p>This is the real CAD model. Pull the slider, turn it with your mouse or finger, and point at a part to see what it does.</p>
+        <div>
           <div id="view"></div>
-          <div class="viewer" id="stage"><img class="still" src="img/apart.webp" width="2000" height="1100" alt="The right cup taken apart: outer plate, Bluetooth board, shell, speaker, baffle and cushion in a row" loading="lazy" /></div>
-          <details class="all"><summary>List of all parts</summary><div class="all-lists"><div><h3>3D printed</h3><dl><dt>Baffle</dt><dd>The heart of the cup. The cushion plugs into one side, the speaker screws to the other.</dd><dt>Clamp ring</dt><dd>Presses the speaker onto its foam all around. Four screws hold it.</dd><dt>Shell</dt><dd>The outside of the cup. It also closes the air space behind the speaker.</dd><dt>Outer plate</dt><dd>Closes the cup. The board or the battery is screwed to its inside, so no screw shows.</dd><dt>Ball socket</dt><dd>Two equal halves hold the ball of the arm, like a phone holder in a car. The tighter the two screws, the firmer the cup stays where you tilt it.</dd><dt>Soft pad</dt><dd>Thin TPU between ball and socket. It makes the tilt smooth.</dd><dt>Arm</dt><dd>One piece of PET-CF. The ball at its lower end sits in the cup, the rest slides in the headband. The cable runs through its middle.</dd><dt>Soft ring</dt><dd>TPU. It lets the arm slide without rattling.</dd><dt>Charger holder</dt><dd>The charger slides in between two rails up to a stop. One screw holds the tray in the cup.</dd><dt>Light window</dt><dd>Clear PETG. Its four bars carry the light through the shell.</dd><dt>Battery holder</dt><dd>Keeps the battery away from the speaker and all screw tips.</dd><dt>Shoulder</dt><dd>Joins the arm to the headband. Left and right are the same part.</dd><dt>Lid</dt><dd>Closes the space where the wires part, and locks both rails. One screw holds it.</dd><dt>Spring rail</dt><dd>Two bent springs of PET-CF press the cups to your head. Two wires lie in the groove of each one.</dd><dt>Head mesh</dt><dd>Soft TPU. Its edges click into the rails. It is the part that rests on your head.</dd></dl></div><div><h3>Bought</h3><dl><dt>Ear cushion</dt><dd>A common oval replacement cushion with magnets. It pulls off and clicks back on.</dd><dt>Magnets</dt><dd>Round, 5 x 2 mm, glued into the baffle. The cushion snaps onto them.</dd><dt>Speaker, 50 mm</dt><dd>The speaker. It plays straight into the cushion.</dd><dt>Speaker screws</dt><dd>Four M3 screws for the clamp ring.</dd><dt>Rubber rings</dt><dd>Two small O-rings under the hinge screws. They work like springs, so the cup tilts smoothly and stays where you put it.</dd><dt>Screws</dt><dd>All M3. The heads hide under the cushion and inside the cup.</dd><dt>Threaded inserts</dt><dd>Small brass threads, melted into the plastic. Screws can go in and out many times.</dd><dt>Stop screw</dt><dd>M3. Its tip runs in the groove of the arm, so the arm cannot fall out.</dd><dt>Bluetooth board</dt><dd>XY-LA02 with a QCC5125 chip. It receives the music and turns it into an analog signal.</dd><dt>AUX socket</dt><dd>3.5 mm, to listen with a cable.</dd><dt>Button</dt><dd>Play and pause, volume, next and previous.</dd><dt>Battery button</dt><dd>The same button as on the right cup. Press it to see how full the battery is.</dd><dt>Power switch</dt><dd>Its ring lights up when the headphones are on.</dd><dt>USB-C charger</dt><dd>Charges the battery and makes the 5 volts for the boards.</dd><dt>Battery lights</dt><dd>They come on while you press the battery button. Four bars mean full, one bar means charge soon.</dd><dt>Plugs</dt><dd>Battery, speakers and the cable of the headband unplug, so each cup comes apart without a soldering iron.</dd><dt>Cable ties</dt><dd>They hold the cable of the headband at a screw post, so a pull never reaches the plug.</dd><dt>Heat-shrink tube</dt><dd>Covers the joint where the three buttons share one wire.</dd><dt>Battery</dt><dd>2000 mAh lithium cell with a protection board.</dd><dt>Lid screw</dt><dd>M3. The only screw of the headband.</dd></dl></div><div><h3>Cut to size</h3><dl><dt>Foam seal</dt><dd>Soft foam that keeps the cup airtight around the moving arm.</dd></dl></div><div><h3>Soldered by you</h3><dl><dt>Amplifier board</dt><dd>The MAX97220 amplifier on a small board with holes, with six resistors and a capacitor. It slides into two rails.</dd><dt>Wires</dt><dd>Thin silicone wire. In the headband, red and black bring 5 volts to the right cup, white and blue bring the sound to the left speaker.</dd></dl></div></div></details>
+          <div class="stage" id="stage" data-look="{&quot;shell&quot;:&quot;#383b40&quot;,&quot;face&quot;:&quot;#33363b&quot;,&quot;ring&quot;:&quot;#c8501a&quot;,&quot;dark&quot;:&quot;#17181a&quot;,&quot;knit&quot;:[&quot;#1d1f22&quot;,&quot;#6a6e75&quot;]}"><img class="still" src="img/apart.webp" width="2000" height="1100" alt="The right cup taken apart: outer plate, Bluetooth board, shell, speaker, baffle and cushion in a row" loading="lazy" /></div>
         </div>
       </section>
 
-      <section id="controls">
-        <div class="container">
-          <h2 class="section-title">Real buttons, and a clear battery sign</h2>
-          <p class="section-lead">Metal buttons at the bottom edge of the cups, where your thumb rests. Press the small one on the left cup, and four bars show how full the battery is.</p>
-          <div class="controls">
-            <div class="panel numbered"><figure class="named"><div class="shot"><img src="img/controls_R.webp" width="1400" height="1050" alt="The right cup from below: three metal buttons and the AUX socket" loading="lazy" /><svg class="lines" viewBox="0 0 1400 1050" preserveAspectRatio="none" aria-hidden="true"><path d="M530 637L607 768"/><path d="M685 522L762 654"/><path d="M383 705L460 837"/><path d="M823 330L900 461"/></svg><span class="dot" style="--x:37.86%;--y:60.65%" aria-hidden="true">1</span><span class="dot" style="--x:48.96%;--y:49.74%" aria-hidden="true">2</span><span class="dot" style="--x:27.35%;--y:67.19%" aria-hidden="true">3</span><span class="dot" style="--x:58.78%;--y:31.40%" aria-hidden="true">4</span><div aria-hidden="true"></div></div><h3>Right cup</h3><ol class="legend"><li><div><strong>Middle</strong> play and pause</div></li><li><div><strong>Front</strong> next, hold for louder</div></li><li><div><strong>Back</strong> previous, hold for quieter</div></li><li><div><strong>AUX</strong> 3.5 mm cable</div></li></ol></figure></div>
-            <div class="panel numbered"><figure class="named"><div class="shot"><img src="img/controls_L.webp" width="1400" height="1050" alt="The left cup from below: USB-C socket, power switch with a light ring and four small battery lights" loading="lazy" /><svg class="lines" viewBox="0 0 1400 1050" preserveAspectRatio="none" aria-hidden="true"><path d="M726 556L726 698"/><path d="M474 484L474 626"/><path d="M930 570L930 711"/><path d="M330 354L330 495"/></svg><span class="dot" style="--x:51.85%;--y:52.93%" aria-hidden="true">1</span><span class="dot" style="--x:33.86%;--y:46.10%" aria-hidden="true">2</span><span class="dot" style="--x:66.45%;--y:54.24%" aria-hidden="true">3</span><span class="dot" style="--x:23.57%;--y:33.69%" aria-hidden="true">4</span><div aria-hidden="true"></div></div><h3>Left cup</h3><ol class="legend"><li><div><strong>On and off</strong> the ring lights up</div></li><li><div><strong>USB-C</strong> to charge</div></li><li><div><strong>Battery button</strong> shows how full the battery is</div></li><li><div><strong>Four lights</strong> glow while you press it</div></li></ol></figure></div>
+      <section class="column">
+        <h2>Build your own ROOK</h2>
+        <p>The <a href="build.html">build guide</a> has 49 small steps. Each one has a picture, the parts it needs, and a check that tells you if it worked. You need a printer for PET-CF, ASA and soft TPU, a soldering iron, a multimeter, hex keys, a small crimping tool and a file. The largest printed part measures 84 × 104 × 37 mm.</p>
+        <video controls muted loop playsinline preload="none" poster="img/film_build.webp" width="1280" height="800" aria-label="The right cup is put together part by part"><source src="video/build.mp4" type="video/mp4" /></video>
+        <div class="pair">
+          <div class="words">
+            <h3>What it costs</h3>
+            <table>
+              <tbody><tr><th scope="row">Speakers</th><td>C$85</td></tr><tr><th scope="row">Boards, charger, buttons, wire and plugs</th><td>C$112</td></tr><tr><th scope="row">Cushions</th><td>C$22</td></tr><tr><th scope="row">Battery</th><td>C$18</td></tr><tr><th scope="row">Spring steel, with bearings and bolts to bend it</th><td>C$23</td></tr><tr><th scope="row">Magnets, screws and foam</th><td>C$34</td></tr><tr><th scope="row">Plastic</th><td>C$15</td></tr></tbody>
+              <tfoot><tr><th scope="row">Together, about</th><td>C$310</td></tr></tfoot>
+            </table>
+            <p>This is the price in normal shops. Ordered from China it is a lot less. The <a href="parts.html">parts list</a> says what to look for.</p>
+          </div>
+          <div class="words">
+            <h3>What you print</h3>
+            <figure>
+              <img src="img/plate.webp" width="1800" height="1000" alt="All printed parts of the headphones laid out next to the tool that bends the steel" loading="lazy" />
+              <figcaption>All printed parts and the bending tool, about 470 g of plastic together.</figcaption>
+            </figure>
+            <table>
+              <tbody>
+                <tr><th scope="row">PET-CF</th><td>arms, shoulders, hinges, holders</td></tr>
+                <tr><th scope="row">ASA</th><td>cups, outer plates, coloured rings</td></tr>
+                <tr><th scope="row">Soft TPU</th><td>mesh, pads of the hinges</td></tr>
+                <tr><th scope="row">PETG</th><td>battery light, bending tool</td></tr>
+              </tbody>
+            </table>
+            <p>No carbon fibre for the right cup, because it can block Bluetooth. <a href="build.html#6-print-the-rest">Step 6 of the guide</a> has the full list with all settings.</p>
           </div>
         </div>
       </section>
 
-      <section id="need" class="tint">
-        <div class="container">
-          <h2 class="section-title">What you need</h2>
-          <p class="section-lead">About C$290 if you buy every part new in a normal shop. Ordered from China it is a lot less.</p>
-          <div class="beside">
-            <div>
-              <table class="table">
-                <tbody><tr><th scope="row">Speakers<small>50 mm, 32 Ω, one pair</small></th><td>C$85</td></tr><tr><th scope="row">Electronics<small>boards, charger, buttons, wire and plugs</small></th><td>C$112</td></tr><tr><th scope="row">Cushions<small>the common oval kind with magnets</small></th><td>C$22</td></tr><tr><th scope="row">Battery<small>2000 mAh, with protection</small></th><td>C$18</td></tr><tr><th scope="row">Magnets, screws, foam and glue</th><td>C$40</td></tr><tr><th scope="row">Plastic<small>about 225 g of filament</small></th><td>C$10</td></tr></tbody>
-                <tfoot><tr><th scope="row">Together, about</th><td>C$290</td></tr></tfoot>
-              </table>
-              <div class="links" style="justify-content: flex-start"><a class="button secondary" href="parts.html">Full parts list with shops</a></div>
-            </div>
-            <div>
-              <figure class="shot"><img src="img/plate.webp" width="1800" height="1000" alt="All printed parts of the headphones laid out: two shells, two orange baffles, outer plates, battery holder, rails, arms, hinge halves and the soft mesh" loading="lazy" /></figure>
-              <ul class="facts">
-                <li><strong>Printer</strong> for PET-CF, ASA and soft TPU. The largest part is 84 × 104 × 37 mm.</li>
-                <li><strong>Tools</strong> Soldering iron, multimeter, hex keys and a small crimping tool.</li>
-                <li><strong>Skills</strong> Soldering wires to boards. No tiny parts, no metal work.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      <section class="column">
+        <h2>Strength tests</h2>
+        <p>Before anyone prints a part, the computer has already tried to break it. It took the real shape of every part, its plastic and the direction of its layers. Then it did three kinds of tests:</p>
+        <ol>
+          <li><strong>Every day.</strong> Wearing the pair, putting it on, pressing the buttons, charging it.</li>
+          <li><strong>Rough use.</strong> Twisting the band, pushing a cup to the side, a heavy bag on top.</li>
+          <li><strong>Falls.</strong> The whole pair and a single cup, from 1.2 m onto the floor.</li>
+        </ol>
+        <p>In the films, dark red shows where the plastic works hardest.</p>
+        <div class="tabs"><div class="tab-list" role="tablist"><button type="button" role="tab" id="tests-0" aria-controls="tests-0-panel" aria-selected="true" tabindex="0">Putting them on</button><button type="button" role="tab" id="tests-1" aria-controls="tests-1-panel" aria-selected="false" tabindex="-1">Twisting</button><button type="button" role="tab" id="tests-2" aria-controls="tests-2-panel" aria-selected="false" tabindex="-1">Pushing a cup</button><button type="button" role="tab" id="tests-3" aria-controls="tests-3-panel" aria-selected="false" tabindex="-1">A heavy bag</button><button type="button" role="tab" id="tests-4" aria-controls="tests-4-panel" aria-selected="false" tabindex="-1">Falling on the band</button><button type="button" role="tab" id="tests-5" aria-controls="tests-5-panel" aria-selected="false" tabindex="-1">Falling on a cup</button></div><div class="panel" role="tabpanel" id="tests-0-panel" aria-labelledby="tests-0"><video controls muted loop playsinline preload="none" poster="img/test_band_open.webp" width="1200" height="880" aria-label="Both cups are pulled apart until the band fits over a wide head."><source src="video/test_band_open.mp4" type="video/mp4" /></video><p>Both cups are pulled apart until the band fits over a wide head.</p></div><div class="panel" role="tabpanel" id="tests-1-panel" aria-labelledby="tests-1" hidden><video controls muted loop playsinline preload="none" poster="img/test_band_twist.webp" width="1200" height="880" aria-label="One cup is held, the other one is pushed to the front."><source src="video/test_band_twist.mp4" type="video/mp4" /></video><p>One cup is held, the other one is pushed to the front.</p></div><div class="panel" role="tabpanel" id="tests-2-panel" aria-labelledby="tests-2" hidden><video controls muted loop playsinline preload="none" poster="img/test_arm_out.webp" width="1200" height="880" aria-label="The arm is all the way out, and the cup is pushed sideways."><source src="video/test_arm_out.mp4" type="video/mp4" /></video><p>The arm is all the way out, and the cup is pushed sideways.</p></div><div class="panel" role="tabpanel" id="tests-3-panel" aria-labelledby="tests-3" hidden><video controls muted loop playsinline preload="none" poster="img/test_cup_bag.webp" width="1200" height="880" aria-label="30 kg lie on one cup."><source src="video/test_cup_bag.mp4" type="video/mp4" /></video><p>30 kg lie on one cup.</p></div><div class="panel" role="tabpanel" id="tests-4-panel" aria-labelledby="tests-4" hidden><video controls muted loop playsinline preload="none" poster="img/test_landing_tilt.webp" width="1200" height="880" aria-label="The whole pair falls on its headband at a slant."><source src="video/test_landing_tilt.mp4" type="video/mp4" /></video><p>The whole pair falls on its headband at a slant.</p></div><div class="panel" role="tabpanel" id="tests-5-panel" aria-labelledby="tests-5" hidden><video controls muted loop playsinline preload="none" poster="img/test_drop_face.webp" width="1200" height="880" aria-label="One cup falls on its outer plate."><source src="video/test_drop_face.mp4" type="video/mp4" /></video><p>One cup falls on its outer plate.</p></div></div>
+        <h3>Results</h3>
+        <table class="bars">
+<thead>
+<tr>
+<th>Test</th>
+<th>Strength used</th>
+<th class="bar">limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="rowgroup" colspan="3"><strong>Every day</strong></th>
+</tr>
+<tr>
+<th scope="row">Worn on an average head</th>
+<td>35 %</td>
+<td class="bar" style="--share:35%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Put on a wide head</th>
+<td>64 %</td>
+<td class="bar" style="--share:64%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Buttons pressed hard</th>
+<td>18 %</td>
+<td class="bar" style="--share:18%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Rough hands on the charging plug</th>
+<td>64 %</td>
+<td class="bar" style="--share:64%"><span></span></td>
+</tr>
+<tr>
+<th scope="rowgroup" colspan="3"><strong>Rough use</strong></th>
+</tr>
+<tr>
+<th scope="row">Band twisted</th>
+<td>77 %</td>
+<td class="bar" style="--share:77%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Cup pushed sideways</th>
+<td>31 %</td>
+<td class="bar" style="--share:31%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Cup pulled down</th>
+<td>88 %</td>
+<td class="bar" style="--share:88%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Cup tilted too far</th>
+<td>101 %</td>
+<td class="bar" style="--share:101%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Something heavy in the bag</th>
+<td>54 %</td>
+<td class="bar" style="--share:54%"><span></span></td>
+</tr>
+<tr>
+<th scope="rowgroup" colspan="3"><strong>Falls from 1.2 m</strong></th>
+</tr>
+<tr>
+<th scope="row">The pair lands on its headband</th>
+<td>past the limit</td>
+<td class="bar" style="--share:200%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">The pair lands on its headband at a slant</th>
+<td>past the limit</td>
+<td class="bar" style="--share:200%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">The pair lands flat on one cup</th>
+<td>past the limit</td>
+<td class="bar" style="--share:200%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">One cup lands on its outer plate</th>
+<td>117 %</td>
+<td class="bar" style="--share:117%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">One cup lands on its buttons</th>
+<td>199 %</td>
+<td class="bar" style="--share:199%"><span></span></td>
+</tr>
+</tbody>
+</table>
+
+        <p>The line marks the limit. In daily use everything stays below it. In rough use the hinge is the weak spot: 1 kg at the lower edge of a cup, pushed past the end of its swing, takes it right to the limit. A fall from 1.2 m onto a hard floor is another matter. When the whole pair lands on its headband or flat on one cup, a hinge half is likely to crack, so print spare ones. A single cup can crack too, most easily when it lands on its buttons or on the corner beside the hinge. The <a href="strength.html">page of the tests</a> shows each one with its film, its result and what was changed because of it.</p>
       </section>
 
-      <section id="build">
-        <div class="container">
-          <h2 class="section-title">Build it step by step</h2>
-          <p class="section-lead">47 small steps. Each one has a picture, the parts it needs, and a way to check that it worked.</p>
-          <ol class="pipeline"><li><a href="build.html#part-1-get-ready"><img src="img/board.webp" width="1800" height="960" alt="" loading="lazy" /><div><strong>Get ready</strong><span>Steps 1 to 4</span></div></a></li><li><a href="build.html#part-2-print"><img src="img/plate.webp" width="1800" height="1000" alt="" loading="lazy" /><div><strong>Print</strong><span>Steps 5 to 9</span></div></a></li><li><a href="build.html#part-3-speakers-and-cushions"><img src="img/step_magnets.webp" width="1200" height="900" alt="" loading="lazy" /><div><strong>Speakers and cushions</strong><span>Steps 10 to 13</span></div></a></li><li><a href="build.html#part-4-hinges"><img src="img/hinge.webp" width="1500" height="900" alt="" loading="lazy" /><div><strong>Hinges</strong><span>Steps 14 to 18</span></div></a></li><li><a href="build.html#part-5-headband"><img src="img/step_wires.webp" width="1200" height="700" alt="" loading="lazy" /><div><strong>Headband</strong><span>Steps 19 to 24</span></div></a></li><li><a href="build.html#part-6-right-cup"><img src="img/step_button_wires.webp" width="1200" height="900" alt="" loading="lazy" /><div><strong>Right cup</strong><span>Steps 25 to 30</span></div></a></li><li><a href="build.html#part-7-left-cup"><img src="img/step_light.webp" width="1200" height="900" alt="" loading="lazy" /><div><strong>Left cup</strong><span>Steps 31 to 36</span></div></a></li><li><a href="build.html#part-8-put-it-together"><img src="img/step_thread.webp" width="1200" height="900" alt="" loading="lazy" /><div><strong>Put it together</strong><span>Steps 37 to 43</span></div></a></li><li><a href="build.html#part-9-make-it-yours"><img src="img/worn.webp" width="1500" height="1250" alt="" loading="lazy" /><div><strong>Make it yours</strong><span>Steps 44 to 47</span></div></a></li></ol>
-          <div class="links"><a class="button primary" href="build.html">Open the build guide</a><a class="button secondary" href="wiring.html">Wiring</a></div>
-        </div>
+      <section class="column">
+        <h2>What only a real pair can show</h2>
+        <ul>
+          <li><strong>The sound.</strong> The speakers come without any data. The <a href="sound.html">sound guide</a> says how to measure and tune them.</li>
+          <li><strong>The exact fit.</strong> Some bought parts are drawn from shop photos. That is why you measure them first. The <a href="fits.html">drawings</a> say how exact the prints have to be.</li>
+          <li><strong>The strength of your prints.</strong> The tests use the numbers of the plastic makers. A wet or badly set up print is weaker.</li>
+          <li><strong>The comfort.</strong> The pair weighs about 520 g, which is on the heavy side.</li>
+          <li><strong>The battery life.</strong> About 10 hours by calculation.</li>
+        </ul>
       </section>
 
-      <section id="tests" class="tint">
-        <div class="container">
-          <h2 class="section-title">Stretched, dropped and twisted</h2>
-          <p class="section-lead">Before anyone prints a part, the computer has already tried to break it. Dark orange shows where the plastic works hardest.</p>
-          <ul class="tests"><li><img src="img/test_band_open.webp" width="1200" height="880" alt="We pulled the cups as far apart as it takes to put them on a wide head. The plastic uses 73 % of its strength." loading="lazy" /><div><strong>Stretched wide</strong><span>pulled open for a wide head. It uses 74 % of its strength.</span></div></li><li><img src="img/test_landing_tilt.webp" width="1200" height="880" alt="Nothing should snap, but the headband strips may stay a little bent." loading="lazy" /><div><strong>Dropped on the headband</strong><span>the whole headset from 1.2 m. It uses 90 % of its strength.</span></div></li><li><img src="img/test_drop_face.webp" width="900" height="660" alt="One cup fell 1.2 m onto a wooden floor and landed on its outer plate. The part hit hardest is the outer plate, at 128 % of what it can take in one knock." loading="lazy" /><div><strong>Dropped on a cup</strong><span>from 1.2 m onto a wooden floor. One spot goes past its limit, to 128 %. Expect a dent there.</span></div></li><li><img src="img/test_cup_bag.webp" width="900" height="660" alt="We laid 30 kg on one cup resting on its cushion. The plate sinks 1.1 mm and the most loaded spot uses 54 % of its strength." loading="lazy" /><div><strong>Squeezed in a bag</strong><span>with 30 kg on one cup. It uses 54 % of its strength.</span></div></li><li><img src="img/test_band_twist.webp" width="1200" height="880" alt="We grabbed one cup and turned it to the front. The band is very willing to twist: the cup moves 42 mm with only 7 N before the plastic gets near its limit." loading="lazy" /><div><strong>Twisted</strong><span>one cup turned to the front by 45 mm. It uses 97 % of its strength.</span></div></li><li><img src="img/test_hinge_stop.webp" width="1200" height="880" alt="The cup was pushed past the end of its swing with 1 kg at its lower edge, to both sides. The most loaded spot used 68 % of its strength. From about 1.3 kg the edge of the arm slot starts to dent." loading="lazy" /><div><strong>Tilted too far</strong><span>the cup pushed past the end of its swing. It uses 68 % of its strength.</span></div></li></ul>
-          <div class="links"><a class="button secondary" href="strength.html">All tests and what we changed</a><a class="button secondary" href="fits.html">Fits and drawings</a></div>
-        </div>
-      </section>
-
-      <section id="status">
-        <div class="container">
-          <h2 class="section-title">What is checked, and what is not</h2>
-          <p class="section-lead">Nobody has built a pair yet. This is what the computer says, and what only a real pair can show.</p>
-          <div class="cards">
-            <div class="card">
-              <h3>Checked on the computer</h3>
-              <ul>
-                <li><strong>It goes together.</strong> No two parts overlap, every part can reach its place, and every cable has room.</li>
-                <li><strong>It fits.</strong> Small, average and large heads get nearly the same gentle pressure.</li>
-                <li><strong>It is in balance.</strong> Both cups weigh nearly the same. The whole pair is about 500 g, which is on the heavy side.</li>
-                <li><strong>The loudness is limited.</strong> Without the resistors in front of the amplifier it could harm your ears at once. It can still play louder than is healthy, so start low.</li>
-              </ul>
-            </div>
-            <div class="card open">
-              <h3>Only a real pair can show</h3>
-              <ul>
-                <li><strong>The sound.</strong> The speakers come without any data. The sound guide says how to measure and tune them.</li>
-                <li><strong>The exact fit.</strong> Some bought parts are drawn from shop photos. That is why you measure first.</li>
-                <li><strong>The strength of your prints.</strong> The tests use the numbers of the plastic makers. A wet or badly set up print is weaker.</li>
-                <li><strong>The battery life.</strong> About 10 hours by calculation.</li>
-                <li><strong>Bluetooth range and comfort</strong> after an hour or two.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="links"><a class="button secondary" href="sound.html">How to test and tune the sound</a></div>
-        </div>
+      <section class="column">
+        <h2>BibTeX</h2>
+        <pre><code>@misc{khalid2026rook,
+  title  = {ROOK: Open-Source Bluetooth Headphones to Print and Build at Home},
+  author = {Khalid, Haroon},
+  year   = {2026},
+  url    = {https://rook.hronk.ca}
+}</code></pre>
       </section>
     </main>
-    <footer class="site-footer"><div class="container inner"><p>ROOK is open source under the MIT license. Print it, change it, share it.</p><p><a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files</a></p></div></footer>
+    <footer><div class="column"><p>ROOK is open source under the MIT license. Print it, change it, share it. <a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files</a></p></div></footer>
     <script type="module" src="js/page.js"></script>
   </body>
 </html>

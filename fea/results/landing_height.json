@@ -1,0 +1,23 @@
+{
+ "top": {
+  "hinge": 26,
+  "arm": null,
+  "steel": 18
+ },
+ "tilt": {
+  "hinge": 11,
+  "arm": null,
+  "steel": 10
+ },
+ "side": {
+  "hinge": 18,
+  "arm": null,
+  "steel": null
+ },
+ "upright": {
+  "hinge": null,
+  "arm": null,
+  "steel": null
+ },
+ "model": "860e30aa"
+}

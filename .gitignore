@@ -8,6 +8,8 @@ cad/out/cache/
 cad/out/fea/
 cad/out/frames/
 cad/out/log/
+cad/out/raw/
+cad/out/site/
 cad/out/tex/
 cad/out/*.npz
 cad/out/*.png
@@ -15,3 +17,5 @@ cad/out/t_*
 cad/out/step/headphones.step
 __tracked_surface.stl
 .wrangler/
+# words that must not go public, see site/check.py
+site/private_words.txt

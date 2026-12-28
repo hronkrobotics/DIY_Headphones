@@ -7,10 +7,10 @@ const FOV = 22
 const MODES = { all: ["Whole", [30, 13], [36, 15]], R: ["Right cup", [27, 16], [50, 20]], L: ["Left cup", [-27, 16], [-50, 20]], B: ["Headband", [27, 22], [32, 24]] }
 // names that stay on the screen when it is apart: piece, text, side of the piece (u, d, l, r), distance in mm, also on phones?
 const NAMES = {
-  all: [["mesh", "Soft mesh", "u", 9, 1], ["rail_back", "Spring rails", "l", 8], ["shoulder_R", "Shoulder", "l", 8, 1], ["foam_L", "Cushion", "d", 12, 1], ["baffle_L", "Baffle", "d", 14], ["shell_L", "Shell", "d", 40], ["battery_L", "Battery", "u", 12, 1], ["driver_R", "Speaker", "d", 14], ["shell_R", "Shell", "u", 26], ["audio_board_R", "Amplifier and cables", "d", 80], ["bluetooth_R", "Bluetooth board", "d", 12, 1], ["face_R", "Outer plate", "u", 10]],
+  all: [["mesh", "Soft mesh", "u", 9, 1], ["steel_back", "Spring steel", "l", 8], ["shoulder_R", "Shoulder", "l", 8, 1], ["foam_L", "Cushion", "d", 12, 1], ["baffle_L", "Baffle", "d", 14], ["shell_L", "Shell", "d", 40], ["battery_L", "Battery", "u", 12, 1], ["driver_R", "Speaker", "d", 14], ["shell_R", "Shell", "u", 26], ["audio_board_R", "Amplifier and cables", "d", 80], ["bluetooth_R", "Bluetooth board", "d", 12, 1], ["face_R", "Outer plate", "u", 10]],
   R: [["foam_R", "Cushion", "d", 9, 1], ["holders_R", "Magnets", "u", 9], ["baffle_R", "Baffle", "d", 9, 1], ["driver_R", "Speaker", "d", 9, 1], ["clamp_R", "Clamp ring", "u", 9], ["socket_out_R", "Ball hinge", "u", 6, 1], ["arm_R", "Arm", "r", 8, 1], ["shell_R", "Shell", "u", 14, 1], ["button_2_R", "Buttons", "d", 7, 1], ["cable_R_band", "Cables", "u", 7, 1], ["bluetooth_R", "Bluetooth board", "d", 9, 1], ["face_R", "Outer plate", "u", 9]],
   L: [["foam_L", "Cushion", "d", 9, 1], ["holders_L", "Magnets", "u", 9], ["baffle_L", "Baffle", "d", 9, 1], ["driver_L", "Speaker", "d", 9, 1], ["clamp_L", "Clamp ring", "u", 9], ["socket_out_L", "Ball hinge", "u", 6, 1], ["arm_L", "Arm", "l", 8, 1], ["shell_L", "Shell", "u", 14, 1], ["switch_L", "Power switch", "d", 7, 1], ["cable_L_band", "Cables", "u", 7, 1], ["battery_L", "Battery", "d", 9, 1], ["cradle_L", "Battery holder", "u", 9], ["face_L", "Outer plate", "u", 9]],
-  B: [["mesh", "Soft mesh", "u", 7, 1], ["rail_front", "Spring rails", "r", 7, 1], ["shoulder_R", "Shoulder", "l", 7, 1], ["shoulder_L", "Shoulder", "r", 7], ["cover_R", "Lid", "r", 7, 1], ["cable_band", "Four wires", "l", 7]],
+  B: [["mesh", "Soft mesh", "u", 7, 1], ["steel_front", "Spring steel", "r", 7, 1], ["shoulder_R", "Shoulder", "l", 7, 1], ["shoulder_L", "Shoulder", "r", 7], ["cover_R", "Lid", "r", 7, 1], ["cable_band", "Four wires", "l", 7]],
 }
 const HOW = { printed: "3D printed", bought: "Bought", cut: "Cut to size", made: "Soldered by you" }
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * t * (t * (6 * t - 15) + 10), rad = Math.PI / 180
@@ -34,7 +34,7 @@ export async function mount(stage, bar, { calm = false } = {}) {
   }
   const glow = m => { if (!hot.has(m)) { const c = m.clone(); c.emissive = new T.Color("#ff6a21"); c.emissiveIntensity = 0.5; hot.set(m, c) } const c = hot.get(m); c.color.copy(m.color); return c }
   function paint(c) {
-    for (const m of ["shell", "face", "ring", "dark", "rail"]) mats[m]?.color.set(c[m])
+    for (const m of ["shell", "face", "ring", "dark"]) mats[m]?.color.set(c[m])
     for (const m of ["arm", "soft"]) mats[m]?.color.set(c.dark)
     const g = weave.getContext("2d", { willReadFrequently: true }), [a, b] = c.knit.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))); g.drawImage(knitC, 0, 0, 256, 256)
     const d = g.getImageData(0, 0, 256, 256); for (let i = 0; i < d.data.length; i += 4) { const f = d.data[i] / 255; for (let k = 0; k < 3; k++) d.data[i + k] = a[k] + (b[k] - a[k]) * f } g.putImageData(d, 0, 0); yarn.needsUpdate = true; wake()
@@ -56,13 +56,13 @@ export async function mount(stage, bar, { calm = false } = {}) {
   // ---- page: buttons, slider, names, card
   const S = { mode: "all", k: 0, az: 0, el: 0, zoom: 1, sway: !calm, pin: null }, small = () => stage.clientWidth < 640
   const button = (text, on, props = {}) => el("button", { type: "button", textContent: text, onclick: on, ...props })
-  const picks = Object.entries(MODES).map(([m, [t]]) => { const b = button(t, () => show(m)); b.dataset.mode = m; return b }), group = el("div", { className: "segmented" }, ...picks); group.setAttribute("role", "group"); group.setAttribute("aria-label", "What to show")
-  bar.className = "view-bar"; bar.replaceChildren(group)
+  const picks = Object.entries(MODES).map(([m, [t]]) => { const b = button(t, () => show(m)); b.dataset.mode = m; return b }), group = el("div", { className: "tab-list" }, ...picks); group.setAttribute("role", "group"); group.setAttribute("aria-label", "What to show")
+  bar.replaceChildren(group)
   const slider = el("input", { type: "range", min: 0, max: 100, value: 0 }); slider.setAttribute("aria-label", "From together to apart")
-  const keys = el("div", { className: "keys" }, button("\u2212", () => zoom(1 / 1.25), { ariaLabel: "Smaller" }), button("+", () => zoom(1.25), { ariaLabel: "Bigger" }), button("Reset view", () => { S.pin = null; look(null); home() }))
+  const keys = el("div", {}, button("\u2212", () => zoom(1 / 1.25), { ariaLabel: "Smaller" }), button("+", () => zoom(1.25), { ariaLabel: "Bigger" }), button("Reset view", () => { S.pin = null; look(null); home() }))
   stage.after(el("div", { className: "view-tools" }, el("label", {}, "Together", slider, "Apart"), keys))
   const names = el("div", { className: "names" }), tip = el("div", { className: "part-tip", hidden: true }); names.setAttribute("aria-hidden", "true"); names.style.visibility = "hidden"; stage.append(names, tip)
-  cv.tabIndex = 0; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "3D model of the headphones. The arrow keys turn it. The list below names every part."); stage.prepend(cv)
+  cv.tabIndex = 0; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "3D model of the headphones. The arrow keys turn it. The parts page names every part."); stage.prepend(cv)
   slider.addEventListener("input", () => { S.sway = false; glide = null; S.k = slider.value / 100; wake() })
 
   let W = 1, H = 1, asked = false, near = false, last = 0, glide = null, spin = [0, 0], down = null, tags = [], seen = [], t0 = 0, started = false
@@ -114,7 +114,7 @@ export async function mount(stage, bar, { calm = false } = {}) {
     for (const p of seen) p.o.position.copy(way(p)).multiplyScalar(ease(S.k)).add(p.home)
     S.now = sway; frame(sway); gl.render(scene, cam); draw(); if (busy) wake(); else last = 0
   }
-  new IntersectionObserver(e => { near = e.at(-1).isIntersecting; last = 0; wake(); if (near && !started && e.at(-1).intersectionRatio > 0.35) { started = true; setTimeout(() => S.k < 0.02 && go({ k: 1 }, 2600), 700) } }, { threshold: [0, 0.4] }).observe(stage)
+  new IntersectionObserver(e => { near = e.at(-1).isIntersecting; last = 0; wake(); if (near && !started && e.at(-1).intersectionRatio > 0.35) { started = true; setTimeout(() => S.sway && S.k < 0.02 && go({ k: 1 }, 2600), 700) } }, { threshold: [0, 0.4] }).observe(stage)
   document.addEventListener("visibilitychange", () => { last = 0; wake() })
   new ResizeObserver(() => { const was = small.was; W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return; small.was = small(); gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); if (was !== undefined && was !== small()) show(S.mode, true); for (const t of tags) t.w = 0; if (near) { frame(S.now || 0); gl.render(scene, cam); draw() } }).observe(stage)
 

@@ -7,12 +7,15 @@ The numbers assume a tuned printer: sizes within 0.1 mm, holes coming out about 
 | Fit | How exact | How to measure it | Too tight: do this | Too loose: do this |
 |---|---|---|---|---|
 | Arm in shoulder | arm 9.5 to 9.7 round, 8.3 to 8.5 across the flats | arm at three places; hole with the inside jaws | sand the arm along its length; check it is not bent | fore and aft rocking of the cup is normal (about 2 mm at the ear with the arm far out). More than 3 mm: print the arm again |
-| Ball in the hinge | ball 14.3 to 14.5; flat faces of the halves truly flat | ball between the jaws; halves on a flat table | halves touch before the cup holds: sand the pad, or check the ball | add a strip of thin tape behind a pad, or print thicker pads |
-| Hinge half in the shell | half 31.9 to 32.1 long, its two ears 6.4 to 6.6 thick | it drops in by itself and does not rock on the two steps | sand its rounded corners | it rocks: a strip of tape under the loose ear |
-| Rail end in shoulder | rail 7.4 to 7.6 wide, 2.9 to 3.1 thick | rail end; pocket with the inside jaws | file the rail end a little at a time | a little play goes away when worn. A lot: wrap one turn of thin tape on the end |
-| Wires and mesh in the rail groove | groove 1.25 to 1.45 high, mouth 0.85 to 1.05 | the mesh edge should click in; a 1.2 mm wire presses in with a fingernail | clean the groove with a folded strip of sandpaper | mesh edge slips out: a few small dots of soft glue |
+| Ball in the hinge | ball 13.3 to 13.5; flat faces of the halves truly flat | ball between the jaws; halves on a flat table | halves touch before the cup holds: sand the pad, or check the ball | add a strip of thin tape behind a pad, or print thicker pads |
+| Hinge halves in the shell | both 31.9 to 32.1 long, their ears 6.4 to 6.6 thick; nose of the outer one 9.6 to 9.8 wide | the outer half drops in by itself, lies flat and does not rock | sand its rounded corners, or the sides of the nose | it rocks: a strip of tape under the loose ear |
+| Steel in the shoulder | strip 7.9 to 8.1 wide, 0.77 to 0.83 thick; slot 8.1 to 8.3 wide, 0.85 to 1.05 high | caliper on the strip; push the strip into the slot by hand | a few strokes with a thin file in the slot, never on the steel | a little play is normal and goes away when worn. A lot: one turn of thin tape on the end |
+| Length of the steel | 139 to 139.5 along the curve | lay it into the gauge: both ends reach the ends of the walls, or stand out by a hair | file one end | one that is more than 0.5 short presses on the lid instead of the shoulder: cut a new one |
+| Notches in the steel, for the ears of the lid | 2.7 to 3.3 wide, 1.7 to 2.3 deep | lay the lid on: both ears drop in | file the notch wider | nothing to do, the notch only stops the steel from sliding out |
+| Steel and wires in the edge of the mesh | hollow 8.1 to 8.3 wide, 2.2 to 2.4 high | the strip with two wires on it slides through | a drop of soapy water, or thinner tape around the wires | nothing to do |
+| Mesh against the shoulder | ridge 0.85 to 0.95 high, groove 0.95 to 1.05 deep | push them together: no step under your fingernail | clean the groove with a needle | the seam stays open: check that the steel sits all the way in |
 | Baffle on shell | both joint faces flat within 0.15 per 100 mm; 1 mm foam tape in the step of the rim | lay the part on glass; no gap wider than a sheet of paper or two | screw will not start: open the baffle hole with a 3.6 mm drill | air leak (weak bass): check the tape goes all the way round, or use slightly thicker tape |
-| Magnets on their step | step 2.0 to 2.2 deep | depth rod of the caliper | magnet stands proud: sand the step or use less glue | cushion holds weakly: a disc of paper under the magnet |
+| Magnets in the baffle | hole 5.1 to 5.3, between its three ribs 4.6 to 4.8 | a magnet goes in with a firm push and ends just below the surface | push it with a flat screwdriver, or scrape the ribs a little | it falls out: one turn of thin tape around the magnet |
 | Outer plate in its recess | plate 0.3 smaller than the recess, its edge stands out by 0.4 | width of plate and recess | sand the plate edge | a gap up to 0.3 is only looks |
 | Buttons side by side | hole 12.0 to 12.2 | inside jaws | open the hole with a round file | the nut takes up the play |
 | Lid in shoulder | 0.15 gap on each side, step under 0.2 | feel it with a fingernail | sand the lid edges | a step: check that nothing is trapped under the lid |
@@ -22,19 +25,26 @@ The numbers assume a tuned printer: sizes within 0.1 mm, holes coming out about 
 
 **Speaker clamp ring.** It holds the speaker by its rim. Tighten its four screws evenly until the ring is snug; do not bend it.
 
-**If your printer is off by 0.2 mm**, the foam tape may not seal everywhere, the rail ends need some filing and the four screws of the outer plate may go in slightly crooked. Tune the printer first.
+**If your printer is off by 0.2 mm**, the foam tape may not seal everywhere, the slots for the steel may need some filing and the four screws of the outer plate may go in slightly crooked. Tune the printer first.
 
 ## Drawings
 
 Sizes are in mm. A size written as two numbers gives the smallest and largest the printed part may measure. A boxed size is the exact target; the small frame next to it says how far off it may be. A letter in a square marks the face that the others are measured from.
 
 ![Arm](docs/drawings/arm.svg)
-![Hinge half](docs/drawings/socket.svg)
+
+![Hinge halves](docs/drawings/socket.svg)
+
 ![Shoulder](docs/drawings/shoulder.svg)
-![Rail](docs/drawings/rail.svg)
+
+![Steel strip](docs/drawings/steel.svg)
+
 ![Baffle](docs/drawings/baffle.svg)
+
 ![Shell, right](docs/drawings/shell_right.svg)
+
 ![Outer plate, right](docs/drawings/outer_plate_right.svg)
+
 ![Speaker clamp ring](docs/drawings/clamp.svg)
 
 The full sums behind these limits: `python cad/tolerances.py`. To redraw the sheets after a change: `python cad/drawings.py`.

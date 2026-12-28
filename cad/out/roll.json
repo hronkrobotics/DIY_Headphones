@@ -1,0 +1,32 @@
+{
+ "1000": {
+  "turns": 6.4,
+  "mm": 7.99,
+  "screw_N": 90,
+  "pull_N": 16,
+  "energy_N": 16,
+  "tightest": 31.0,
+  "radius_after_6_turns": 85,
+  "one_mark_mm": 2.2
+ },
+ "1250": {
+  "turns": 7.3,
+  "mm": 9.08,
+  "screw_N": 111,
+  "pull_N": 19,
+  "energy_N": 19,
+  "tightest": 27.3,
+  "radius_after_6_turns": 131,
+  "one_mark_mm": 2.1
+ },
+ "1500": {
+  "turns": 8.1,
+  "mm": 10.17,
+  "screw_N": 130,
+  "pull_N": 23,
+  "energy_N": 23,
+  "tightest": 24.5,
+  "radius_after_6_turns": 239,
+  "one_mark_mm": 2.0
+ }
+}

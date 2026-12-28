@@ -3,6 +3,7 @@ import json, os, sys, time, hashlib, numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from parts import *
+from fit import OUT as REACH_OUT, SHOW, HALF, S2
 import soft
 VOX = .5
 def points(T, step=.6):
@@ -90,7 +91,7 @@ def key(y): return np.array([19.65, y, Z_PCB]), np.array([0, 0, -1.])
 def gpad(k): f = made.GAUGE_AT.location; return at(f, 3.3*k, 0, 2.55), to(f, 0, 0, 1)
 def spot(x, y): return np.array([x, y, Z_PCB]), np.array([0, 0, -1.])
 LOOP = 102.0                                                                # cable between the arm and the screw post when the headband is pulled out all the way
-def loop_at(show): return LOOP+ARM_OUT[1]-show
+def loop_at(show): return LOOP+REACH_OUT[1]-show
 GATHER, GDIR = at(SPLICE, 5.2, 0, 0), to(SPLICE, 1, 0, 0)                     # the button wires come together here
 def slot(i): f = SPLICE*Pos(5.2, 0, 0); return at(f, 0, *[(0, 0), (1.0, -1.25), (1.0, 1.25), (2.2, 0)][i]), GDIR
 ROUND = {2: (math.pi, 0), 3: (7*math.pi/6, math.pi/2, -math.pi/6), 4: (math.pi, math.pi/2, -math.pi/2, 0)}               # a row of 2, 3 or 4 wires becomes a round bundle like this, so that none has to cross another
@@ -140,17 +141,17 @@ def route(c, S, lean=LEAN, loop=loop_at(SHOW), steps=4500, h=1.1, only=None):
             a = ROUND[n][rank[i]]+tw if n > 1 else 0; Y = T+rb*(np.cos(a)[:, None]*E1+np.sin(a)[:, None]*E2) if n > 1 else T; line = np.where(near, A[i]+dA[i]*s[:, None], B[i]+dB[i]*(L-s)[:, None]); P = (1-w)*line+w*Y if n > 1 else T.copy(); P[0], P[1], P[-1], P[-2] = A[i], A[i]+dA[i]*h, B[i], B[i]+dB[i]*h
             R.append(dict(P=P, r=.5 if q.get('jacket') else WIRE/2, group=g, rb=rb, free=min(int(AWAY/h), k//3), jacket=q.get('jacket'), L=q['more']*length(P) if q.get('more') else None)); N.append((q['id'], q['w'][i][0]))
     P, it = relax(R, S, steps); return [(*n, p, r['r'], r.get('jacket')) for n, p, r in zip(N, P, R)], it
-# --- headband: two wires in the groove of each rail, world frame ---------------------------------------
+# --- headband: two wires over the steel in each edge of the mesh, world frame ---------------------------
 def band_wires():
-    k = .63; W = []; x0 = RAIL_Y-RAIL[0]/2+GROOVE[0]-1.3; half = np.array([(46.6, .62, 0), (48.6, 1.3, 0), (51, 3.2, 0), (53.5, 5.7, 0), (56, 8.0, 0), (58.6, 10.6, 0), (61, 13.0, 0), (63.4, 15.1, 0), (66, 16.2, 0), (68.6, x0-.03, 0), (73, x0, 0), (82, x0, 0)])
-    C = spline(half, 60); t = np.gradient(C[:, :2], axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); a = np.radians(90*np.clip((50.5-C[:, 0])/3.5, 0, 1)); off = np.c_[-t[:, 1]*np.cos(a), t[:, 0]*np.cos(a), np.sin(a)]*k     # above each other in the arm, then side by side
+    k = .63; W = []; x0, z0 = RAIL_Y-1.4, SLOT[1]/2-IN+SLOT[2]/2; half = np.array([(50.6, .62, 0), (52.6, 1.5, 0), (55, 4.4, 0), (57.4, 7.6, .05), (59.7, 10.3, .15), (61.8, 12.7, z0-.15), (63.8, 14.8, z0), (66, 16.2, z0), (68.6, x0-.03, z0), (73, x0, z0), (82, x0, z0)])
+    C = spline(half, 60); t = np.gradient(C[:, :2], axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); a = np.radians(90*np.clip((54.5-C[:, 0])/3.5, 0, 1)); off = np.c_[-t[:, 1]*np.cos(a), t[:, 0]*np.cos(a), np.sin(a)]*k     # above each other in the arm, then side by side
     for colour, y, i in (('red', -1, 1), ('black', -1, -1), ('white', 1, 1), ('blue', 1, -1)):
-        h = C+i*off; mid = [(s, x0+i*k, 0) for s in np.linspace(92, band.LEN-92, 13)]; far = [(band.LEN-s, a, b) for s, a, b in h[::-1]]
+        h = C+i*off; mid = [(s, x0+i*k, z0) for s in np.linspace(90, band.LEN-90, 13)]; far = [(band.LEN-s, a, b) for s, a, b in h[::-1]]
         W.append([colour, WIRE, spline([list((band.station(s)*Pos(y*a, b)).position) for s, a, b in [*h, *mid, *far]], 190)])
     return W
 def in_arm(c):
     "the braided sleeve inside the arm, from the hinge to the shoulder, in the cup frame"
-    a, d = tube_end(); up = np.array([list((CUP[c].inverse()*Pos(*band.at(s)*[1 if c == 'R' else -1, 1, 1])).position) for s in (20, 47.0)]); return [up[1], up[0], a-d*12, a-d*5]
+    a, d = tube_end(); return [np.array([*(CUP[c].inverse()*Pos(*band.at(s)*[1 if c == 'R' else -1, 1, 1])).position]) for s in np.linspace(50.5, HALF-S2-REST_E+1, 9)]+[a-d*13, a-d*9, a-d*5]
 def thin(P, step=2.1):
     "fewer points on the same curve, closer together where it bends"
     n = max(4, int(length(P)/step)); return spline(P, n)
@@ -197,5 +198,5 @@ if __name__ == '__main__':
             print(c, 'wires closest to each other', close[:6]); OUT += pack(c, W); worst += [(g, c, a, b, n, x) for a, b, g, n, x in E.values()]; b = min((bend(w[2][1:-1]), w[0], w[1]) for w in W if w[1] != 'braid'); print(c, len(W), 'wires, tightest bend %.1f mm (%s %s)' % b)
         E, close = exact(None, [('band', k, P, d/2, None) for k, d, P in band_wires()]); print('headband: smallest gaps', sorted((g, b, n, x) for a, b, g, n, x in E.values()), 'wires closest to each other', close[:3])
         worst.sort(); print('smallest gaps', [f'{c} {a} {b}: {g:.2f} to {n} at {x}' for g, c, a, b, n, x in worst[:8]])
-        for c, show, lean, L, b, g, P in ex.map(poses, [(c, show, lean, R[c][0]) for c in 'RL' for show in (ARM_OUT[0], 29.4, ARM_OUT[1]) for lean in (HINGE[0], 14., HINGE[1])]): print(f'  loop {c} arm out {show:4.1f} tilt {lean:3.0f}: {L:5.1f} mm, bend {b:3.1f}, gap {g:4.2f}')
+        for c, show, lean, L, b, g, P in ex.map(poses, [(c, show, lean, R[c][0]) for c in 'RL' for show in (REACH_OUT[0], 37.4, REACH_OUT[1]) for lean in (HINGE[0], 14., HINGE[1])]): print(f'  loop {c} arm out {show:4.1f} tilt {lean:3.0f}: {L:5.1f} mm, bend {b:3.1f}, gap {g:4.2f}')
     WF.write_text(json.dumps(OUT, separators=(',', ':'))); print(len(OUT), 'cables', round(time.time()-t), 's')

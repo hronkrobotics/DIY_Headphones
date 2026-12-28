@@ -1,0 +1,3 @@
+/* Without JavaScript nothing can be opened, so everything is open. */
+.panel[hidden] { display: block !important; }
+.tab-list { display: none; }

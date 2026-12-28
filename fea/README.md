@@ -11,11 +11,16 @@ uv pip install --python .venv-fea -r fea/requirements.txt
 .venv-fea/Scripts/python fea/arm.py         pushing, pulling and tilting a cup
 .venv-fea/Scripts/python fea/cup.py         everyday loads on a cup: thumb, buttons, plug, full bag
 .venv-fea/Scripts/python fea/drop.py        dropping one cup on the floor
+.venv-fea/Scripts/python fea/arm.py knock   how much the end of the hinge's swing takes in one knock. landing.py needs it
 .venv/Scripts/python fea/landing.py         dropping the whole headset (beams and two heavy cups, one minute)
+.venv/Scripts/python fea/landing.py high    the same from many heights: from where on does something break?
+.venv-fea/Scripts/python fea/film.py        the films of all tests that are newer than their film
 .venv/Scripts/python fea/page.py            writes STRENGTH.md from the results
 ```
 
-The first line of every script says which tests it knows. A drop takes about five minutes and needs 5 GB of memory. `ROOM=3` lets a test start with 3 GB free, `PIECES=file.npz` takes other parts than the exported ones.
+The first line of every script says which tests it knows. A drop takes about 13 minutes and up to 12 GB of memory, every other test a few minutes and less memory. A test waits until 5 GB are free, `ROOM=3` lets it start with 3 GB, `PIECES=file.npz` takes other parts than the exported ones.
+
+Every result notes which state of the parts it was made with. After a change to a part, `page.py` and `site/check.py` name the tests that have to run again.
 
 ## The toolbox, `solid.py`
 
@@ -40,5 +45,6 @@ World: x to the right ear, y to the front, z up. Units: mm, N, MPa, grams. `cut`
 - Loose parts need a weak bond in the contact: `contact=[('a', 'b', .02)]`. `500` means wedged in.
 - Glued lists have no gaps and no screws. A peak exactly on the edge where two parts are glued is often not real: look at the picture.
 - Always repeat the worst case with a finer mesh (`edge` × 0.7). If the peak changes by more than 15 %, the first mesh was too coarse.
+- Where two surfaces nearly touch, the mesh can lose a patch of a part, and the result means nothing. `tets()` looks for such holes after every mesh, tries again with finer settings, and stops when a patch is still missing. Let pieces overlap by 0.4 mm or more, or keep them that far apart.
 - Every test uses 8 threads. Run one drop at a time.
 - Dropping a stiffer part is not always better: it stops harder. Try it before you make a wall thicker.

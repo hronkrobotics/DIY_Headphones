@@ -1,0 +1,23 @@
+{
+ "title": "Pulling at the steel",
+ "text": "We pulled each strip with 30 N, about the weight of 3 kg. The ears of the lid used 83 % of their strength; pushed inwards, the shoulder used 3 %.",
+ "peak": 0.827,
+ "scale": 1,
+ "parts": {
+  "cover_R": {
+   "use": 0.827,
+   "at": [
+    56.1,
+    -11.1,
+    119.3
+   ],
+   "MPa": {
+    "along": 61.2,
+    "across": 17.8,
+    "shear": 13.1
+   },
+   "moves": 0.31
+  }
+ },
+ "model": "860e30aa"
+}

@@ -19,16 +19,19 @@
    12.35,
    6.5
   ],
-  "rail_play_distance_mm": 130,
+  "steel_play_distance_mm": 130,
+  "steel_mm": {
+   "width": 0.1,
+   "thickness": 0.03
+  },
   "draws": 100000
  },
  "code": {
-  "pocket_w0": 0.15,
-  "pocket_w1": 0.15,
-  "pocket_t": 0.25,
-  "mesh_out": 1.8499999999999996,
-  "mesh_bead": 1.25,
-  "mesh_neck": 0.95,
+  "slot_more": 0.05,
+  "ear_less": 0.25,
+  "ear_short": 0.15,
+  "ridge": 0.9,
+  "groove": 1.0,
   "seal_tape": 1.0,
   "driver_post": 0.3,
   "post_off": 0.15,
@@ -47,6 +50,7 @@
   "floor_z": 1.55,
   "rec_w": 13.0,
   "rec_h": 7.2,
+  "slot_end": 0.3,
   "stop_play": 0.1,
   "usb_front": 0.6,
   "charger_z": 2.3,
@@ -55,32 +59,32 @@
  "tuned": {
   "a_arm_slides": {
    "nominal": 0.36,
-   "worst_min": 0.037,
+   "worst_min": 0.039,
    "worst_max": 0.46,
-   "typical": 0.223,
-   "p05": 0.117,
-   "p995": 0.317,
+   "typical": 0.224,
+   "p05": 0.118,
+   "p995": 0.318,
    "share_bad": 0.0
   },
   "a_wobble_short": {
-   "nominal": 0.668,
-   "worst_min": 0.111,
-   "worst_max": 0.854,
-   "typical": 0.483,
-   "p05": 0.259,
-   "p995": 0.705,
-   "engaged": 47.9,
-   "lever": 89.0
+   "nominal": 0.581,
+   "worst_min": 0.097,
+   "worst_max": 0.743,
+   "typical": 0.42,
+   "p05": 0.225,
+   "p995": 0.613,
+   "engaged": 52.1,
+   "lever": 84.1
   },
   "a_wobble_long": {
-   "nominal": 2.52,
-   "worst_min": 0.42,
-   "worst_max": 3.22,
-   "typical": 1.82,
-   "p05": 0.974,
-   "p995": 2.665,
-   "engaged": 15.1,
-   "lever": 105.5
+   "nominal": 2.67,
+   "worst_min": 0.445,
+   "worst_max": 3.411,
+   "typical": 1.928,
+   "p05": 1.032,
+   "p995": 2.823,
+   "engaged": 13.9,
+   "lever": 103.0
   },
   "a_twist_deg": {
    "nominal": 4.438,
@@ -91,22 +95,22 @@
    "p995": 4.694
   },
   "b_gap_after_clamping": {
-   "nominal": 0.586,
-   "worst_min": -0.021,
-   "worst_max": 1.304,
-   "typical": 0.641,
-   "p05": 0.433,
-   "p995": 0.851,
+   "nominal": 0.588,
+   "worst_min": -0.017,
+   "worst_max": 1.303,
+   "typical": 0.643,
+   "p05": 0.435,
+   "p995": 0.852,
    "share_bad": 0.0,
    "squeeze_assumed": 0.2
   },
   "b_squeeze_possible": {
-   "nominal": 0.483,
-   "worst_min": 0.19,
-   "worst_max": 0.83,
-   "typical": 0.51,
-   "p05": 0.41,
-   "p995": 0.611
+   "nominal": 0.485,
+   "worst_min": 0.192,
+   "worst_max": 0.832,
+   "typical": 0.512,
+   "p05": 0.412,
+   "p995": 0.613
   },
   "b_half_to_wall": {
    "nominal": 0.35,
@@ -117,7 +121,7 @@
    "p995": 0.472,
    "share_bad": 0.0
   },
-  "c_rail_width": {
+  "c_steel_width": {
    "nominal": 0.3,
    "worst_min": 0.0,
    "worst_max": 0.4,
@@ -126,58 +130,94 @@
    "p995": 0.32,
    "share_bad": 0.0
   },
-  "c_rail_thick": {
+  "c_steel_thick": {
    "nominal": 0.25,
-   "worst_min": -0.05,
-   "worst_max": 0.35,
+   "worst_min": 0.02,
+   "worst_max": 0.28,
    "typical": 0.15,
-   "p05": 0.03,
-   "p995": 0.27,
-   "share_bad": 0.001
+   "p05": 0.061,
+   "p995": 0.239,
+   "share_bad": 0.0
   },
   "c_play_at_ear": {
-   "nominal": 2.167,
+   "nominal": 0.888,
    "worst_min": 0.0,
-   "worst_max": 3.033,
-   "typical": 1.298,
-   "p05": 0.261,
-   "p995": 2.35,
-   "engaged": 15.0
+   "worst_max": 1.14,
+   "typical": 0.049,
+   "p05": 0.0,
+   "p995": 0.801,
+   "engaged": 15.5,
+   "bent": 0.144
   },
-  "d_wire_height": {
+  "l_ear_length": {
+   "nominal": 0.375,
+   "worst_min": -0.125,
+   "worst_max": 0.275,
+   "typical": 0.302,
+   "p05": 0.062,
+   "p995": 0.475,
+   "share_bad": 0.0
+  },
+  "l_ear_depth": {
    "nominal": 0.25,
-   "worst_min": -0.0,
-   "worst_max": 0.3,
-   "typical": 0.15,
-   "p05": 0.055,
-   "p995": 0.246,
-   "share_bad": 0.0
+   "worst_min": -0.15,
+   "worst_max": 0.65,
+   "typical": 0.251,
+   "p05": -0.023,
+   "p995": 0.517,
+   "share_bad": 0.009
   },
-  "d_edge_height": {
-   "nominal": 0.2,
-   "worst_min": -0.1,
-   "worst_max": 0.3,
-   "typical": 0.1,
-   "p05": -0.02,
-   "p995": 0.221,
-   "share_bad": 0.0
-  },
-  "d_edge_clicks_in": {
-   "nominal": 0.2,
-   "worst_min": 0.1,
-   "worst_max": 0.5,
-   "typical": 0.3,
-   "p05": 0.178,
-   "p995": 0.42,
-   "share_bad": 0.0
-  },
-  "d_depth": {
-   "nominal": 0.2,
-   "worst_min": -0.2,
+  "n_steel_end": {
+   "nominal": 0.3,
+   "worst_min": -0.05,
    "worst_max": 0.4,
+   "typical": 0.174,
+   "p05": 0.039,
+   "p995": 0.312,
+   "share_bad": 0.0
+  },
+  "o_nose_side": {
+   "nominal": 0.3,
+   "worst_min": 0.0,
+   "worst_max": 0.4,
+   "typical": 0.2,
+   "p05": 0.079,
+   "p995": 0.321,
+   "share_bad": 0.0
+  },
+  "d_steel_width": {
+   "nominal": 0.3,
+   "worst_min": 0.0,
+   "worst_max": 0.4,
+   "typical": 0.2,
+   "p05": 0.078,
+   "p995": 0.322,
+   "share_bad": 0.0
+  },
+  "d_steel_and_wire": {
+   "nominal": 0.4,
+   "worst_min": 0.12,
+   "worst_max": 0.48,
+   "typical": 0.3,
+   "p05": 0.201,
+   "p995": 0.399,
+   "share_bad": 0.0
+  },
+  "m_seam_step": {
+   "nominal": 0.0,
+   "worst_min": -0.1,
+   "worst_max": 0.1,
+   "typical": -0.0,
+   "p05": -0.06,
+   "p995": 0.06
+  },
+  "m_ridge": {
+   "nominal": 0.1,
+   "worst_min": -0.0,
+   "worst_max": 0.2,
    "typical": 0.1,
-   "p05": -0.035,
-   "p995": 0.236,
+   "p05": 0.04,
+   "p995": 0.16,
    "share_bad": 0.0
   },
   "e_screw_room": {
@@ -196,16 +236,16 @@
    "worst_min": 0.0,
    "worst_max": 0.312,
    "typical": 0.156,
-   "p05": 0.061,
-   "p995": 0.25
+   "p05": 0.063,
+   "p995": 0.249
   },
   "e_seal_squeeze": {
    "nominal": 0.4,
    "worst_min": -0.112,
    "worst_max": 0.6,
    "typical": 0.244,
-   "p05": 0.091,
-   "p995": 0.395,
+   "p05": 0.09,
+   "p995": 0.396,
    "share_bad": 0.0
   },
   "k_driver_clamped": {
@@ -213,27 +253,45 @@
    "worst_min": 0.1,
    "worst_max": 0.5,
    "typical": 0.3,
-   "p05": 0.179,
-   "p995": 0.42,
+   "p05": 0.181,
+   "p995": 0.421,
+   "share_bad": 0.0
+  },
+  "f_magnet_grip": {
+   "nominal": 0.2,
+   "worst_min": 0.05,
+   "worst_max": 0.45,
+   "typical": 0.25,
+   "p05": 0.13,
+   "p995": 0.372,
+   "share_bad": 0.0
+  },
+  "f_magnet_room": {
+   "nominal": 0.3,
+   "worst_min": 0.05,
+   "worst_max": 0.45,
+   "typical": 0.25,
+   "p05": 0.13,
+   "p995": 0.372,
    "share_bad": 0.0
   },
   "f_magnet_gap": {
-   "nominal": 0.1,
-   "worst_min": -0.2,
-   "worst_max": 0.3,
-   "typical": 0.05,
-   "p05": -0.078,
-   "p995": 0.177,
-   "pull_nominal": 0.89,
-   "pull_typical": 0.94,
-   "pull_worst": 0.71
+   "nominal": 0.6,
+   "worst_min": 0.55,
+   "worst_max": 0.65,
+   "typical": 0.6,
+   "p05": 0.557,
+   "p995": 0.643,
+   "pull_nominal": 0.54,
+   "pull_typical": 0.54,
+   "pull_worst": 0.52
   },
   "g_plate_in_recess": {
    "nominal": 0.3,
    "worst_min": -0.0,
    "worst_max": 0.4,
    "typical": 0.2,
-   "p05": 0.08,
+   "p05": 0.079,
    "p995": 0.32,
    "share_bad": 0.0
   },
@@ -249,7 +307,7 @@
    "worst_max": 0.05,
    "typical": -0.15,
    "p05": -0.27,
-   "p995": -0.028,
+   "p995": -0.029,
    "share_bad": 0.0
   },
   "g_cradle_gap": {
@@ -257,8 +315,8 @@
    "worst_min": -0.45,
    "worst_max": 0.15,
    "typical": -0.15,
-   "p05": -0.297,
-   "p995": -0.002,
+   "p05": -0.298,
+   "p995": -0.001,
    "share_bad": 0.0
   },
   "h_head_gap": {
@@ -266,8 +324,8 @@
    "worst_min": 3.642,
    "worst_max": 4.342,
    "typical": 3.992,
-   "p05": 3.851,
-   "p995": 4.134,
+   "p05": 3.85,
+   "p995": 4.133,
    "share_bad": 0.0,
    "centres": 18.09
   },
@@ -277,7 +335,7 @@
    "worst_max": 0.45,
    "typical": 0.3,
    "p05": 0.205,
-   "p995": 0.396,
+   "p995": 0.395,
    "share_bad": 0.0
   },
   "i_lid_side": {
@@ -286,24 +344,24 @@
    "worst_max": 0.2,
    "typical": 0.1,
    "p05": 0.04,
-   "p995": 0.161,
+   "p995": 0.16,
    "share_bad": 0.0
   },
   "i_lid_step": {
    "nominal": 0.0,
    "worst_min": -0.2,
    "worst_max": 0.2,
-   "typical": -0.0,
+   "typical": 0.0,
    "p05": -0.12,
-   "p995": 0.121
+   "p995": 0.122
   },
   "j_usb_setback": {
    "nominal": 0.15,
    "worst_min": -0.15,
    "worst_max": 0.6,
    "typical": 0.225,
-   "p05": 0.065,
-   "p995": 0.386,
+   "p05": 0.064,
+   "p995": 0.385,
    "share_bad": 0.0,
    "allowed": 0.7,
    "depth_from_surface": 2.4
@@ -313,8 +371,8 @@
    "worst_min": 0.45,
    "worst_max": 0.85,
    "typical": 0.65,
-   "p05": 0.53,
-   "p995": 0.77,
+   "p05": 0.529,
+   "p995": 0.769,
    "share_bad": 0.0
   },
   "j_usb_recess_h": {
@@ -322,7 +380,7 @@
    "worst_min": 0.5,
    "worst_max": 0.9,
    "typical": 0.7,
-   "p05": 0.579,
+   "p05": 0.581,
    "p995": 0.82,
    "share_bad": 0.0
   }
@@ -330,139 +388,175 @@
  "rough": {
   "a_arm_slides": {
    "nominal": 0.36,
-   "worst_min": -0.185,
+   "worst_min": -0.182,
    "worst_max": 0.66,
-   "typical": 0.186,
+   "typical": 0.188,
    "p05": -0.023,
-   "p995": 0.375,
+   "p995": 0.379,
    "share_bad": 0.011
   },
   "a_wobble_short": {
-   "nominal": 0.668,
+   "nominal": 0.581,
    "worst_min": 0.0,
-   "worst_max": 1.225,
-   "typical": 0.482,
-   "p05": 0.037,
-   "p995": 0.936,
-   "engaged": 47.9,
-   "lever": 89.0
+   "worst_max": 1.066,
+   "typical": 0.419,
+   "p05": 0.03,
+   "p995": 0.81,
+   "engaged": 52.1,
+   "lever": 84.1
   },
   "a_wobble_long": {
-   "nominal": 2.52,
+   "nominal": 2.67,
    "worst_min": 0.0,
-   "worst_max": 4.62,
-   "typical": 1.824,
-   "p05": 0.122,
-   "p995": 3.5,
-   "engaged": 15.1,
-   "lever": 105.5
+   "worst_max": 4.895,
+   "typical": 1.928,
+   "p05": 0.138,
+   "p995": 3.717,
+   "engaged": 13.9,
+   "lever": 103.0
   },
   "a_twist_deg": {
    "nominal": 4.438,
    "worst_min": 0.0,
    "worst_max": 8.137,
-   "typical": 3.207,
-   "p05": 0.261,
-   "p995": 6.202
+   "typical": 3.198,
+   "p05": 0.204,
+   "p995": 6.176
   },
   "b_gap_after_clamping": {
-   "nominal": 0.586,
-   "worst_min": -0.731,
-   "worst_max": 1.918,
+   "nominal": 0.588,
+   "worst_min": -0.726,
+   "worst_max": 1.915,
    "typical": 0.594,
-   "p05": 0.174,
-   "p995": 1.012,
+   "p05": 0.176,
+   "p995": 1.014,
    "share_bad": 0.0,
    "squeeze_assumed": 0.2
   },
   "b_squeeze_possible": {
-   "nominal": 0.483,
+   "nominal": 0.485,
    "worst_min": 0.0,
-   "worst_max": 1.0,
-   "typical": 0.486,
-   "p05": 0.284,
-   "p995": 0.689
+   "worst_max": 1.129,
+   "typical": 0.489,
+   "p05": 0.287,
+   "p995": 0.691
   },
   "b_half_to_wall": {
    "nominal": 0.35,
    "worst_min": -0.05,
    "worst_max": 0.75,
-   "typical": 0.349,
-   "p05": 0.109,
-   "p995": 0.591,
+   "typical": 0.351,
+   "p05": 0.11,
+   "p995": 0.592,
    "share_bad": 0.0
   },
-  "c_rail_width": {
+  "c_steel_width": {
+   "nominal": 0.3,
+   "worst_min": -0.1,
+   "worst_max": 0.5,
+   "typical": 0.2,
+   "p05": 0.011,
+   "p995": 0.392,
+   "share_bad": 0.003
+  },
+  "c_steel_thick": {
+   "nominal": 0.25,
+   "worst_min": -0.08,
+   "worst_max": 0.38,
+   "typical": 0.15,
+   "p05": -0.023,
+   "p995": 0.323,
+   "share_bad": 0.013
+  },
+  "c_play_at_ear": {
+   "nominal": 0.888,
+   "worst_min": 0.0,
+   "worst_max": 1.979,
+   "typical": 0.049,
+   "p05": 0.0,
+   "p995": 1.515,
+   "engaged": 15.5,
+   "bent": 0.144
+  },
+  "l_ear_length": {
+   "nominal": 0.375,
+   "worst_min": -0.175,
+   "worst_max": 0.325,
+   "typical": 0.3,
+   "p05": 0.049,
+   "p995": 0.489,
+   "share_bad": 0.001
+  },
+  "l_ear_depth": {
+   "nominal": 0.25,
+   "worst_min": -0.25,
+   "worst_max": 0.75,
+   "typical": 0.25,
+   "p05": -0.057,
+   "p995": 0.558,
+   "share_bad": 0.019
+  },
+  "n_steel_end": {
+   "nominal": 0.3,
+   "worst_min": -0.15,
+   "worst_max": 0.5,
+   "typical": 0.175,
+   "p05": -0.026,
+   "p995": 0.377,
+   "share_bad": 0.013
+  },
+  "o_nose_side": {
    "nominal": 0.3,
    "worst_min": -0.2,
    "worst_max": 0.6,
-   "typical": 0.199,
-   "p05": -0.039,
-   "p995": 0.442,
+   "typical": 0.2,
+   "p05": -0.041,
+   "p995": 0.443,
    "share_bad": 0.017
   },
-  "c_rail_thick": {
-   "nominal": 0.25,
-   "worst_min": -0.25,
-   "worst_max": 0.55,
-   "typical": 0.15,
-   "p05": -0.091,
-   "p995": 0.391,
-   "share_bad": 0.055
-  },
-  "c_play_at_ear": {
-   "nominal": 2.167,
-   "worst_min": 0.0,
-   "worst_max": 4.767,
-   "typical": 1.301,
-   "p05": 0.0,
-   "p995": 3.375,
-   "engaged": 15.0
-  },
-  "d_wire_height": {
-   "nominal": 0.25,
+  "d_steel_width": {
+   "nominal": 0.3,
    "worst_min": -0.1,
-   "worst_max": 0.4,
-   "typical": 0.149,
-   "p05": -0.026,
-   "p995": 0.327,
+   "worst_max": 0.5,
+   "typical": 0.2,
+   "p05": 0.009,
+   "p995": 0.391,
    "share_bad": 0.0
   },
-  "d_edge_height": {
-   "nominal": 0.2,
-   "worst_min": -0.3,
-   "worst_max": 0.5,
-   "typical": 0.101,
-   "p05": -0.14,
-   "p995": 0.342,
-   "share_bad": 0.016
+  "d_steel_and_wire": {
+   "nominal": 0.4,
+   "worst_min": 0.02,
+   "worst_max": 0.58,
+   "typical": 0.3,
+   "p05": 0.122,
+   "p995": 0.478,
+   "share_bad": 0.0
   },
-  "d_edge_clicks_in": {
-   "nominal": 0.2,
+  "m_seam_step": {
+   "nominal": 0.0,
+   "worst_min": -0.2,
+   "worst_max": 0.2,
+   "typical": 0.0,
+   "p05": -0.12,
+   "p995": 0.121
+  },
+  "m_ridge": {
+   "nominal": 0.1,
    "worst_min": -0.1,
-   "worst_max": 0.7,
-   "typical": 0.301,
-   "p05": 0.059,
-   "p995": 0.541,
-   "share_bad": 0.001
-  },
-  "d_depth": {
-   "nominal": 0.2,
-   "worst_min": -0.4,
-   "worst_max": 0.6,
+   "worst_max": 0.3,
    "typical": 0.1,
-   "p05": -0.15,
-   "p995": 0.349,
-   "share_bad": 0.001
+   "p05": -0.021,
+   "p995": 0.221,
+   "share_bad": 0.017
   },
   "e_screw_room": {
    "nominal": 0.325,
    "worst_min": 0.165,
    "worst_max": 0.415,
    "typical": 0.29,
-   "p05": 0.201,
+   "p05": 0.202,
    "p995": 0.378,
-   "share_bad": 0.034,
+   "share_bad": 0.033,
    "position_allowed_diameter": 0.175,
    "position_printed_diameter": 0.566
   },
@@ -472,14 +566,14 @@
    "worst_max": 0.624,
    "typical": 0.312,
    "p05": 0.123,
-   "p995": 0.498
+   "p995": 0.501
   },
   "e_seal_squeeze": {
    "nominal": 0.4,
    "worst_min": -0.524,
    "worst_max": 0.7,
    "typical": 0.088,
-   "p05": -0.179,
+   "p05": -0.181,
    "p995": 0.355,
    "share_bad": 0.199
   },
@@ -488,43 +582,61 @@
    "worst_min": -0.0,
    "worst_max": 0.6,
    "typical": 0.3,
-   "p05": 0.109,
-   "p995": 0.491,
+   "p05": 0.11,
+   "p995": 0.49,
+   "share_bad": 0.0
+  },
+  "f_magnet_grip": {
+   "nominal": 0.2,
+   "worst_min": -0.05,
+   "worst_max": 0.55,
+   "typical": 0.25,
+   "p05": 0.061,
+   "p995": 0.441,
+   "share_bad": 0.0
+  },
+  "f_magnet_room": {
+   "nominal": 0.3,
+   "worst_min": -0.05,
+   "worst_max": 0.55,
+   "typical": 0.25,
+   "p05": 0.059,
+   "p995": 0.442,
    "share_bad": 0.0
   },
   "f_magnet_gap": {
-   "nominal": 0.1,
-   "worst_min": -0.3,
-   "worst_max": 0.4,
-   "typical": 0.051,
-   "p05": -0.145,
-   "p995": 0.245,
-   "pull_nominal": 0.89,
-   "pull_typical": 0.94,
-   "pull_worst": 0.65
+   "nominal": 0.6,
+   "worst_min": 0.5,
+   "worst_max": 0.7,
+   "typical": 0.6,
+   "p05": 0.514,
+   "p995": 0.686,
+   "pull_nominal": 0.54,
+   "pull_typical": 0.54,
+   "pull_worst": 0.5
   },
   "g_plate_in_recess": {
    "nominal": 0.3,
    "worst_min": -0.2,
    "worst_max": 0.6,
    "typical": 0.2,
-   "p05": -0.043,
-   "p995": 0.441,
+   "p05": -0.04,
+   "p995": 0.44,
    "share_bad": 0.017
   },
   "g_screw_position": {
    "nominal": 0.25,
    "allowed_diameter": 0.1,
    "printed_diameter": 0.566,
-   "share_bad": 0.174
+   "share_bad": 0.176
   },
   "g_board_gap": {
    "nominal": -0.15,
    "worst_min": -0.55,
    "worst_max": 0.25,
    "typical": -0.15,
-   "p05": -0.39,
-   "p995": 0.09,
+   "p05": -0.389,
+   "p995": 0.091,
    "share_bad": 0.004
   },
   "g_cradle_gap": {
@@ -532,8 +644,8 @@
    "worst_min": -0.75,
    "worst_max": 0.45,
    "typical": -0.15,
-   "p05": -0.442,
-   "p995": 0.144,
+   "p05": -0.445,
+   "p995": 0.146,
    "share_bad": 0.015
   },
   "h_head_gap": {
@@ -541,7 +653,7 @@
    "worst_min": 3.442,
    "worst_max": 4.542,
    "typical": 3.993,
-   "p05": 3.749,
+   "p05": 3.746,
    "p995": 4.243,
    "share_bad": 0.0,
    "centres": 18.09
@@ -551,8 +663,8 @@
    "worst_min": 0.05,
    "worst_max": 0.55,
    "typical": 0.3,
-   "p05": 0.125,
-   "p995": 0.475,
+   "p05": 0.122,
+   "p995": 0.476,
    "share_bad": 0.0
   },
   "i_lid_side": {
@@ -561,7 +673,7 @@
    "worst_max": 0.3,
    "typical": 0.1,
    "p05": -0.021,
-   "p995": 0.221,
+   "p995": 0.22,
    "share_bad": 0.017
   },
   "i_lid_step": {
@@ -569,16 +681,16 @@
    "worst_min": -0.4,
    "worst_max": 0.4,
    "typical": 0.0,
-   "p05": -0.24,
-   "p995": 0.24
+   "p05": -0.241,
+   "p995": 0.242
   },
   "j_usb_setback": {
    "nominal": 0.15,
    "worst_min": -0.35,
    "worst_max": 0.9,
-   "typical": 0.275,
-   "p05": -0.002,
-   "p995": 0.552,
+   "typical": 0.274,
+   "p05": -0.004,
+   "p995": 0.551,
    "share_bad": 0.0,
    "allowed": 0.7,
    "depth_from_surface": 2.4
@@ -588,7 +700,7 @@
    "worst_min": 0.35,
    "worst_max": 0.95,
    "typical": 0.65,
-   "p05": 0.46,
+   "p05": 0.459,
    "p995": 0.842,
    "share_bad": 0.0
   },
@@ -597,7 +709,7 @@
    "worst_min": 0.4,
    "worst_max": 1.0,
    "typical": 0.7,
-   "p05": 0.512,
+   "p05": 0.511,
    "p995": 0.89,
    "share_bad": 0.0
   }

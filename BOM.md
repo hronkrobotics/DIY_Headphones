@@ -1,6 +1,8 @@
 # Parts and price
 
-About **C$290** for one pair if you buy everything new in single pieces. The speakers and the Bluetooth board are nearly half of it, and both cost much less when you order from China. Prices for the boards, speakers, cushions and battery were seen in shops in December 2026, before tax and shipping. The rest are estimates.
+About **C$310** for one pair if you buy everything new in single pieces. The speakers and the Bluetooth board are nearly half of it, and both cost much less when you order from China. Prices for the boards, speakers, cushions and battery were seen in shops in December 2026, before tax and shipping. The rest are estimates.
+
+[![The bought parts laid out on a table, with their names](docs/img/bought.webp)](docs/img/bought.webp)
 
 | Part | Qty | About | What to look for |
 | --- | ---: | ---: | --- |
@@ -19,25 +21,27 @@ About **C$290** for one pair if you buy everything new in single pieces. The spe
 | Plugs: PH 2.0 mm with 4 pins (2 pairs) and 2 pins (1 pair), 1.25 mm with 2 pins (2 pairs) | 1 set | C$10 | Sold as "male and female" pairs. These are plugs A to E in [Wiring](WIRING.md#what-plugs-into-what). |
 | Braided sleeve, 3 mm | 0.5 m | C$3 | The kind that stretches. |
 | Heat-shrink tube, cable ties 2.5 mm wide | 1 set | C$5 | |
-| Magnets, round, 5 × 2 mm, N35 or stronger | 26 | C$8 | Neodymium, sold in bags of 50. |
+| Magnets, round, 5 × 2 mm, N35 or stronger | 28 | C$8 | Neodymium, sold in bags of 50. 5 × 3 mm fits too and holds stronger. |
+| Spring steel strip, 8 × 0.8 mm | 1 m | C$15 | Hardened (often called 65Mn or C75S), sold as a straight strip or a loose roll. You need half of it, the rest is for practice. |
+| Ball bearings 608 (3), hex bolts M8 × 40 with nuts (4) | 1 set | C$8 | Only for the bending tool. 608 are the bearings of skate wheels. |
 | M3 heat-set inserts, 4.1 mm hole, at most 5 mm long | 25 | C$6 | |
-| M3 screws, see below | 1 set | C$10 | |
-| Epoxy glue | 1 | C$8 | |
+| M3 screws and spacers, see below | 1 set | C$12 | |
 | Foam tape 1 mm, soft foam 3 mm, acoustic felt 2 mm | small sheets | C$8 | |
-| Filament | about 225 g | C$10 | See below. |
-| **Together** | | **C$290** | before tax and shipping |
+| Filament | about 470 g | C$15 | See below. More than half of it is the bending tool. |
+| **Together** | | **C$310** | before tax and shipping |
 
-**Screws, all M3**
+**Screws and spacers, all M3**
 
-| Screw | Qty | Where |
+| What | Qty | Where |
 | --- | ---: | --- |
 | M3 × 8, countersunk | 12 | under the cushions, they close the cups |
-| M3 × 8 | 9 | clamp rings of the speakers (8), charger holder (1) |
+| M3 × 8 | 13 | clamp rings of the speakers (8), hinges (4), charger holder (1) |
 | M3 × 5 | 8 | outer plates |
-| M3 × 16, each with a flat washer and a rubber O-ring 3 × 1.5 mm | 4 | hinges |
+| Flat washer M3 and rubber O-ring 3 × 1.5 mm | 4 each | under the screws of the hinges |
+| Hex spacer M3, 6 mm long, with a stud at one end and a thread in the other ("male-female standoff"), for example [Würth 971060354](https://www.digikey.ca/en/products/detail/w%C3%BCrth-elektronik/971060354/9488607) | 4 | they hold the outer halves of the hinges |
 | M3 × 6, countersunk | 2 | lids at the ends of the headband |
 | M3 × 3, set screw without a head | 2 | stops of the slides |
 
-**Filament:** 150 g of ASA or ASA-GF for the cups · 65 g of PET-CF for rails, arms, shoulders, hinges and holders, with a spare pair of rails · 6 g of soft TPU 95A for the mesh and the hinge pads · 1 g of clear PETG for the battery lights.
+**Filament:** 150 g of ASA or ASA-GF for the cups · 50 g of PET-CF for arms, shoulders, hinges and holders · 13 g of soft TPU 95A for the mesh and the hinge pads · 1 g of clear PETG for the battery lights · 250 g of PETG or PLA for the bending tool.
 
-No metal work: the headband, the arms and the hinges are all printed. The printed parts and their settings are in [Build, step 6](BUILD.md#6-print-the-rest).
+The only metal work: bend two strips of steel with the printed tool, cut them and file two notches into each. The printed parts and their settings are in [Build, step 6](BUILD.md#6-print-the-rest).

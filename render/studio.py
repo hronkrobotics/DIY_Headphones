@@ -5,10 +5,10 @@ from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); TEX = os.path.join(HERE, '..', 'cad', 'out', 'tex')
 def hexc(h): h = h.lstrip('#'); return tuple(((int(h[i:i+2], 16)/255+.055)/1.055)**2.4 if int(h[i:i+2], 16) > 10 else int(h[i:i+2], 16)/255/12.92 for i in (0, 2, 4))
 #        colour, metal, roughness, grain, extras
-MATS = {'ring': ('#c8501a', 0, .5, .3, {}), 'face': ('#33363b', 0, .52, .35, {}), 'rail': ('#1b1c1f', 0, .55, .15, {}), 'shell': ('#383b40', 0, .46, .4, {}), 'dark': ('#17181a', 0, .5, .4, {}), 'accent': ('#d9541e', 0, .45, .3, {}), 'petg': ('#26282b', 0, .4, .2, {}), 'arm': ('#26282c', 0, .5, .35, {}), 'soft': ('#1d1f22', 0, .72, .25, {}), 'clear': ('#dfe9ef', 0, .22, 0, {}),
+MATS = {'ring': ('#c8501a', 0, .5, .3, {}), 'face': ('#33363b', 0, .52, .35, {}), 'shell': ('#383b40', 0, .46, .4, {}), 'dark': ('#17181a', 0, .5, .4, {}), 'accent': ('#d9541e', 0, .45, .3, {}), 'petg': ('#26282b', 0, .4, .2, {}), 'arm': ('#26282c', 0, .5, .35, {}), 'soft': ('#1d1f22', 0, .72, .25, {}), 'clear': ('#dfe9ef', 0, .22, 0, {}),
         'steel': ('#c9ccd0', 1, .2, 0, {}), 'brushed': ('#b9bcc0', 1, .34, .1, {}), 'zinc': ('#aab0b6', 1, .4, .2, {}), 'gold': ('#c79a4b', 1, .3, .05, {}), 'black': ('#0c0c0d', 0, .35, 0, {}), 'white': ('#e9e9e6', 0, .5, 0, {}),
         'pcb': ('#0d0f12', 0, .32, 0, {}), 'pcbgreen': ('#0f5a36', 0, .35, 0, {}), 'pcbred': ('#8e1b1b', 0, .35, 0, {}), 'pcbblue': ('#123f86', 0, .35, 0, {}), 'red': ('#c22a2a', 0, .3, 0, {}), 'blue': ('#1f3fae', 0, .25, 0, {}), 'cell': ('#c9d2dc', .6, .35, .05, {}),
-        'cream': ('#d9d2bd', 0, .45, 0, {}), 'green': ('#2f9e6e', 0, .3, 0, {}), 'foam': ('#1b1c1e', 0, .95, .6, {}), 'led': ('#ff7a2f', 0, .4, 0, {'glow': 6}), 'ledg': ('#4be07a', 0, .4, 0, {'glow': 5}), 'w_red': ('#cf2a20', 0, .42, 0, {}), 'w_black': ('#17181a', 0, .42, 0, {}), 'w_blue': ('#2f6be0', 0, .42, 0, {}), 'w_white': ('#efeee9', 0, .42, 0, {}), 'w_yellow': ('#eebb1c', 0, .42, 0, {}), 'w_green': ('#1f9a55', 0, .42, 0, {}), 'braid': ('#2b2d31', 0, .75, 1, {}), 'jacket': ('#5b6068', 0, .5, .1, {}), 'natural': ('#ece6d6', 0, .38, 0, {}), 'cream2': ('#86b7d6', 0, .4, 0, {}), 'skin': ('#c3c6ca', 0, .62, .1, {}), 'orange': ('#e0561c', 0, .5, .3, {}), 'cut_shell': ('#9aa1aa', 0, .7, 0, {}), 'cut_face': ('#9aa1aa', 0, .7, 0, {}), 'cut_ring': ('#f2905a', 0, .7, 0, {}), 'cut_brushed': ('#eceef0', .3, .5, 0, {}), 'cut_knit': ('#cfc8ba', 0, .95, 1, {}), 'cut_black': ('#3c3f44', 0, .7, 0, {}), 'cut_mesh': ('#3c3f44', 0, .7, 0, {}), 'cut_zinc': ('#dfe2e5', .3, .5, 0, {}), 'cut_petg': ('#767b83', 0, .7, 0, {}), 'cut_dark': ('#767b83', 0, .7, 0, {}), 'cut_foam': ('#565b63', 0, .95, .8, {}), 'bluepart': ('#2563c4', 0, .5, .3, {})}
+        'cream': ('#d9d2bd', 0, .45, 0, {}), 'green': ('#2f9e6e', 0, .3, 0, {}), 'foam': ('#1b1c1e', 0, .95, .6, {}), 'led': ('#ff7a2f', 0, .4, 0, {'glow': 6}), 'ledg': ('#4be07a', 0, .4, 0, {'glow': 5}), 'w_red': ('#cf2a20', 0, .42, 0, {}), 'w_black': ('#17181a', 0, .42, 0, {}), 'w_blue': ('#2f6be0', 0, .42, 0, {}), 'w_white': ('#efeee9', 0, .42, 0, {}), 'w_yellow': ('#eebb1c', 0, .42, 0, {}), 'w_green': ('#1f9a55', 0, .42, 0, {}), 'braid': ('#2b2d31', 0, .75, 1, {}), 'jacket': ('#5b6068', 0, .5, .1, {}), 'natural': ('#ece6d6', 0, .38, 0, {}), 'cream2': ('#86b7d6', 0, .4, 0, {}), 'skin': ('#c3c6ca', 0, .62, .1, {}), 'orange': ('#e0561c', 0, .5, .3, {}), 'cut_shell': ('#9aa1aa', 0, .7, 0, {}), 'cut_face': ('#9aa1aa', 0, .7, 0, {}), 'cut_ring': ('#f2905a', 0, .7, 0, {}), 'cut_brushed': ('#eceef0', .3, .5, 0, {}), 'cut_knit': ('#cfc8ba', 0, .95, 1, {}), 'cut_black': ('#3c3f44', 0, .7, 0, {}), 'cut_mesh': ('#3c3f44', 0, .7, 0, {}), 'cut_zinc': ('#dfe2e5', .3, .5, 0, {}), 'cut_petg': ('#767b83', 0, .7, 0, {}), 'cut_dark': ('#767b83', 0, .7, 0, {}), 'cut_foam': ('#565b63', 0, .95, .8, {}), 'bluepart': ('#2563c4', 0, .5, .3, {}), 'tool': ('#7d848d', 0, .5, .35, {}), 'tool2': ('#d9541e', 0, .48, .3, {})}
 KNIT = {'knit': ('#1d1f22', '#6a6e75'), 'canopy': ('#17181b', '#555960')}
 def nodes(m): m.use_nodes = True; t = m.node_tree; return t, next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED')
 def image(t, f, uv, scale=1.0, data=True):
@@ -77,7 +77,9 @@ def build(job):
     cy.samples = job.get('samples', 160); cy.use_denoising = True; cy.denoiser = 'OPTIX'; cy.max_bounces = 8; cy.transparent_max_bounces = 64; sc.render.film_transparent = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = job.get('exposure', .35); sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
     return sc, obs
 def pose(ob, m):
-    "m: {'move': [x, y, z], 'turn': [degrees, [axis], [point]]}"
+    "m: {'move': [x, y, z], 'turn': [degrees, [axis], [point]], 'shape': [file, name], 'gone': True}. shape: new places for all corners. gone: not there yet"
+    ob.hide_render = m.get('gone', False)
+    if 'shape' in m: z = FILES.setdefault(m['shape'][0], np.load(m['shape'][0])); ob.data.vertices.foreach_set('co', z[m['shape'][1]+'|v'].ravel()); ob.data.update(); ob.data.normals_split_custom_set_from_vertices(z[m['shape'][1]+'|n'].tolist())
     M = Matrix.Translation(m.get('move', (0, 0, 0)))
     if 'turn' in m: a, ax, at = m['turn']; at = Vector(at); M = M @ Matrix.Translation(at) @ Matrix.Rotation(math.radians(a), 4, Vector(ax)) @ Matrix.Translation(-at)
     ob.matrix_world = M
@@ -91,7 +93,7 @@ def bend(obs, k, i):
         if n.startswith('foam_'):
             if 'rest' not in ob: v = np.zeros(3*len(ob.data.vertices), 'f4'); ob.data.vertices.foreach_get('co', v); FOAM[n] = v.reshape(-1, 3); ob['rest'] = 1
             v = FOAM[n].copy(); q = 1 if n[5] == 'R' else -1; z = q*v[:, 0]-54.8+2.3; v[:, 0] = np.where(z < 0, q*(54.8-2.3+z*(1-p)), v[:, 0]); ob.data.vertices.foreach_set('co', v.ravel()); ob.data.update()
-FOAM = {}
+FOAM, FILES = {}, {}
 def snap(sc, path):
     "takes the picture, then the shadow on the ground as a picture of its own, so that edges stay clean"
     g = bpy.data.objects.get('g'); sc.render.filepath = os.path.abspath(path)

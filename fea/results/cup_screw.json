@@ -1,35 +1,37 @@
 {
  "title": "A screw done up tight",
- "text": "We let one screw clamp the back plate to its post with 30 kg. The post and the hole for the screw head use at most 25 % of their strength.",
- "peak": 0.25,
+ "text": "We let one screw clamp the back plate to its post with 30 kg. The post and the hole for the screw head use at most 24 % of their strength.",
+ "peak": 0.235,
+ "scale": 10,
  "parts": {
   "shell_R": {
-   "use": 0.25,
+   "use": 0.235,
    "at": [
-    75.6,
-    18.8,
-    39.3
+    76.0,
+    22.0,
+    37.7
    ],
    "MPa": {
-    "along": 0.7,
-    "across": 6.8,
-    "shear": 2.7
+    "along": 1.0,
+    "across": 6.1,
+    "shear": 2.8
    },
    "moves": 0.01
   },
   "baffle_R": {
-   "use": 0.175,
+   "use": 0.215,
    "at": [
-    67.8,
-    21.6,
-    40.5
+    68.4,
+    22.2,
+    40.0
    ],
    "MPa": {
-    "along": 2.6,
-    "across": -7.5,
-    "shear": 3.8
+    "along": 4.0,
+    "across": -5.1,
+    "shear": 4.7
    },
    "moves": 0.01
   }
- }
+ },
+ "model": "860e30aa"
 }

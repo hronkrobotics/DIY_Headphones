@@ -4,10 +4,9 @@
     <meta charset="utf-8" />
     <script>if (location.hostname === "hronkrobotics.github.io") location.replace("https://rook.hronk.ca/" + location.pathname.split("/").slice(2).join("/") + location.hash)</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Fits: ROOK headphones</title>
+    <title>Drawings: ROOK headphones</title>
     <meta name="description" content="How exact the printed parts have to be, how to measure them, and the drawings." />
-    <meta property="og:title" content="Fits: ROOK headphones" />
+    <meta property="og:title" content="Drawings: ROOK headphones" />
     <meta property="og:description" content="How exact the printed parts have to be, how to measure them, and the drawings." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rook.hronk.ca/fits" />
@@ -15,18 +14,20 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://rook.hronk.ca/fits" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/site.css" />
+    <noscript><link rel="stylesheet" href="css/plain.css" /></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to the text</a>
-    <header class="site-header"><div class="inner"><a class="brand" href="./" aria-label="ROOK, start page"><svg viewBox="-1.2 -1.2 36.8 17.3" role="img" aria-label="ROOK"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M12.2 3.1A4.9 3.1 0 0 1 22 3.1"/><g stroke="#d9571c"><rect x="9" y="4.85" width="6.4" height="10" rx="3.2"/><rect x="18.8" y="4.85" width="6.4" height="10" rx="3.2"/></g><path stroke="currentColor" d="M0 14.85V4.85H3a2.6 2.6 0 0 1 0 5.2H0M3 10.05 5.6 14.85M28.6 4.85V14.85M34.2 4.85 28.6 10.65M30.6 8.65 34.4 14.85"/></g></svg></a><nav class="site-nav" aria-label="Site"><a href="build.html">Build</a><a href="parts.html">Parts</a><a href="wiring.html">Wiring</a><a href="sound.html">Sound</a><a href="strength.html">Strength</a><a href="fits.html" aria-current="page">Fits</a><a href="https://github.com/hronkrobotics/DIY_Headphones">GitHub</a></nav></div></header>
-    <div class="docs-layout">
-      <nav class="docs-sidebar" aria-label="Guides"><ul><li><a href="build.html">Build</a></li><li><a href="parts.html">Parts</a></li><li><a href="wiring.html">Wiring</a></li><li><a href="sound.html">Sound</a></li><li><a href="strength.html">Strength</a></li><li><a href="fits.html" aria-current="page">Fits</a></li></ul></nav>
-      <main id="main"><article class="prose">
-<h1>How exact your prints need to be</h1>
+    <header class="title column">
+      <h1>How exact your prints need to be</h1>
+      <nav class="by links" aria-label="Site"><a href="./">ROOK</a><a href="build.html">Build guide</a><a href="parts.html">Parts</a><a href="wiring.html">Wiring</a><a href="strength.html">Strength tests</a><span aria-current="page">Drawings</span><a href="sound.html">Sound</a></nav>
+    </header>
+    <main id="main" class="column">
 <p>A <em>tolerance</em> is how far a size may be off and still work. Most parts of ROOK are easy. The fits below are the ones to check.</p>
-<p>The numbers assume a tuned printer: sizes within 0.1 mm, holes coming out about 0.1 mm small, flat faces within 0.15 mm over 100 mm. Print a test cube and a test hole first. Measure with a caliper (a sliding ruler that reads to 0.01 mm). Measure each size twice, turned a quarter.</p>
-<div class="table-wrap"><table>
+<p>The numbers assume a tuned printer: sizes within 0.1 mm, holes coming out about 0.1 mm small, flat faces within 0.15 mm over 100 mm. Print a test cube and a test hole first. Measure with a caliper (a sliding ruler that reads to 0.01 mm). Measure each size twice, turned a quarter.</p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>Fit</th>
@@ -42,49 +43,70 @@
 <td>arm 9.5 to 9.7 round, 8.3 to 8.5 across the flats</td>
 <td>arm at three places; hole with the inside jaws</td>
 <td>sand the arm along its length; check it is not bent</td>
-<td>fore and aft rocking of the cup is normal (about 2 mm at the ear with the arm far out). More than 3 mm: print the arm again</td>
+<td>fore and aft rocking of the cup is normal (about 2 mm at the ear with the arm far out). More than 3 mm: print the arm again</td>
 </tr>
 <tr>
 <td>Ball in the hinge</td>
-<td>ball 14.3 to 14.5; flat faces of the halves truly flat</td>
+<td>ball 13.3 to 13.5; flat faces of the halves truly flat</td>
 <td>ball between the jaws; halves on a flat table</td>
 <td>halves touch before the cup holds: sand the pad, or check the ball</td>
 <td>add a strip of thin tape behind a pad, or print thicker pads</td>
 </tr>
 <tr>
-<td>Hinge half in the shell</td>
-<td>half 31.9 to 32.1 long, its two ears 6.4 to 6.6 thick</td>
-<td>it drops in by itself and does not rock on the two steps</td>
-<td>sand its rounded corners</td>
+<td>Hinge halves in the shell</td>
+<td>both 31.9 to 32.1 long, their ears 6.4 to 6.6 thick; nose of the outer one 9.6 to 9.8 wide</td>
+<td>the outer half drops in by itself, lies flat and does not rock</td>
+<td>sand its rounded corners, or the sides of the nose</td>
 <td>it rocks: a strip of tape under the loose ear</td>
 </tr>
 <tr>
-<td>Rail end in shoulder</td>
-<td>rail 7.4 to 7.6 wide, 2.9 to 3.1 thick</td>
-<td>rail end; pocket with the inside jaws</td>
-<td>file the rail end a little at a time</td>
-<td>a little play goes away when worn. A lot: wrap one turn of thin tape on the end</td>
+<td>Steel in the shoulder</td>
+<td>strip 7.9 to 8.1 wide, 0.77 to 0.83 thick; slot 8.1 to 8.3 wide, 0.85 to 1.05 high</td>
+<td>caliper on the strip; push the strip into the slot by hand</td>
+<td>a few strokes with a thin file in the slot, never on the steel</td>
+<td>a little play is normal and goes away when worn. A lot: one turn of thin tape on the end</td>
 </tr>
 <tr>
-<td>Wires and mesh in the rail groove</td>
-<td>groove 1.25 to 1.45 high, mouth 0.85 to 1.05</td>
-<td>the mesh edge should click in; a 1.2 mm wire presses in with a fingernail</td>
-<td>clean the groove with a folded strip of sandpaper</td>
-<td>mesh edge slips out: a few small dots of soft glue</td>
+<td>Length of the steel</td>
+<td>139 to 139.5 along the curve</td>
+<td>lay it into the gauge: both ends reach the ends of the walls, or stand out by a hair</td>
+<td>file one end</td>
+<td>one that is more than 0.5 short presses on the lid instead of the shoulder: cut a new one</td>
+</tr>
+<tr>
+<td>Notches in the steel, for the ears of the lid</td>
+<td>2.7 to 3.3 wide, 1.7 to 2.3 deep</td>
+<td>lay the lid on: both ears drop in</td>
+<td>file the notch wider</td>
+<td>nothing to do, the notch only stops the steel from sliding out</td>
+</tr>
+<tr>
+<td>Steel and wires in the edge of the mesh</td>
+<td>hollow 8.1 to 8.3 wide, 2.2 to 2.4 high</td>
+<td>the strip with two wires on it slides through</td>
+<td>a drop of soapy water, or thinner tape around the wires</td>
+<td>nothing to do</td>
+</tr>
+<tr>
+<td>Mesh against the shoulder</td>
+<td>ridge 0.85 to 0.95 high, groove 0.95 to 1.05 deep</td>
+<td>push them together: no step under your fingernail</td>
+<td>clean the groove with a needle</td>
+<td>the seam stays open: check that the steel sits all the way in</td>
 </tr>
 <tr>
 <td>Baffle on shell</td>
-<td>both joint faces flat within 0.15 per 100 mm; 1 mm foam tape in the step of the rim</td>
+<td>both joint faces flat within 0.15 per 100 mm; 1 mm foam tape in the step of the rim</td>
 <td>lay the part on glass; no gap wider than a sheet of paper or two</td>
-<td>screw will not start: open the baffle hole with a 3.6 mm drill</td>
+<td>screw will not start: open the baffle hole with a 3.6 mm drill</td>
 <td>air leak (weak bass): check the tape goes all the way round, or use slightly thicker tape</td>
 </tr>
 <tr>
-<td>Magnets on their step</td>
-<td>step 2.0 to 2.2 deep</td>
-<td>depth rod of the caliper</td>
-<td>magnet stands proud: sand the step or use less glue</td>
-<td>cushion holds weakly: a disc of paper under the magnet</td>
+<td>Magnets in the baffle</td>
+<td>hole 5.1 to 5.3, between its three ribs 4.6 to 4.8</td>
+<td>a magnet goes in with a firm push and ends just below the surface</td>
+<td>push it with a flat screwdriver, or scrape the ribs a little</td>
+<td>it falls out: one turn of thin tape around the magnet</td>
 </tr>
 <tr>
 <td>Outer plate in its recess</td>
@@ -118,23 +140,21 @@
 </table></div>
 <p><strong>Turn the screws the same way every time.</strong> Start all six baffle screws before you tighten any, then tighten them crosswise. Countersunk screws (flat heads that sit level) pull the part into place.</p>
 <p><strong>Speaker clamp ring.</strong> It holds the speaker by its rim. Tighten its four screws evenly until the ring is snug; do not bend it.</p>
-<p><strong>If your printer is off by 0.2 mm</strong>, the foam tape may not seal everywhere, the rail ends need some filing and the four screws of the outer plate may go in slightly crooked. Tune the printer first.</p>
-<h2 id="drawings">Drawings <a class="anchor" href="#drawings" aria-label="Link to this part">#</a></h2>
+<p><strong>If your printer is off by 0.2 mm</strong>, the foam tape may not seal everywhere, the slots for the steel may need some filing and the four screws of the outer plate may go in slightly crooked. Tune the printer first.</p>
+<h2 id="drawings">Drawings</h2>
 <p>Sizes are in mm. A size written as two numbers gives the smallest and largest the printed part may measure. A boxed size is the exact target; the small frame next to it says how far off it may be. A letter in a square marks the face that the others are measured from.</p>
-<p><a class="full" href="drawings/arm.svg" title="Open in full size"><img src="drawings/arm.svg" alt="Arm" loading="lazy" /></a>
-<a class="full" href="drawings/socket.svg" title="Open in full size"><img src="drawings/socket.svg" alt="Hinge half" loading="lazy" /></a>
-<a class="full" href="drawings/shoulder.svg" title="Open in full size"><img src="drawings/shoulder.svg" alt="Shoulder" loading="lazy" /></a>
-<a class="full" href="drawings/rail.svg" title="Open in full size"><img src="drawings/rail.svg" alt="Rail" loading="lazy" /></a>
-<a class="full" href="drawings/baffle.svg" title="Open in full size"><img src="drawings/baffle.svg" alt="Baffle" loading="lazy" /></a>
-<a class="full" href="drawings/shell_right.svg" title="Open in full size"><img src="drawings/shell_right.svg" alt="Shell, right" loading="lazy" /></a>
-<a class="full" href="drawings/outer_plate_right.svg" title="Open in full size"><img src="drawings/outer_plate_right.svg" alt="Outer plate, right" loading="lazy" /></a>
-<a class="full" href="drawings/clamp.svg" title="Open in full size"><img src="drawings/clamp.svg" alt="Speaker clamp ring" loading="lazy" /></a></p>
+<figure><a href="drawings/arm.svg" title="Open in full size"><img src="drawings/arm.svg" alt="Arm" loading="lazy" /></a></figure>
+<figure><a href="drawings/socket.svg" title="Open in full size"><img src="drawings/socket.svg" alt="Hinge halves" loading="lazy" /></a></figure>
+<figure><a href="drawings/shoulder.svg" title="Open in full size"><img src="drawings/shoulder.svg" alt="Shoulder" loading="lazy" /></a></figure>
+<figure><a href="drawings/steel.svg" title="Open in full size"><img src="drawings/steel.svg" alt="Steel strip" loading="lazy" /></a></figure>
+<figure><a href="drawings/baffle.svg" title="Open in full size"><img src="drawings/baffle.svg" alt="Baffle" loading="lazy" /></a></figure>
+<figure><a href="drawings/shell_right.svg" title="Open in full size"><img src="drawings/shell_right.svg" alt="Shell, right" loading="lazy" /></a></figure>
+<figure><a href="drawings/outer_plate_right.svg" title="Open in full size"><img src="drawings/outer_plate_right.svg" alt="Outer plate, right" loading="lazy" /></a></figure>
+<figure><a href="drawings/clamp.svg" title="Open in full size"><img src="drawings/clamp.svg" alt="Speaker clamp ring" loading="lazy" /></a></figure>
 <p>The full sums behind these limits: <code>python cad/tolerances.py</code>. To redraw the sheets after a change: <code>python cad/drawings.py</code>.</p>
 
-      </article><nav class="next" aria-label="Next guide"><a href="strength.html">← Strength</a><a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files →</a></nav></main>
-      <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#drawings">Drawings</a></li></ul></nav>
-    </div>
-    <footer class="site-footer"><div class="container inner"><p>ROOK is open source under the MIT license. Print it, change it, share it.</p><p><a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files</a></p></div></footer>
-    <script type="module" src="js/guide.js"></script>
+    </main>
+    <footer><div class="column"><p>ROOK is open source under the MIT license. Print it, change it, share it. <a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files</a></p></div></footer>
+    <script type="module" src="js/page.js"></script>
   </body>
 </html>

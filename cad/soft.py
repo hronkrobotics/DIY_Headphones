@@ -1,4 +1,4 @@
-"""Meshes with texture coordinates: per-face CAD meshes, and the knitted parts (cushion, rails, canopy)."""
+"""Meshes with texture coordinates: per-face CAD meshes, and the soft parts (cushion and mesh)."""
 import numpy as np, math
 from scipy.interpolate import CubicSpline
 from params import *

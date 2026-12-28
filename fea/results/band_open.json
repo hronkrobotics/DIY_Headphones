@@ -1,49 +1,51 @@
 {
  "title": "Putting it on a wide head",
- "text": "We pulled the cups as far apart as it takes to put them on a wide head. The plastic uses 73 % of its strength.",
- "peak": 0.737,
+ "text": "We pulled the cups as far apart as it takes to put them on a wide head. The steel uses 63 % of its strength.",
+ "peak": 0.628,
+ "scale": 1,
  "parts": {
   "shoulder_R": {
-   "use": 0.458,
+   "use": 0.545,
    "at": [
-    68.4,
-    12.0,
-    122.6
+    55.6,
+    16.0,
+    121.5
    ],
    "MPa": {
-    "along": 33.9,
-    "across": 0.9,
-    "shear": 2.5
+    "along": 15.5,
+    "across": 8.1,
+    "shear": 12.1
    },
-   "moves": 31.14
+   "moves": 43.42
   },
   "cover_R": {
-   "use": 0.43,
+   "use": 0.07,
    "at": [
-    66.0,
-    12.0,
-    124.1
+    52.6,
+    0.0,
+    123.9
    ],
    "MPa": {
-    "along": 7.6,
-    "across": 11.2,
-    "shear": 7.1
+    "along": 0.3,
+    "across": 2.4,
+    "shear": 0.4
    },
-   "moves": 16.48
+   "moves": 18.21
   },
-  "rail_front": {
-   "use": 0.737,
+  "steel_front": {
+   "use": 0.635,
    "at": [
-    65.1,
-    19.1,
-    124.1
+    6.6,
+    18.0,
+    147.5
    ],
    "MPa": {
-    "along": 54.5,
-    "across": 2.8,
-    "shear": 1.1
+    "along": 691.4,
+    "across": 221.6,
+    "shear": 22.9
    },
-   "moves": 16.11
+   "moves": 18.53
   }
- }
+ },
+ "model": "860e30aa"
 }

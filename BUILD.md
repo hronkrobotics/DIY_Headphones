@@ -6,13 +6,14 @@ Take it one step at a time. Each step has a picture, the parts it needs, and a w
 
 1. [Get ready](#part-1-get-ready), steps 1 to 4
 2. [Print](#part-2-print), steps 5 to 9
-3. [Speakers and cushions](#part-3-speakers-and-cushions), steps 10 to 13
-4. [Hinges](#part-4-hinges), steps 14 to 18
-5. [Headband](#part-5-headband), steps 19 to 24
-6. [Right cup](#part-6-right-cup), steps 25 to 30
-7. [Left cup](#part-7-left-cup), steps 31 to 36
-8. [Put it together](#part-8-put-it-together), steps 37 to 43
-9. [Make it yours](#part-9-make-it-yours), steps 44 to 47
+3. [Bend the springs](#part-3-bend-the-springs), steps 10 to 12
+4. [Speakers and cushions](#part-4-speakers-and-cushions), steps 13 to 15
+5. [Hinges](#part-5-hinges), steps 16 to 20
+6. [Headband](#part-6-headband), steps 21 to 26
+7. [Right cup](#part-7-right-cup), steps 27 to 32
+8. [Left cup](#part-8-left-cup), steps 33 to 38
+9. [Put it together](#part-9-put-it-together), steps 39 to 45
+10. [Make it yours](#part-10-make-it-yours), steps 46 to 49
 
 ## Part 1: Get ready
 
@@ -20,16 +21,21 @@ Do this before you print anything big. Cups printed for boards that do not work 
 
 ### 1. Put your tools on the table
 
+![Step 1: Put your tools on the table](docs/img/tools.webp)
+
 - 3D printer with a **hardened** 0.4 mm nozzle. Carbon fibre grinds a brass nozzle down.
 - Soldering iron, with a fine tip for wires and a tip for M3 threaded inserts
 - Hex keys 1.5, 2 and 2.5 mm
 - Multimeter, calipers and a kitchen scale
 - Wire stripper, side cutter, tweezers, flat pliers, and crimping pliers for PH 2.0 plugs
-- Epoxy glue, sandpaper 240 and 400, a small brush
+- For the steel: a cutting disc or a triangular file, a flat file, safety glasses and work gloves
+- Sandpaper 240 and 400, strong tape
 
 > Everything else is in the [parts list](BOM.md).
 
 ### 2. Measure the parts you bought
+
+![Step 2: Measure the parts you bought](docs/img/bought.webp)
 
 1. Measure every part in the table with calipers.
 2. If a size is more than 0.2 mm off, change it in [cad/params.py](cad/params.py).
@@ -79,67 +85,69 @@ Do this before you print anything big. Cups printed for boards that do not work 
 
 ## Part 2: Print
 
-Start with one small part and test it. After that you know that your plastic and your settings are good.
+Start with one small part and measure it. After that you know that your plastic and your settings are good.
 
-### 5. Print one rail and test it
+### 5. Print one arm and measure it
 
-![Step 5: Print one rail and test it](docs/img/step_rail.webp)
+![Step 5: Print one arm and measure it](docs/img/step_first_part.webp)
 
-**You need:** `rail`, PET-CF
+**You need:** `arm`, PET-CF
 
 1. Dry the PET-CF: 80 °C for 8 to 12 hours. Wet filament makes weak parts.
-2. Print one `rail`. It lies on its side in the file, leave it like that. Then the layers run along the rail and it bends without breaking.
-3. Stand it on a kitchen scale like a bridge, with both ends on paper, and press down on the top until it is 10 mm lower.
-4. Let go and press again, twenty times.
+2. Print one `arm`. It lies on its flat side in the file, leave it like that. Then the layers run along the arm and it is strong.
+3. Measure it with calipers in three places.
+4. Hold both ends and try to bend it, as hard as you can.
 
-**Check:** The scale shows about 1.2 kg, and the rail springs back to its shape every time.
+**Check:** It is 9.5 to 9.7 mm thick, 8.3 to 8.5 mm across its flat sides, and no layer opens.
 
-> Nozzle 270 to 290 °C, bed 80 to 100 °C with glue stick, fan low, slower than 100 mm/s. 0.2 mm layers, 5 walls, 100 % infill for the rails.
+> Nozzle 270 to 290 °C, bed 80 to 100 °C with glue stick, fan low, slower than 100 mm/s. Too big or too small? Change the flow of your printer first, all other parts will thank you.
 
 ### 6. Print the rest
 
 ![Step 6: Print the rest](docs/img/plate.webp)
 
 1. Print all files from [cad/out/stl](cad/out/stl). They already lie the right way.
-2. 0.2 mm layers, 4 walls, 40 % infill. Use 100 % for rails and arms.
-3. Print two more rails as spares. In a hard fall they give way first.
-4. Keep every filament dry while it prints.
+2. 0.2 mm layers, 4 walls, 40 % infill. Use 100 % for the arms.
+3. Keep every filament dry while it prints.
 
 | File | Qty | Plastic | Supports |
 | --- | ---: | --- | --- |
-| `rail` | 2 | PET-CF | none |
 | `arm` | 2 | PET-CF | none |
 | `shoulder` | 2 | PET-CF | yes |
-| `socket`, the halves of the hinges | 4 | PET-CF | none |
+| `socket_nose`, the outer halves of the hinges | 2 + 2 spare | PET-CF | none |
+| `socket`, the inner halves of the hinges | 2 + 2 spare | PET-CF | none |
 | `cover_right` `cover_left`, the lids | 1 + 1 | PET-CF | under the two ears, with a brim |
 | `cradle`, holds the battery | 1 | PET-CF | under the four ears |
 | `usb_tray`, holds the charger | 1 | PET-CF | none |
 | `clamp`, the rings for the speakers | 2 | PET-CF | none |
 | `shell_right` `shell_left` | 1 + 1 | ASA or ASA-GF | inside only |
 | `face_right` `face_left`, the outer plates | 1 + 1 | ASA or ASA-GF | none |
-| `baffle`, the coloured ring | 2 | ASA or PETG | under the seat of the speaker |
+| `baffle`, the coloured ring | 2 | ASA or PETG | under the flat ring and the seat of the speaker |
 | `mesh` | 1 | TPU 95A | none |
 | `pad`, for the hinges | 4 | TPU 95A | none |
 | `slide_ring` | 2 | TPU 95A | none |
 | `light` | 1 | clear PETG | none |
+| `tool_body` `tool_yoke` `tool_knob` `tool_gauge`, to bend the steel | 1 each | PETG or PLA | none |
 | `test_plate`, for the sound tests | 1 | any | none |
 
 **Check:** No part has a crack between its layers when you try to bend it by hand.
 
-> **No carbon fibre for the right shell and its outer plate.** It can block Bluetooth.
+> **No carbon fibre for the right shell and its outer plate.** It can block Bluetooth. Print the spare hinge halves too: they are what [breaks first in a fall](STRENGTH.md#what-a-fall-really-does).
 
 ### 7. Clean the parts and try how they fit
 
+![Step 7: Clean the parts and try how they fit](docs/img/step_fits.webp)
+
 1. Cut off the supports. Sand the outside wet, first 240, then 400. Wet, because the fibres itch and you should not breathe them in.
-2. Try every pair in the table with your hands, without glue.
+2. Try every pair in the table with your hands.
 3. Too tight? Sand a little off the part that is easier to reach. Too loose? Print that part again 0.1 mm bigger.
 
 | Try this | It should feel like this |
 | --- | --- |
-| rail in a shoulder | slides in with a firm push, no wobble |
+| steel strip in the slot of a shoulder | slides in by hand, hardly any wobble |
 | arm in a shoulder, with its soft ring | slides with light friction, does not rattle |
 | ball of the arm between two hinge halves with pads | turns smoothly, does not fall out |
-| magnet on the step of the baffle | lies flat |
+| magnet in one hole of the baffle | goes in with a firm push and stays |
 | baffle in a shell | drops in, no gap around it |
 | outer plate in a shell | drops in, its edge stands out a little |
 | charger in its holder | slides in to the stop |
@@ -171,48 +179,82 @@ Start with one small part and test it. After that you know that your plastic and
 
 **Check:** The inserts do not stick out. The speaker has to lie flat on its seat.
 
-## Part 3: Speakers and cushions
+## Part 3: Bend the springs
+
+Two strips of spring steel press the cups on. They come straight from the shop. A printed tool gives them their curve, and a printed gauge tells you when it is right. Wear glasses and gloves: the strip is sharp and it jumps.
+
+### 10. Build the bending tool
+
+![Step 10: Build the bending tool](docs/img/step_tool.webp)
+
+**You need:** `tool_body`, `tool_yoke`, `tool_knob`, 3 bearings 608, 4 bolts M8 × 40 with nuts
+
+1. Hold a bearing between the walls at the bottom. Push a bolt through from the back until its head sits in the hollow, and turn on a nut in front. Do the same on the other side.
+2. Fix the third bearing in the small arch with a bolt and a nut, and slide the arch into the window from the front.
+3. Push the last nut into its slot from the back. Turn the last bolt into it from above until its tip sits in the hollow of the arch.
+4. Press the knob onto the head of this bolt.
+5. Screw the foot to a board, or clamp it to the table.
+
+**Check:** All three rollers turn easily, and the knob moves the middle one up and down.
+
+### 11. Roll the first strip
+
+[![Step 11: Roll the first strip](docs/img/film_bend.webp)](docs/video/bend.mp4)
+
+**You need:** spring steel strip 8 × 0.8 mm, `tool_gauge`
+
+1. Cut a piece of 24 cm from the strip. Scratch it deeply with the file or the cutting disc, then break it off.
+2. Push it through between the rollers. Turn the knob until the middle roller just touches it. Look at the mark on the knob: this is zero.
+3. Turn the knob **6 full turns** further.
+4. Hold the strip with pliers and pull it all the way through, in one slow move.
+5. Lay it into the curved slot of the gauge. Not round enough? Turn 3 marks deeper and pull it through again. Nearly right? Go on with 1 mark at a time. There are 12 marks around the knob.
+
+**Check:** The strip drops into the slot of the gauge by itself.
+
+> Hard steel needs up to 8 turns. The first and the last 3 cm stay straight, that is why the piece is longer. Too round? Turn the strip over and pull it through once, with the roller only lightly down. Do the second strip with the same setting.
+
+### 12. Cut both strips to length
+
+![Step 12: Cut both strips to length](docs/img/step_cut.webp)
+
+**You need:** 2 bent strips
+
+1. Lay a strip into the gauge. The curved part has to fill the slot.
+2. Mark the two ends where the walls of the gauge end, and the two notches where the walls have a gap.
+3. Cut it at the ends, a hair too long rather than too short. It has to be 139 to 139.5 mm long, measured along the curve. A shorter one would press on the lid instead of the shoulder.
+4. File the two notches into the **same** edge, 3 mm wide and 2 mm deep.
+5. Round all corners and edges with the file.
+
+**Check:** Both strips look the same when you lay them on each other, and nothing scratches your finger.
+
+> Keep the strip cool while you grind: dip it into water. If the steel turns blue, it has lost its spring there.
+
+## Part 4: Speakers and cushions
 
 Do this part twice, once for each side. Both sides are the same.
 
-### 10. Let the magnets find their place
+### 13. Press the magnets into the baffle
 
 *Twice*
 
-![Step 10: Let the magnets find their place](docs/img/step_magnets.webp)
+![Step 13: Press the magnets into the baffle](docs/img/step_magnets.webp)
 
-**You need:** cushion, 13 magnets 5 × 2 mm
+**You need:** `baffle`, cushion, 14 magnets 5 × 2 mm
 
 1. Lay a cushion on the table with its magnets up.
-2. Put 13 round magnets on the magnetic band, spread evenly. Each one turns to its right side by itself and holds.
-3. Keep them away from the six places where the screws will go. The picture shows them.
+2. Put the baffle on it, the way it will sit later.
+3. Drop one magnet into each of the 14 holes. The cushion pulls it in, and it turns to its right side by itself.
+4. Press each magnet down to the bottom of its hole with a flat stick.
 
-**Check:** All 13 magnets sit flat on the band.
+**Check:** Turn the baffle over: its front is flat, and no magnet falls out. The cushion snaps on by itself.
 
-> Keep the magnets away from children, and from bank cards.
+> No glue. Three small ribs in each hole hold the magnet. If one is loose, put a strip of thin tape around it. Magnets of 5 × 3 mm fit too and hold about a third stronger. Keep them away from children and from bank cards.
 
-### 11. Glue the magnets to the baffle
-
-*Twice*
-
-![Step 11: Glue the magnets to the baffle](docs/img/step_baffle.webp)
-
-**You need:** `baffle`, epoxy
-
-1. Mix a little epoxy and put a small drop on each magnet.
-2. Lower the baffle straight onto the cushion. The magnets land on the flat step inside its rim.
-3. Lay a book on top and leave it until the glue is hard.
-4. Pull the cushion off. The magnets stay on the baffle.
-
-**Check:** The cushion snaps on by itself and you need a real pull to take it off.
-
-> Too much glue sticks the cushion to the baffle. A drop as big as a grain of rice is enough.
-
-### 12. Fix the speaker with its ring
+### 14. Fix the speaker with its ring
 
 *Twice*
 
-![Step 12: Fix the speaker with its ring](docs/img/step_driver.webp)
+![Step 14: Fix the speaker with its ring](docs/img/step_driver.webp)
 
 **You need:** 50 mm speaker, `clamp`, 1 mm foam tape, 4 screws M3 × 8
 
@@ -225,11 +267,11 @@ Do this part twice, once for each side. Both sides are the same.
 
 > An air leak here takes away the bass.
 
-### 13. Solder the small plug to the speaker
+### 15. Solder the small plug to the speaker
 
 *Twice*
 
-![Step 13: Solder the small plug to the speaker](docs/img/step_speaker_plug.webp)
+![Step 15: Solder the small plug to the speaker](docs/img/step_speaker_plug.webp)
 
 **You need:** small plug with 2 pins, heat-shrink tube
 
@@ -239,42 +281,46 @@ Do this part twice, once for each side. Both sides are the same.
 
 **Check:** The multimeter shows about 32 Ω at the plug.
 
-## Part 4: Hinges
+## Part 5: Hinges
 
 Do this part twice. The hinge is a ball, held between two printed halves. Two screws press them together, so you decide how easily the cup tilts.
 
-### 14. Put the soft pads into the hinge halves
+### 16. Put the soft pads into the hinge halves
 
 *Twice*
 
-![Step 14: Put the soft pads into the hinge halves](docs/img/step_pads.webp)
+![Step 16: Put the soft pads into the hinge halves](docs/img/step_pads.webp)
 
-**You need:** 2 `socket`, 2 `pad`
+**You need:** `socket_nose`, `socket`, 2 `pad`
 
 1. Bend a soft pad and press it into the round hollow of each half.
 2. Its two small ears go into the notches at the sides.
+3. One half has a **nose**. This is the outer one.
 
 **Check:** The pads stay in when you turn the halves over.
 
-### 15. Lay the first half into the shell
+### 17. Screw the outer half into the shell
 
 *Twice*
 
-![Step 15: Lay the first half into the shell](docs/img/step_half_out.webp)
+![Step 17: Screw the outer half into the shell](docs/img/step_half_out.webp)
 
-**You need:** shell, 1 hinge half
+**You need:** shell, `socket_nose` with its pad, 2 spacers M3, 6 mm
 
 1. Lay the shell on its outside, so the open side looks up.
-2. Take one half with the pad looking at you. Turn it a little to get it past the rim.
-3. Lay it on the two steps beside the slot. The short posts on them go into the hollows of the half.
+2. Take the half **with the nose**, with its pad looking at you. Bring it in from the middle of the cup.
+3. Push it up against the top of the shell, nose first, then lay it down. The short posts of the shell go into its hollows.
+4. Turn a spacer through each of its two holes into the post below. Tighten both with the flat pliers until they sit firmly.
 
-**Check:** It lies flat and cannot slide sideways.
+**Check:** The half lies flat and does not move. From outside you do not see its nose.
 
-### 16. Push the arm through the slot
+> The arm stops against this half. So the thin wall of the shell never has to hold it.
+
+### 18. Push the arm through the slot
 
 *Twice*
 
-![Step 16: Push the arm through the slot](docs/img/step_arm.webp)
+![Step 18: Push the arm through the slot](docs/img/step_arm.webp)
 
 **You need:** `arm`, 3 mm foam
 
@@ -285,11 +331,11 @@ Do this part twice. The hinge is a ball, held between two printed halves. Two sc
 
 **Check:** The ball lies in the pad and the groove still looks at you.
 
-### 17. Snap the soft ring onto the arm
+### 19. Snap the soft ring onto the arm
 
 *Twice*
 
-![Step 17: Snap the soft ring onto the arm](docs/img/step_ring.webp)
+![Step 19: Snap the soft ring onto the arm](docs/img/step_ring.webp)
 
 **You need:** `slide_ring`
 
@@ -300,16 +346,16 @@ Do this part twice. The hinge is a ball, held between two printed halves. Two sc
 
 > This ring stops the arm from rattling in the headband.
 
-### 18. Close the hinge
+### 20. Close the hinge
 
 *Twice*
 
-![Step 18: Close the hinge](docs/img/step_half_in.webp)
+![Step 20: Close the hinge](docs/img/step_half_in.webp)
 
-**You need:** 1 hinge half with its pad, 2 screws M3 × 16, 2 washers M3, 2 rubber rings 3 × 1.5 mm
+**You need:** `socket` with its pad, 2 screws M3 × 8, 2 washers M3, 2 rubber rings 3 × 1.5 mm
 
-1. Turn the second half upside down and lay it on the ball.
-2. Push a washer and then a rubber ring on each of the two long screws, and turn them in.
+1. Lay the half without a nose on the ball. Its two holes go over the spacers.
+2. Push a washer and then a rubber ring on each of the two screws, and turn them into the spacers.
 3. Tighten them in turns, a quarter turn at a time.
 4. Stop when the cup stays where you tilt it, but still moves with two fingers.
 
@@ -317,51 +363,51 @@ Do this part twice. The hinge is a ball, held between two printed halves. Two sc
 
 > The small gap between the halves is right. If they touch, the pads are too thin.
 
-## Part 5: Headband
+## Part 6: Headband
 
-The two rails are the springs. The four wires hide in their grooves, and the soft mesh covers them.
+The steel hides in the two thick edges of the soft mesh, and the four wires lie on it.
 
-### 19. Lay the wires into the rails
+### 21. Lay the wires on the steel
 
-![Step 19: Lay the wires into the rails](docs/img/step_wires.webp)
+![Step 21: Lay the wires on the steel](docs/img/step_wires.webp)
 
-**You need:** 2 `rail`, 4 wires, 70 cm
+**You need:** 2 bent strips, 4 wires, 70 cm
 
 1. Cut four wires of 70 cm: red, black, white and blue.
-2. Lay both rails upside down on the table, with their grooves looking at each other.
-3. Press red and black to the bottom of the groove in the **back** rail, white and blue into the **front** rail.
-4. Leave the same length on both sides. A few strips of tape hold the wires for now.
+2. Lay red and black side by side on the **inside** of the curve of one strip, white and blue on the other strip.
+3. Leave the same length on both sides. Three short pieces of thin tape hold them.
 
-**Check:** The wires lie below the edge of the groove everywhere.
+**Check:** The wires lie flat and do not cross.
 
-### 20. Click in the mesh
+### 22. Push the steel into the mesh
 
-![Step 20: Click in the mesh](docs/img/step_mesh.webp)
+![Step 22: Push the steel into the mesh](docs/img/step_mesh.webp)
 
 **You need:** `mesh`
 
-1. Begin in the middle. Press the edge of the mesh into the groove, on top of the wires.
-2. Work towards both ends, a few centimetres on one side, then on the other.
-3. Take off the tape while you go.
+1. The two thick edges of the mesh are hollow. The side that lay on the printer goes to the outside.
+2. Push a strip into one edge, with its wires on it and its **notches to the middle** of the mesh. It comes out on the other side.
+3. Do the same with the second strip: red and black go to the **back**.
 
-**Check:** Pull at the mesh with one finger. Its edge stays in the groove.
+**Check:** 15 mm of steel look out at each of the four ends.
 
-### 21. Put on the first shoulder
+> Does it stick? A drop of soapy water helps. Let it dry before you go on.
 
-![Step 21: Put on the first shoulder](docs/img/step_shoulder_R.webp)
+### 23. Put on the first shoulder
+
+![Step 23: Put on the first shoulder](docs/img/step_shoulder_R.webp)
 
 **You need:** `shoulder`
 
 1. Lead all four wires through the two openings into the hollow of the shoulder.
-2. Put the ends of both rails into their slots. The rails are bent, so **swing the shoulder on along the curve**. It does not go on straight.
-3. Push until 15 mm of each rail are inside.
-4. Hang the ring at the end of the mesh over the small post.
+2. Push the two ends of the steel into their slots. They are bent, so **swing the shoulder on along the curve**.
+3. Push until the mesh and the shoulder meet.
 
-**Check:** The notch in each rail shows in the hollow, at the place where the ears of the lid go.
+**Check:** The seam is closed all around, and the notch of each strip shows in the hollow.
 
-### 22. Put on the second shoulder
+### 24. Put on the second shoulder
 
-![Step 22: Put on the second shoulder](docs/img/step_shoulder_L.webp)
+![Step 24: Put on the second shoulder](docs/img/step_shoulder_L.webp)
 
 **You need:** `shoulder`
 
@@ -370,39 +416,39 @@ The two rails are the springs. The four wires hide in their grooves, and the sof
 
 **Check:** The band does not rock on the table.
 
-### 23. Pull the wires into the sleeve
+### 25. Pull the wires into the sleeve
 
-![Step 23: Pull the wires into the sleeve](docs/img/step_sleeve.webp)
+![Step 25: Pull the wires into the sleeve](docs/img/step_sleeve.webp)
 
 **You need:** 2 × 23 cm braided sleeve, 3 mm
 
 1. Cut a piece of braided sleeve, 23 cm long. Melt its ends a little so they do not fray.
 2. Pull all four wires through it.
 3. Lead it from the hollow down through the hole for the arm, until its upper end sits in the hollow.
-4. Fix this end in the hollow with a drop of glue.
+4. Wind tape around this end until it is 5 mm thick. So it cannot slip into the arm.
 5. Do the same on the other side.
 
 **Check:** Pull gently at the sleeve below. Nothing moves in the hollow.
 
-### 24. Close the shoulders
+### 26. Close the shoulders
 
-![Step 24: Close the shoulders](docs/img/step_lid.webp)
+![Step 26: Close the shoulders](docs/img/step_lid.webp)
 
 **You need:** `cover_right`, `cover_left`, 2 countersunk screws M3 × 6
 
 1. The lids are marked **R** and **L** for the ear they belong to.
-2. Bring the lid in from the side of the head. Its two ears drop into the notches of the rails. Now the rails cannot slide out.
+2. Bring the lid in from the side of the head. Its two ears drop into the notches of the steel. Now the strips cannot slide out.
 3. Turn in one short screw until the lid lies flush. It cuts its own thread, so stop when it is snug.
 
 **Check:** Pull the two shoulders 3 cm further apart and let go. Nothing clicks and nothing opens.
 
-## Part 6: Right cup
+## Part 7: Right cup
 
 Here sit the Bluetooth board, the amplifier and the three music buttons.
 
-### 25. Lead the button wires into the cup
+### 27. Lead the button wires into the cup
 
-![Step 25: Lead the button wires into the cup](docs/img/step_button_wires.webp)
+![Step 27: Lead the button wires into the cup](docs/img/step_button_wires.webp)
 
 **You need:** 3 buttons, right shell
 
@@ -412,9 +458,9 @@ Here sit the Bluetooth board, the amplifier and the three music buttons.
 
 **Check:** Three buttons hang outside, three nuts hang inside on the wires.
 
-### 26. Solder the wires to the Bluetooth board
+### 28. Solder the wires to the Bluetooth board
 
-![Step 26: Solder the wires to the Bluetooth board](docs/img/step_bluetooth_wires.webp)
+![Step 28: Solder the wires to the Bluetooth board](docs/img/step_bluetooth_wires.webp)
 
 **You need:** Bluetooth board, wire, heat-shrink tube
 
@@ -428,9 +474,9 @@ Here sit the Bluetooth board, the amplifier and the three music buttons.
 
 > **Do not use the round power socket** of the board. That one wants 8 to 24 V.
 
-### 27. Put in the outer plate and the board
+### 29. Put in the outer plate and the board
 
-![Step 27: Put in the outer plate and the board](docs/img/step_face_R.webp)
+![Step 29: Put in the outer plate and the board](docs/img/step_face_R.webp)
 
 **You need:** `face_right`, 4 screws M3 × 5
 
@@ -440,9 +486,9 @@ Here sit the Bluetooth board, the amplifier and the three music buttons.
 
 **Check:** The edge of the plate stands out a little, the same all around, and nothing clicks when you press on it.
 
-### 28. Fasten the buttons and the AUX socket
+### 30. Fasten the buttons and the AUX socket
 
-![Step 28: Fasten the buttons and the AUX socket](docs/img/step_buttons.webp)
+![Step 30: Fasten the buttons and the AUX socket](docs/img/step_buttons.webp)
 
 **You need:** AUX socket
 
@@ -453,9 +499,9 @@ Here sit the Bluetooth board, the amplifier and the three music buttons.
 
 **Check:** Every button clicks and springs back.
 
-### 29. Slide in the amplifier board
+### 31. Slide in the amplifier board
 
-![Step 29: Slide in the amplifier board](docs/img/step_amplifier.webp)
+![Step 31: Slide in the amplifier board](docs/img/step_amplifier.webp)
 
 **You need:** amplifier board
 
@@ -465,11 +511,11 @@ Here sit the Bluetooth board, the amplifier and the three music buttons.
 
 **Check:** It does not rattle when you shake the cup.
 
-> Loose in its rails? A dot of hot glue at the end of a rail holds it.
+> Loose in its rails? Put a strip of tape on the edge of the board.
 
-### 30. Plug in the two sound cables
+### 32. Plug in the two sound cables
 
-![Step 30: Plug in the two sound cables](docs/img/step_plugs_FG.webp)
+![Step 32: Plug in the two sound cables](docs/img/step_plugs_FG.webp)
 
 **You need:** cable that came with the board
 
@@ -479,27 +525,27 @@ Here sit the Bluetooth board, the amplifier and the three music buttons.
 
 **Check:** The cables lie flat along the wall, clear of the middle where the speaker goes.
 
-## Part 7: Left cup
+## Part 8: Left cup
 
 Here sit the battery, the charger, the power switch and the battery lights.
 
-### 31. Put in the battery lights
+### 33. Put in the battery lights
 
-![Step 31: Put in the battery lights](docs/img/step_light.webp)
+![Step 33: Put in the battery lights](docs/img/step_light.webp)
 
 **You need:** `light`, battery gauge
 
 1. Solder a red wire of 7 cm to plus of the small board with the lights, and a black one of 3 cm to minus.
 2. Press the clear part into the four slots from inside.
-3. Glue the small board behind it, with its lights looking out.
+3. Press the small board into the hollow behind it, with its lights looking out. A strip of tape holds it.
 
 **Check:** From outside you see four bars inside a little battery sign.
 
 > Later you press the small button beside the switch: four bars are full, one bar means charge soon.
 
-### 32. Lay the battery into its holder
+### 34. Lay the battery into its holder
 
-![Step 32: Lay the battery into its holder](docs/img/step_battery.webp)
+![Step 34: Lay the battery into its holder](docs/img/step_battery.webp)
 
 **You need:** `cradle`, battery
 
@@ -510,9 +556,9 @@ Here sit the battery, the charger, the power switch and the battery lights.
 
 > Never bend, squeeze or pierce the battery. If it is swollen, do not use it.
 
-### 33. Put in the outer plate and the battery
+### 35. Put in the outer plate and the battery
 
-![Step 33: Put in the outer plate and the battery](docs/img/step_face_L.webp)
+![Step 35: Put in the outer plate and the battery](docs/img/step_face_L.webp)
 
 **You need:** `face_left`, 4 screws M3 × 5
 
@@ -522,9 +568,9 @@ Here sit the battery, the charger, the power switch and the battery lights.
 
 **Check:** The edge of the plate stands out a little, the same all around, and the battery wires are free.
 
-### 34. Fasten the switch and the battery button
+### 36. Fasten the switch and the battery button
 
-![Step 34: Fasten the switch and the battery button](docs/img/step_switch.webp)
+![Step 36: Fasten the switch and the battery button](docs/img/step_switch.webp)
 
 **You need:** power switch, 1 button
 
@@ -535,9 +581,9 @@ Here sit the battery, the charger, the power switch and the battery lights.
 
 > The switch is long. It only goes in after the battery holder.
 
-### 35. Solder the charger and slide it into its holder
+### 37. Solder the charger and slide it into its holder
 
-![Step 35: Solder the charger and slide it into its holder](docs/img/step_charger.webp)
+![Step 37: Solder the charger and slide it into its holder](docs/img/step_charger.webp)
 
 **You need:** USB-C charger, `usb_tray`, plugs A and B
 
@@ -548,9 +594,9 @@ Here sit the battery, the charger, the power switch and the battery lights.
 
 > Do this with the battery unplugged.
 
-### 36. Screw the charger into the cup
+### 38. Screw the charger into the cup
 
-![Step 36: Screw the charger into the cup](docs/img/step_charger_in.webp)
+![Step 38: Screw the charger into the cup](docs/img/step_charger_in.webp)
 
 **You need:** 1 screw M3 × 8
 
@@ -560,15 +606,15 @@ Here sit the battery, the charger, the power switch and the battery lights.
 
 **Check:** Plug a USB-C cable in and out ten times. Nothing moves.
 
-## Part 8: Put it together
+## Part 9: Put it together
 
 Now the headband and the cups meet.
 
-### 37. Slide the arms into the headband
+### 39. Slide the arms into the headband
 
 *Both sides*
 
-![Step 37: Slide the arms into the headband](docs/img/step_thread.webp)
+![Step 39: Slide the arms into the headband](docs/img/step_thread.webp)
 
 1. Lead the sleeve with the four wires through the hole in the arm, from the top to the ball. It comes out inside the cup.
 2. Slide the arm into the shoulder. The long groove looks to the head.
@@ -576,11 +622,11 @@ Now the headband and the cups meet.
 
 **Check:** The arm slides up and down and the cable follows.
 
-### 38. Turn in the stop screw
+### 40. Turn in the stop screw
 
 *Both sides*
 
-![Step 38: Turn in the stop screw](docs/img/step_stop_screw.webp)
+![Step 40: Turn in the stop screw](docs/img/step_stop_screw.webp)
 
 **You need:** 2 set screws M3 × 3
 
@@ -590,11 +636,11 @@ Now the headband and the cups meet.
 
 **Check:** Pull hard. The arm stops at the end and still slides freely.
 
-### 39. Tie down the cable
+### 41. Tie down the cable
 
 *Both sides*
 
-![Step 39: Tie down the cable](docs/img/step_ties.webp)
+![Step 41: Tie down the cable](docs/img/step_ties.webp)
 
 **You need:** 4 cable ties, 2.5 mm
 
@@ -604,7 +650,9 @@ Now the headband and the cups meet.
 
 **Check:** Pull at the arm and tilt the cup. Only the loop moves, never the plug.
 
-### 40. Crimp the plugs of the headband
+### 42. Crimp the plugs of the headband
+
+![Step 42: Crimp the plugs of the headband](docs/img/step_plug_BD.webp)
 
 **You need:** 2 plugs PH 2.0 with 4 pins
 
@@ -616,7 +664,9 @@ Now the headband and the cups meet.
 
 > Do this now and not earlier. The plug does not fit through the arm.
 
-### 41. Listen before you close it
+### 43. Listen before you close it
+
+![Step 43: Listen before you close it](docs/img/step_first_sound.webp)
 
 1. Plug in the speakers and the battery.
 2. Turn the volume to the lowest step, switch on, connect your phone and play something.
@@ -627,11 +677,11 @@ Now the headband and the cups meet.
 
 > If it is silent on one side, measure the plug of that side first.
 
-### 42. Close the cups
+### 44. Close the cups
 
 *Both sides*
 
-![Step 42: Close the cups](docs/img/step_close.webp)
+![Step 44: Close the cups](docs/img/step_close.webp)
 
 **You need:** 12 countersunk screws M3 × 8, felt, 1 mm foam tape
 
@@ -643,11 +693,11 @@ Now the headband and the cups meet.
 
 **Check:** No gap around the baffle, and no wire is pinched.
 
-### 43. Click on the cushions
+### 45. Click on the cushions
 
 *Both sides*
 
-![Step 43: Click on the cushions](docs/img/step_cushion_on.webp)
+![Step 45: Click on the cushions](docs/img/step_cushion_on.webp)
 
 **You need:** 2 cushions
 
@@ -658,25 +708,34 @@ Now the headband and the cups meet.
 
 > To clean or change them, just pull them off.
 
-## Part 9: Make it yours
+## Part 10: Make it yours
 
 Ten minutes now make them comfortable for years.
 
-### 44. Set the hinges
+### 46. Set the hinges
+
+[![Step 46: Set the hinges](docs/img/film_hinge.webp)](docs/video/hinge.mp4)
 
 1. Put the headphones on. Both cups should lie flat against your head by themselves.
 2. Too stiff or too loose? Take off the cushion and the baffle, and turn both hinge screws a little, the same amount.
 
 **Check:** The cups follow your head, but stay in place when you take them off.
 
-### 45. Set the pressure
+### 47. Set the pressure
+
+[![Step 47: Set the pressure](docs/img/film_wear.webp)](docs/video/wear.mp4)
 
 1. Wear them for ten minutes without music.
-2. If they press too much, print `rail_soft`. If they slip when you bow your head, print `rail_firm`. Only the two rails change.
+2. If they press too much, the strips need a slightly wider curve. If they slip when you bow your head, they need a tighter one.
+3. Take off one shoulder, pull out the steel and roll it again. One mark on the knob changes the pressure by about a tenth.
 
 **Check:** You forget that you wear them.
 
-### 46. Check that everything holds
+> Both strips need the same curve. Lay them on each other to compare.
+
+### 48. Check that everything holds
+
+[![Step 48: Check that everything holds](docs/img/film_test_arm_pull.webp)](docs/video/test_arm_pull.mp4)
 
 1. Pull each cup with 2 kg.
 2. Pull both arms out halfway. Open the band until the cushions are 18 cm apart, and let it close again. Do this twenty times.
@@ -684,9 +743,11 @@ Ten minutes now make them comfortable for years.
 
 **Check:** Nothing slips, clicks or gets hot.
 
-> Never pull the cushions further apart than 20 cm, or the rails may stay bent. Do not leave them stretched over something, and not in a hot car. PET-CF gets soft at about 75 °C.
+> Never pull the cushions further apart than 19 cm, or the steel may stay open a little. Do not leave them in a hot car. PET-CF gets soft at about 75 °C.
 
-### 47. Make them sound right
+### 49. Make them sound right
+
+![Step 49: Make them sound right](docs/img/bass.png)
 
 1. Follow [Sound tests](TESTS.md). It takes one evening and a cheap microphone.
 

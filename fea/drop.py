@@ -12,17 +12,17 @@ def cyl(x, y, z0, z1, r, name, n=32, axis=None): return part(trimesh.creation.cy
 def rod(o, a, z0, z1, r, name): o, a = np.array(o, float), np.array(a, float); return part(trimesh.creation.cylinder(radius=r, segment=[o+z0*a, o+z1*a], sections=24), name, (0, 0, 1))
 heavy = lambda g, pieces, m=STEEL: dict(m, rho=g*1e-6/sum(abs(trimesh.Trimesh(p[0], p[1]).volume) for p in pieces))      # material that gives these pieces this weight
 def riders(way):
-    "what rides in the cup and has weight of its own: driver (28 g) under its clamp ring, battery (36 g), ball of the arm (20 g with part of the headband) in its soft pads, the two hinge screws with their rubber rings, switch and button in their holes"
+    "what rides in the cup and has weight of its own: driver (28 g) under its clamp ring, battery (36 g), ball of the arm (25 g with part of the headband) in its soft pads, the hinge screws with their spacers and rubber rings, switch and button in their holes. They reach 0.5 mm into the printed parts that hold them, see gaps() in solid.py"
     side = way != 'face'                                                                   # falling on the outer plate the driver lifts off its seat and hangs in the ring, in the other ways it leans on the round wall of its seat
-    drv = [cyl(0, 1, 15.0, 22.32, 25.3 if side else 24.6, 'driver', 48), cyl(0, 1, 22.2, 26.2, 15, 'driver_m')]
-    ring = [cyl(28.8*np.cos(np.radians(a)), 1+28.8*np.sin(np.radians(a)), 21.4, 24.8, 2.7, 'screws_w%d' % i, 20) for i, a in enumerate((46, 134, 214, 326))]
+    drv = [cyl(0, 1, 15.0, 22.8, 25.7 if side else 24.6, 'driver', 48), cyl(0, 1, 21.6, 26.2, 15, 'driver_m')]
+    ring = [cyl(28.8*np.cos(np.radians(a)), 1+28.8*np.sin(np.radians(a)), 21.4, 25.3, 2.7, 'screws_w%d' % i, 20) for i, a in enumerate((46, 134, 214, 326))]
     # landing on the outer plate the soft cell goes into that plate, in the other ways it sits on the floor of its holder
-    bat = [cbox((-18, 18), (-33, 27), (28.8, 37.55) if way == 'face' else (28.4, 35.8), 'battery')]
-    ball = trimesh.creation.icosphere(3, 7.25); ball.apply_translation((0, 43, 16)); ball = part(ball, 'ball', (0, 0, 1)); ball = cut(cut(ball, at(4.2, 43, 16), -C[:, 0]), at(-4.2, 43, 16), C[:, 0])[:3]+('ball',)
-    hinge = [q for i, x in enumerate((-10.6, 10.6)) for q in (cyl(x, 43, 6.0, 9.05, 3.4, 'screws_o%d' % i, 16), cyl(x, 43, 9.0, 10.6, 3.0, 'oring%d' % i, 16), cyl(x, 43, 8.5, 23, 1.5, 'screws_s%d' % i, 12), cyl(x, 43, 21.8, 28, 2.2, 'screws_t%d' % i, 16))]
+    bat = [cbox((-18, 18), (-33, 27), (29.0, 38.0) if way == 'face' else (28.0, 35.8), 'battery')]
+    ball = trimesh.creation.icosphere(3, 7.2); ball.apply_translation((0, 43, 16)); ball = part(ball, 'ball', (0, 0, 1)); ball = cut(cut(ball, at(4.2, 43, 16), -C[:, 0]), at(-4.2, 43, 16), C[:, 0])[:3]+('ball',)
+    hinge = [q for i, x in enumerate((-10.6, 10.6)) for q in (cyl(x, 43, 7.7, 10.25, 3.0, 'oring%d' % i, 16), cyl(x, 43, 5.0, 8.3, 3.4, 'screws_o%d' % i, 16), cyl(x, 43, 7.3, 14, 1.25, 'screws_s%d' % i, 12), cyl(x, 43, 13.2, 19.7, 2.7, 'screws_b%d' % i, 16), cyl(x, 43, 18.5, 23, 1.25, 'screws_u%d' % i, 12), cyl(x, 43, 22.2, 28, 2.6, 'screws_t%d' % i, 16))]
     knobs = []                                                                             # power switch and battery button: head outside, nut inside, the wall held between them
-    for i, (o, a) in enumerate((((0, -49.56, 20), (0, 1, 0)), ((17.86, -46.65, 20), (-.383, .924, 0)))): knobs += [rod(o, a, z0, z1, r, f'knob_{i}{k}') for k, z0, z1, r in (('a', -1.9, 0, 6.85), ('b', -1.5, (20., 9.6)[i], 5.2), ('c', 2.62, 5.0, 7.2))]
-    mats = {p[3]: heavy(28, drv) for p in drv}; mats.update({p[3]: heavy(9, knobs) for p in knobs}); mats['battery'] = heavy(36, bat, dict(ASA, E=6., Ez=6., nu=.3)); mats['ball'] = heavy(20, [ball]); mats['oring0'] = mats['oring1'] = dict(TPU, E=8., Ez=8., nu=.45)
+    for i, (o, a) in enumerate((((0, -49.56, 20), (0, 1, 0)), ((17.86, -46.65, 20), (-.383, .924, 0)))): knobs += [rod(o, a, z0, z1, r, f'knob_{i}{k}') for k, z0, z1, r in (('a', -1.9, .5, 6.85), ('b', -1.2, (20., 9.6)[i], 5.2), ('c', 2.1, 5.0, 7.2))]
+    mats = {p[3]: heavy(28, drv) for p in drv}; mats.update({p[3]: heavy(9, knobs) for p in knobs}); mats['battery'] = heavy(36, bat, dict(ASA, E=6., Ez=6., nu=.3)); mats['ball'] = heavy(25, [ball]); mats['oring0'] = mats['oring1'] = dict(TPU, E=8., Ez=8., nu=.45)
     return [*drv, 'clamp_L', *ring, *bat, ball, 'pad_out_L', *(['pad_in_L'] if side else []), *hinge, *knobs], mats      # landing on the outer plate the ball only pushes on the outer pad
 def carve(piece, *tools):
     "a piece minus other pieces"
@@ -40,9 +40,10 @@ def left_cup(way='face', edge=5, extra=(), eps=.15):
     "printed parts of the cup, held together where they touch, with the things that ride in it. extra: more pieces that stick to them (cbox, cyl, part), to try a rib or a thicker wall"
     more, mats = riders(way)
     shell, inner = loose(way)
-    return Model([[shell, 'baffle_L', 'face_L', 'cradle_L', 'socket_out_L', inner, 'usb_tray_L', *more, *extra]], dict(
+    rides, prints = ([p for p in more if isinstance(p, str) == k] for k in (False, True))                                                          # a printed part keeps its shape, because the later piece wins where two overlap
+    return Model([[*rides, shell, 'baffle_L', 'face_L', 'cradle_L', 'socket_out_L', inner, 'usb_tray_L', *prints, *extra]], dict(
       rim=lambda c, n, w: (w == 'baffle_L') & (N(n)[:, 2] < -.9) & (I(c)[:, 2] < -1.8)), edge=edge, eps=eps, mats=mats)
-WEIGHTS = dict(rim=12)                                                     # g: plastic ring of the cushion, on the rim of the baffle. Its foam is soft and does not count in the first moments
+WEIGHTS = dict(rim=16)                                                     # g: plastic ring of the cushion and the magnets, on the rim of the baffle. Its foam is soft and does not count in the first moments
 WAYS = dict(face=(.05, -.05, 1), bottom=(.05, -1, .05), front=(1, .05, .05), top=(.6, .8, .1))                                              # which side of the cup points to the floor
 NAMES = dict(face=('its outer plate', 'shell'), bottom=('its lower edge', ''), front=('its front', ''), top=('the top corner by the hinge', ''))
 WORDS = dict(shell='the outer shell', baffle='the plate that holds the driver', face='the outer plate', cradle='the battery holder', socket_out='a hinge half', socket_in='a hinge half', clamp='the ring that holds the driver', usb='the charger holder')

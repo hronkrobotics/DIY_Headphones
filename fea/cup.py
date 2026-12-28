@@ -4,7 +4,7 @@ bag: 300 N on a cup lying on its cushion.  cushion: cushion pulled off with 60 N
 fine: elements 0.7 times as big, to check the peak; nothing is saved then."""
 import sys, math, numpy as np
 from solid import *
-sys.path.insert(0, str(ROOT/'cad')); from params import *
+sys.path.insert(0, str(ROOT/'cad')); from params import *; from solid import STEEL            # params has a STEEL of its own: the size of the strip
 FINE = 'fine' in sys.argv; K = .7 if FINE else 1.
 class Cup:
     "surfaces and directions in the cup frame: x to the front, y up, z away from the head"
@@ -94,13 +94,13 @@ def bag():
     c = Cup('R'); r, t = plate(c, lambda p, n: (abs(p[:, 0]) < 20) & (abs(p[:, 1]) < 20) & (n[:, 2] > .9) & (p[:, 2] > Z_FACE-.6), 300, ['shell_R', 'baffle_R'], dict(seat=c.face('baffle_R', lambda p, n: (abs(p[:, 2]) < .12) & (n[:, 2] < -.9))), 4*K); r = join(r, t); show(r, c, 'bag 300 N')
     save(r, c, 'cup_bag', 'Something heavy on top in a bag', f'We laid 30 kg on one cup resting on its cushion. The plate sinks {r.parts["face_R"]["moves"]:.1f} mm and the most loaded spot uses {100*r.peak:.0f} % of its strength.', (.5, .5, 1))
 def cushion():
-    c = Cup('R'); se_ = lambda p: (np.abs(p[:, 0]/29.3)**N+np.abs(p[:, 1]/39.3)**N)**(1/N)
+    c = Cup('R')
     def boss(d): t = math.radians(d); q = (abs(math.cos(t)/33)**N+abs(math.sin(t)/43)**N)**(-1/N); return np.array([q*math.cos(t), q*math.sin(t)])
     B_ = [boss(d) for d in (62, 118, 204, 232, 308, 336)]; dist = lambda p: np.min([np.linalg.norm(p[:, :2]-b, axis=1) for b in B_], axis=0)
     m = Model([['baffle_R']], dict(screws=c.face('baffle_R', lambda p, n: (dist(p) < 3.35) & (p[:, 2] > 0) & (p[:, 2] < 1.75) & (n[:, 2] < -.3)),
-        step=c.face('baffle_R', lambda p, n: (abs(p[:, 2]-MAG_Z) < .15) & (n[:, 2] < -.9) & (abs(se_(p)-1)*33 < 2.5) & (dist(p) > 4.5))), edge=2.5*K, eps=.08)
-    r = m.press(dict(screws='xyz'), dict(step=c.d((0, 0, -60)))); show(r, c, 'cushion 60 N')
-    save(r, c, 'cup_cushion', 'Pulling the cushion off', f'We pulled on the magnet step with 6 kg, held only by the six screws. It bends {r.parts["baffle_R"]["moves"]:.2f} mm and uses {100*r.peak:.0f} % of its strength.', (.5, .5, -1), scale=10)
+        floor=c.face('baffle_R', lambda p, n: (abs(p[:, 2]-MAG_SKIN) < .06) & (n[:, 2] > .9))), edge=2.5*K, eps=.05)
+    r = m.press(dict(screws='xyz'), dict(floor=c.d((0, 0, -60)))); show(r, c, 'cushion 60 N')
+    save(r, c, 'cup_cushion', 'Pulling the cushion off', f'We pulled on the magnets in their pockets with 6 kg, held only by the six screws. The ring bends {r.parts["baffle_R"]["moves"]:.2f} mm and uses {100*r.peak:.0f} % of its strength.', (.5, .5, -1), scale=10)
 def screw():
     c = Cup('R'); t = math.radians(62); q = (abs(math.cos(t)/33)**N+abs(math.sin(t)/43)**N)**(-1/N); x, y = q*math.cos(t), q*math.sin(t); H = 9.
     def block(name):

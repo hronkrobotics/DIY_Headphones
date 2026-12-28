@@ -1,63 +1,65 @@
 {
  "title": "Twisting one cup",
- "text": "We grabbed one cup and turned it to the front. The band is very willing to twist: the cup moves 42 mm with only 7 N before the plastic gets near its limit.",
- "peak": 0.973,
+ "text": "We grabbed one cup and turned it to the front. The band gives way: the cup moves 31 mm with 14 N, and nothing uses more than 77 % of its strength.",
+ "peak": 0.773,
+ "scale": 1,
  "parts": {
   "shoulder_R": {
-   "use": 0.657,
+   "use": 0.36,
    "at": [
-    68.1,
-    -12.0,
-    122.8
+    55.2,
+    13.9,
+    123.1
    ],
    "MPa": {
-    "along": 48.6,
-    "across": 0.0,
-    "shear": 3.4
+    "along": 26.6,
+    "across": -0.4,
+    "shear": 1.2
    },
-   "moves": 20.63
+   "moves": 14.85
   },
   "cover_R": {
-   "use": 0.804,
+   "use": 0.11,
    "at": [
-    65.6,
-    12.0,
-    124.3
+    52.9,
+    -1.7,
+    123.6
    ],
    "MPa": {
-    "along": 20.3,
-    "across": -21.2,
-    "shear": 19.7
+    "along": 8.1,
+    "across": 0.4,
+    "shear": 0.3
    },
-   "moves": 7.39
+   "moves": 6.77
   },
-  "rail_front": {
-   "use": 0.973,
+  "steel_front": {
+   "use": 0.587,
    "at": [
-    66.9,
-    21.0,
-    126.6
+    6.7,
+    20.0,
+    147.5
    ],
    "MPa": {
-    "along": 80.8,
-    "across": 13.9,
-    "shear": 1.1
+    "along": 937.9,
+    "across": 186.7,
+    "shear": 14.5
    },
-   "moves": 7.28
+   "moves": 4.94
   },
-  "rail_back": {
-   "use": 0.789,
+  "steel_back": {
+   "use": 0.773,
    "at": [
-    7.9,
-    -21.7,
-    137.9
+    6.7,
+    -20.0,
+    148.3
    ],
    "MPa": {
-    "along": 103.7,
-    "across": 17.7,
-    "shear": 1.5
+    "along": 1354.8,
+    "across": 509.1,
+    "shear": 165.0
    },
-   "moves": 9.14
+   "moves": 8.03
   }
- }
+ },
+ "model": "860e30aa"
 }

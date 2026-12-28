@@ -7,6 +7,7 @@ trimesh
 manifold3d
 pillow
 markdown-it-py
+playwright
 # Pictures and films need Blender as a Python package. Put it into an environment of its own:
 #   python3.13 -m venv .venv-blender
 #   .venv-blender/Scripts/pip install bpy imageio-ffmpeg pillow numpy

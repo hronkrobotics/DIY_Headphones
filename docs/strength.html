@@ -4,205 +4,335 @@
     <meta charset="utf-8" />
     <script>if (location.hostname === "hronkrobotics.github.io") location.replace("https://rook.hronk.ca/" + location.pathname.split("/").slice(2).join("/") + location.hash)</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Strength: ROOK headphones</title>
-    <meta name="description" content="What happened when the computer stretched, dropped and twisted the headphones, and what we changed after that." />
-    <meta property="og:title" content="Strength: ROOK headphones" />
-    <meta property="og:description" content="What happened when the computer stretched, dropped and twisted the headphones, and what we changed after that." />
+    <title>Strength tests: ROOK headphones</title>
+    <meta name="description" content="How the computer stretched, twisted and dropped the headphones, what broke, and what was changed after that." />
+    <meta property="og:title" content="Strength tests: ROOK headphones" />
+    <meta property="og:description" content="How the computer stretched, twisted and dropped the headphones, what broke, and what was changed after that." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rook.hronk.ca/strength" />
     <meta property="og:image" content="https://rook.hronk.ca/img/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://rook.hronk.ca/strength" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/site.css" />
+    <noscript><link rel="stylesheet" href="css/plain.css" /></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to the text</a>
-    <header class="site-header"><div class="inner"><a class="brand" href="./" aria-label="ROOK, start page"><svg viewBox="-1.2 -1.2 36.8 17.3" role="img" aria-label="ROOK"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="M12.2 3.1A4.9 3.1 0 0 1 22 3.1"/><g stroke="#d9571c"><rect x="9" y="4.85" width="6.4" height="10" rx="3.2"/><rect x="18.8" y="4.85" width="6.4" height="10" rx="3.2"/></g><path stroke="currentColor" d="M0 14.85V4.85H3a2.6 2.6 0 0 1 0 5.2H0M3 10.05 5.6 14.85M28.6 4.85V14.85M34.2 4.85 28.6 10.65M30.6 8.65 34.4 14.85"/></g></svg></a><nav class="site-nav" aria-label="Site"><a href="build.html">Build</a><a href="parts.html">Parts</a><a href="wiring.html">Wiring</a><a href="sound.html">Sound</a><a href="strength.html" aria-current="page">Strength</a><a href="fits.html">Fits</a><a href="https://github.com/hronkrobotics/DIY_Headphones">GitHub</a></nav></div></header>
-    <div class="docs-layout">
-      <nav class="docs-sidebar" aria-label="Guides"><ul><li><a href="build.html">Build</a></li><li><a href="parts.html">Parts</a></li><li><a href="wiring.html">Wiring</a></li><li><a href="sound.html">Sound</a></li><li><a href="strength.html" aria-current="page">Strength</a></li><li><a href="fits.html">Fits</a></li></ul></nav>
-      <main id="main"><article class="prose">
-<h1>How strong it is</h1>
-<p>ROOK has not been built yet, so a computer did the stretching, twisting and dropping. It got the real shape of every printed part, which plastic it is made of and which way its layers lie, because a print is much weaker across its layers than along them. The method is called finite element analysis, or FEA.</p>
-<p><strong>How to read the numbers.</strong> Every test looks for the spot with the highest load and says how much of the strength of the plastic it uses there. Up to 100 % the part springs back. Above that it may stay bent or crack at that spot.</p>
-<h2 id="wearing-it-and-putting-it-on">Wearing it and putting it on <a class="anchor" href="#wearing-it-and-putting-it-on" aria-label="Link to this part">#</a></h2>
-<div class="table-wrap"><table>
+    <header class="title column">
+      <h1>Strength tests</h1>
+      <nav class="by links" aria-label="Site"><a href="./">ROOK</a><a href="build.html">Build guide</a><a href="parts.html">Parts</a><a href="wiring.html">Wiring</a><span aria-current="page">Strength tests</span><a href="fits.html">Drawings</a><a href="sound.html">Sound</a></nav>
+    </header>
+    <main id="main" class="column">
+<p>ROOK has not been built yet, so a computer did the stretching, twisting and dropping. It took the real shape of every printed part, its plastic, and the direction of its layers, because a print is much weaker across its layers than along them. The method is called finite element analysis, or FEA.</p>
+<p><strong>How to read the numbers.</strong> Every test looks for the spot that works hardest and says how much of its strength it uses there. Up to 100 % the part springs back. Above that it may stay bent or crack at this spot. In the pictures, dark red marks these places. The bending is drawn larger than it is where you would not see it otherwise. The soft mesh carries almost nothing, so it is left out of the calculation and drawn as a thin veil.</p>
+<p>Where a test led to a change, its entry says so.</p>
+<div class="scroll"><table class="bars">
 <thead>
 <tr>
 <th>Test</th>
 <th>Strength used</th>
+<th class="bar">limit</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Worn on an average head</td>
-<td>45 %</td>
+<th scope="rowgroup" colspan="3"><strong>Every day</strong></th>
 </tr>
 <tr>
-<td>Pulled open to put it on a wide head</td>
-<td>74 %</td>
+<th scope="row">Worn on an average head</th>
+<td>35 %</td>
+<td class="bar" style="--share:35%"><span></span></td>
 </tr>
 <tr>
-<td>One cup turned to the front by 45 mm</td>
-<td>97 %</td>
+<th scope="row">Put on a wide head</th>
+<td>64 %</td>
+<td class="bar" style="--share:64%"><span></span></td>
 </tr>
 <tr>
-<td>The end of a rail pressing in its pocket</td>
-<td>64 %</td>
+<th scope="row">The steel in its slot</th>
+<td>40 %</td>
+<td class="bar" style="--share:40%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Pulling at the steel</th>
+<td>83 %</td>
+<td class="bar" style="--share:83%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Hinge screws tightened</th>
+<td>8 %</td>
+<td class="bar" style="--share:8%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Buttons pressed hard</th>
+<td>18 %</td>
+<td class="bar" style="--share:18%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Rough hands on the charging plug</th>
+<td>64 %</td>
+<td class="bar" style="--share:64%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Cushion pulled off</th>
+<td>6 %</td>
+<td class="bar" style="--share:6%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">A screw done up tight</th>
+<td>24 %</td>
+<td class="bar" style="--share:24%"><span></span></td>
+</tr>
+<tr>
+<th scope="rowgroup" colspan="3"><strong>Rough use</strong></th>
+</tr>
+<tr>
+<th scope="row">Band twisted</th>
+<td>77 %</td>
+<td class="bar" style="--share:77%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Cup pushed sideways</th>
+<td>31 %</td>
+<td class="bar" style="--share:31%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Cup pushed to the front</th>
+<td>30 %</td>
+<td class="bar" style="--share:30%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Cup pulled down</th>
+<td>88 %</td>
+<td class="bar" style="--share:88%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Cup tilted too far</th>
+<td>101 %</td>
+<td class="bar" style="--share:101%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">A thumb on the outer plate</th>
+<td>19 %</td>
+<td class="bar" style="--share:19%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">Something heavy in the bag</th>
+<td>54 %</td>
+<td class="bar" style="--share:54%"><span></span></td>
+</tr>
+<tr>
+<th scope="rowgroup" colspan="3"><strong>Falls from 1.2 m</strong></th>
+</tr>
+<tr>
+<th scope="row">The pair lands on its headband</th>
+<td>past the limit</td>
+<td class="bar" style="--share:200%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">The pair lands on its headband at a slant</th>
+<td>past the limit</td>
+<td class="bar" style="--share:200%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">The pair lands flat on one cup</th>
+<td>past the limit</td>
+<td class="bar" style="--share:200%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">The pair lands on both cups</th>
+<td>66 %</td>
+<td class="bar" style="--share:66%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">One cup lands on its outer plate</th>
+<td>117 %</td>
+<td class="bar" style="--share:117%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">One cup lands on its front</th>
+<td>136 %</td>
+<td class="bar" style="--share:136%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">One cup lands on its upper corner</th>
+<td>186 %</td>
+<td class="bar" style="--share:186%"><span></span></td>
+</tr>
+<tr>
+<th scope="row">One cup lands on its buttons</th>
+<td>199 %</td>
+<td class="bar" style="--share:199%"><span></span></td>
 </tr>
 </tbody>
 </table></div>
-<p><a class="full" href="img/test_band_open.webp" title="Open in full size"><img src="img/test_band_open.webp" alt="Pulled open to put it on. The darker the colour, the higher the load." width="1200" height="880" loading="lazy" /></a>
-<em>Pulled open to put it on. The darker the colour, the higher the load.</em></p>
-<p>The headband presses each cup against an average head with about 4.6 N, as if a weight of half a kilogram lay on it. If that is too much for you, print the softer pair of rails. There is a firmer pair as well.</p>
-<h2 id="arm-and-hinge">Arm and hinge <a class="anchor" href="#arm-and-hinge" aria-label="Link to this part">#</a></h2>
-<div class="table-wrap"><table>
+<ul><li><a href="#every-day">Every day</a></li><li><a href="#rough-use">Rough use</a></li><li><a href="#falls-from-12-m">Falls from 1.2 m</a></li><li><a href="#what-a-fall-really-does">What a fall really does</a></li><li><a href="#what-failed-on-the-way">What failed on the way</a></li><li><a href="#what-the-computer-cannot-know">What the computer cannot know</a></li><li><a href="#run-the-tests-yourself">Run the tests yourself</a></li></ul><h2 id="every-day">Every day</h2>
+<section><h3 id="worn-on-an-average-head">Worn on an average head</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The band opens as far as an average head needs.</p>
+<p><strong>Result.</strong> Each cup presses with 4.2 N, as if 430 g lay on your ear. The steel uses 35 % of its strength and the shoulder 32 %.</p>
+<p><strong>Changed after it.</strong> The spring was a printed rail at first. It worked harder, and plastic slowly gives in when it stays bent. Now two strips of spring steel do this work.</p>
+<p><code>python fea/band.py stretch</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_band_worn.webp" width="1200" height="880" aria-label="Worn on an average head"><source src="video/test_band_worn.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="put-on-a-wide-head">Put on a wide head</h3><div class="beside"><div class="words"><p><strong>Load.</strong> Both cups are pulled as far apart as it takes to get over a wide head.</p>
+<p><strong>Result.</strong> The steel uses 64 % of its strength and the shoulder 55 %.</p>
+<p><strong>Changed after it.</strong> The steel sits in a slot of the shoulder. The walls beside this slot were 4.6 mm wide and nearly at their limit. They are 5 mm wide now.</p>
+<p><code>python fea/band.py large</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_band_open.webp" width="1200" height="880" aria-label="Put on a wide head"><source src="video/test_band_open.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="the-steel-in-its-slot">The steel in its slot</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The end of one strip lies loose in its slot, with the small gaps it really has, and is bent as far as when you put the pair on.</p>
+<p><strong>Result.</strong> The steel uses 40 % of its strength.</p>
+<p><strong>Changed after it.</strong> The mouth of the slot opens a little wider now, so the steel does not press on a sharp edge.</p>
+<p><code>python fea/band.py pocket</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_band_pocket.webp" width="1200" height="880" aria-label="The steel in its slot"><source src="video/test_band_pocket.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="pulling-at-the-steel">Pulling at the steel</h3><div class="beside"><div class="words"><p><strong>Load.</strong> Two ears on the lid keep the strips from sliding out. Each strip is pulled with 30 N, about the weight of 3 kg, once outwards and once inwards.</p>
+<p><strong>Result.</strong> Pulled outwards, the ears use 83 % of their strength. They reach their limit at about 36 N. Pushed inwards, the strip rests on the bottom of its slot, which hardly notices.</p>
+<p><strong>Changed after it.</strong> A strip that is too short would push on the ears in both directions. The guide now says how long it has to be.</p>
+<p><code>python fea/band.py lock</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_band_lock.webp" width="1200" height="880" aria-label="Pulling at the steel"><source src="video/test_band_lock.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="hinge-screws-tightened">Hinge screws tightened</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The two screws press the hinge halves onto the ball until the cup holds its angle, with about 16 N each.</p>
+<p><strong>Result.</strong> The inner half of the hinge uses 8 % of its strength.</p>
+<p><code>python fea/arm.py clamp</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_hinge_clamp.webp" width="1200" height="880" aria-label="Hinge screws tightened"><source src="video/test_hinge_clamp.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="buttons-pressed-hard">Buttons pressed hard</h3><div class="beside"><div class="words"><p><strong>Load.</strong> A thumb pushes a button with 30 N and the power switch with 40 N.</p>
+<p><strong>Result.</strong> The shell uses 18 % of its strength.</p>
+<p><code>python fea/cup.py button</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_cup_button.webp" width="1200" height="880" aria-label="Buttons pressed hard"><source src="video/test_cup_button.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="rough-hands-on-the-charging-plug">Rough hands on the charging plug</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The plug is pushed in with 40 N, and bent sideways and up with 20 N.</p>
+<p><strong>Result.</strong> The shell uses 64 % of its strength and the charger holder 42 %.</p>
+<p><code>python fea/cup.py usb</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_cup_usb.webp" width="1200" height="880" aria-label="Rough hands on the charging plug"><source src="video/test_cup_usb.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="cushion-pulled-off">Cushion pulled off</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The 14 magnets are pulled with 60 N together. That is more than they can hold.</p>
+<p><strong>Result.</strong> The baffle uses 6 % of its strength.</p>
+<p><strong>Changed after it.</strong> The magnets used to lie on a step and were glued. Now each one is pressed into its own hole and ends flush.</p>
+<p><code>python fea/cup.py cushion</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_cup_cushion.webp" width="1200" height="880" aria-label="Cushion pulled off"><source src="video/test_cup_cushion.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="a-screw-done-up-tight">A screw done up tight</h3><div class="beside"><div class="words"><p><strong>Load.</strong> One screw presses the baffle onto its post with 300 N.</p>
+<p><strong>Result.</strong> The shell uses 24 % of its strength.</p>
+<p><code>python fea/cup.py screw</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_cup_screw.webp" width="1200" height="880" aria-label="A screw done up tight"><source src="video/test_cup_screw.mp4" type="video/mp4" /></video></figure></div></section><h2 id="rough-use">Rough use</h2>
+<section><h3 id="band-twisted">Band twisted</h3><div class="beside"><div class="words"><p><strong>Load.</strong> One cup is held, the other one is pushed to the front.</p>
+<p><strong>Result.</strong> The band gives way: the cup moves 31 mm with 14 N, and nothing uses more than 77 % of its strength.</p>
+<p><code>python fea/band.py twist</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_band_twist.webp" width="1200" height="880" aria-label="Band twisted"><source src="video/test_band_twist.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="cup-pushed-sideways">Cup pushed sideways</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The arm is pulled all the way out, and the cup is pushed with 25 N, about the weight of 2.5 kg, outwards and inwards.</p>
+<p><strong>Result.</strong> The arm uses 31 % of its strength. It would take about 77 N to damage it.</p>
+<p><strong>Changed after it.</strong> The arms were 8 mm thick at first and are 9.6 mm thick now.</p>
+<p><code>python fea/arm.py sideways</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_arm_out.webp" width="1200" height="880" aria-label="Cup pushed sideways"><source src="video/test_arm_out.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="cup-pushed-to-the-front">Cup pushed to the front</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The same push of 25 N, but to the front and to the back.</p>
+<p><strong>Result.</strong> The arm uses 30 % of its strength. It would take about 89 N to damage it.</p>
+<p><code>python fea/arm.py sideways</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_arm_front.webp" width="1200" height="880" aria-label="Cup pushed to the front"><source src="video/test_arm_front.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="cup-pulled-down">Cup pulled down</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The arm is all the way out, and the cup is pulled down with 80 N, about the weight of 8 kg. Only the small stop screw holds it.</p>
+<p><strong>Result.</strong> The arm uses 88 % of its strength. It reaches its limit at about 91 N.</p>
+<p><code>python fea/arm.py pull</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_arm_pull.webp" width="1200" height="880" aria-label="Cup pulled down"><source src="video/test_arm_pull.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="cup-tilted-too-far">Cup tilted too far</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The cup is pushed past the end of its swing, with 1 kg at its lower edge, to both sides.</p>
+<p><strong>Result.</strong> The outer half of the hinge uses 101 % of its strength and the soft pads 80 %. That is as much as the hinge can take, so do not force a cup any further.</p>
+<p><strong>Changed after it.</strong> This is the weakest spot of the whole design, and it used to be weaker. The outer half got a nose that catches the arm, two metal spacers hold this half to the shell, and the ball got smaller so that the hollow around it could get thicker.</p>
+<p><code>python fea/arm.py stop</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_hinge_stop.webp" width="1200" height="880" aria-label="Cup tilted too far"><source src="video/test_hinge_stop.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="a-thumb-on-the-outer-plate">A thumb on the outer plate</h3><div class="beside"><div class="words"><p><strong>Load.</strong> A thumb presses on the middle of the plate with 50 N.</p>
+<p><strong>Result.</strong> The outer plate uses 19 % of its strength.</p>
+<p><code>python fea/cup.py thumb</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_cup_thumb.webp" width="1200" height="880" aria-label="A thumb on the outer plate"><source src="video/test_cup_thumb.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="something-heavy-in-the-bag">Something heavy in the bag</h3><div class="beside"><div class="words"><p><strong>Load.</strong> A cup lies on its cushion, and 30 kg lie on its outer plate.</p>
+<p><strong>Result.</strong> The outer plate uses 54 % of its strength and the shell 48 %.</p>
+<p><strong>Changed after it.</strong> The first plate would have cracked. It is thicker now.</p>
+<p><code>python fea/cup.py bag</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_cup_bag.webp" width="1200" height="880" aria-label="Something heavy in the bag"><source src="video/test_cup_bag.mp4" type="video/mp4" /></video></figure></div></section><h2 id="falls-from-12-m">Falls from 1.2 m</h2>
+<p>In the films of the whole pair, the fall is about 80 times slower than for real. The cups are see-through, so that you can watch the hinges.</p>
+<section><h3 id="the-pair-lands-on-its-headband">The pair lands on its headband</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The whole pair falls onto a hard floor with the headband first. Both cups swing on and pull the band open.</p>
+<p><strong>Result.</strong> The cups reach the end of their hinges so hard that a hinge half is likely to crack. The steel may stay bent. That starts at a height of about 25 cm.</p>
+<p><strong>Changed after it.</strong> The first arms, 8 mm thick, would have snapped. They are 9.6 mm thick now.</p>
+<p><code>python fea/landing.py top</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_landing_top.webp" width="1200" height="880" aria-label="The pair lands on its headband"><source src="video/test_landing_top.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="the-pair-lands-on-its-headband-at-a-slant">The pair lands on its headband at a slant</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The same fall, but turned a little, so one side has to stop both cups.</p>
+<p><strong>Result.</strong> The cups reach the end of their hinges so hard that a hinge half is likely to crack. The steel may stay bent. That starts at a height of about 10 cm.</p>
+<p><code>python fea/landing.py tilt</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_landing_tilt.webp" width="1200" height="880" aria-label="The pair lands on its headband at a slant"><source src="video/test_landing_tilt.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="the-pair-lands-flat-on-one-cup">The pair lands flat on one cup</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The pair falls on its side. The upper cup keeps falling and lands on the lower one.</p>
+<p><strong>Result.</strong> The cups reach the end of their hinges so hard that a hinge half is likely to crack. The steel stays as it is. That starts at a height of about 20 cm.</p>
+<p><strong>Changed after it.</strong> We tried hinge halves that are printed on their side, so that their layers run the other way. They gave way at the same angle, so they stay flat.</p>
+<p><code>python fea/landing.py side</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_landing_side.webp" width="1200" height="880" aria-label="The pair lands flat on one cup"><source src="video/test_landing_side.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="the-pair-lands-on-both-cups">The pair lands on both cups</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The pair falls the way you would put it down.</p>
+<p><strong>Result.</strong> The steel uses 66 % of its strength and the arm 17 %. Nothing breaks and nothing stays bent.</p>
+<p><code>python fea/landing.py upright</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_landing_upright.webp" width="1200" height="880" aria-label="The pair lands on both cups"><source src="video/test_landing_upright.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="one-cup-lands-on-its-outer-plate">One cup lands on its outer plate</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The left cup, the heavier one, falls on a wooden floor with its battery, speaker and buttons inside.</p>
+<p><strong>Result.</strong> The outer plate uses 117 % of its strength and the shell 98 %. That starts at a height of about 85 cm.</p>
+<p><strong>Changed after it.</strong> The outer plate stands out by 0.4 mm, so it meets the floor and not the thin rim around it.</p>
+<p><code>python fea/drop.py face</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_drop_face.webp" width="1200" height="880" aria-label="One cup lands on its outer plate"><source src="video/test_drop_face.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="one-cup-lands-on-its-front">One cup lands on its front</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The same cup, falling on its front edge.</p>
+<p><strong>Result.</strong> The shell uses 136 % of its strength and the baffle 134 %. That starts at a height of about 65 cm.</p>
+<p><code>python fea/drop.py front</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_drop_front.webp" width="1200" height="880" aria-label="One cup lands on its front"><source src="video/test_drop_front.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="one-cup-lands-on-its-upper-corner">One cup lands on its upper corner</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The same cup, falling on the corner beside the hinge.</p>
+<p><strong>Result.</strong> The shell uses 186 % of its strength and the baffle 120 %. That starts at a height of about 35 cm.</p>
+<p><strong>Changed after it.</strong> The hinge used to sit on two free posts that would have broken off. It sits on a solid block now.</p>
+<p><code>python fea/drop.py top</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_drop_top.webp" width="1200" height="880" aria-label="One cup lands on its upper corner"><source src="video/test_drop_top.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="one-cup-lands-on-its-buttons">One cup lands on its buttons</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The same cup, falling on its lower edge with the switch and the button.</p>
+<p><strong>Result.</strong> The shell uses 199 % of its strength and the outer half of the hinge 87 %. That starts at a height of about 30 cm.</p>
+<p><strong>Changed after it.</strong> The arm pulls at the corner behind the hinge in this fall. This corner was sharp and would have cracked. It has a slope now.</p>
+<p><code>python fea/drop.py bottom</code></p>
+</div><figure><video controls muted loop playsinline preload="none" poster="img/test_drop_bottom.webp" width="1200" height="880" aria-label="One cup lands on its buttons"><source src="video/test_drop_bottom.mp4" type="video/mp4" /></video></figure></div></section><h2 id="what-a-fall-really-does">What a fall really does</h2>
+<p><strong>The hinges give way first.</strong> The cups are heavy, and each one hangs on a ball. When the band stops on the floor, the cups swing on and hit the end of their hinges. A hinge half can crack from a height of about 25 cm when the pair lands on its headband, 20 cm when it lands flat on one cup, and 10 cm when it lands at a slant. When it lands upright on both cups, nothing breaks, not even from 1.2 m.</p>
+<p>The arms hold in all four falls. A hinge half is a small print behind the cushion and quick to change, so make two spare ones of each kind while the printer is set up. A stronger hinge is the next thing to work on.</p>
+<p><strong>The steel may stay bent.</strong> It takes most of the hit when the band lands first. Take the strips out and roll them again.</p>
+<p><strong>A single cup</strong> goes past its limit too when it falls 1.2 m. It is weakest when it lands on its buttons or on the upper corner beside the hinge. There the shell can crack from a height of about 30 to 35 cm, on the buttons first at the end of the charging slot. On its front a cup takes about 65 cm, on the outer plate about 85 cm. A cracked shell is no lost cup. Print a new one and move everything over with a hex key and a soldering iron.</p>
+<p>The model glues parts together where they touch. In reality they can slide a little, so the numbers leave out the places right beside such a joint.</p>
+<h2 id="what-failed-on-the-way">What failed on the way</h2>
+<p>These designs did not survive their test. They are the reason why the parts look the way they do now.</p>
+<div class="scroll"><table>
 <thead>
 <tr>
-<th>Test</th>
-<th>Strength used</th>
+<th>First design</th>
+<th>What happened</th>
+<th>What came after it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Cup pushed sideways with 2.5 kg, arm all the way out</td>
-<td>33 %</td>
+<td>The first arms, 8 mm thick</td>
+<td>A fall on the headband snapped them</td>
+<td>Arms of 9.6 mm</td>
 </tr>
 <tr>
-<td>Cup pushed to the front with 2.5 kg, arm all the way out</td>
-<td>40 %</td>
+<td>A thin outer plate</td>
+<td>It cracked under 30 kg</td>
+<td>A thicker plate</td>
 </tr>
 <tr>
-<td>Cup pulled down with 10 kg</td>
-<td>97 %</td>
+<td>Hinge screws in two free posts</td>
+<td>They broke off when a cup fell on its lower edge</td>
+<td>A solid block under the hinge</td>
 </tr>
 <tr>
-<td>Cup tilted past the end of its swing, 1 kg at its lower edge</td>
-<td>68 %</td>
+<td>A sharp corner behind the hinge</td>
+<td>It cracked when a cup fell on its buttons</td>
+<td>A slope in this corner</td>
 </tr>
 <tr>
-<td>Hinge screws tightened</td>
-<td>10 %</td>
+<td>Springs printed from plastic</td>
+<td>They worked well at first, but bent plastic slowly gives in</td>
+<td>Two strips of spring steel</td>
+</tr>
+<tr>
+<td>The arm stops at the thin edge of the shell</td>
+<td>The edge used all of its strength</td>
+<td>A nose on the outer half of the hinge catches the arm first</td>
+</tr>
+<tr>
+<td>A hinge half held by the screws alone</td>
+<td>It tipped when the arm pushed on its nose</td>
+<td>Two metal spacers hold it to the shell</td>
+</tr>
+<tr>
+<td>Hinge halves printed on their side</td>
+<td>In a fall they gave way at the same angle</td>
+<td>Printed flat, as before</td>
+</tr>
+<tr>
+<td>Mesh edges of 4.6 mm</td>
+<td>The wall beside the steel used 99 % when the band was knocked open</td>
+<td>Edges of 5 mm and a wider mouth</td>
 </tr>
 </tbody>
 </table></div>
-<p><a class="full" href="img/test_arm_out.webp" title="Open in full size"><img src="img/test_arm_out.webp" alt="The arm pulled all the way out and the cup pushed sideways." width="1200" height="880" loading="lazy" /></a>
-<em>The arm pulled all the way out and the cup pushed sideways.</em></p>
-<h2 id="everyday-life-of-a-cup">Everyday life of a cup <a class="anchor" href="#everyday-life-of-a-cup" aria-label="Link to this part">#</a></h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Test</th>
-<th>Strength used</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>30 kg on one cup, as in a full bag</td>
-<td>54 %</td>
-</tr>
-<tr>
-<td>A thumb on the outer plate, 5 kg</td>
-<td>19 %</td>
-</tr>
-<tr>
-<td>Charging plug pushed with 4 kg and bent with 2 kg</td>
-<td>70 %</td>
-</tr>
-<tr>
-<td>Buttons and switch pressed with 3 to 4 kg</td>
-<td>20 %</td>
-</tr>
-<tr>
-<td>A screw done up tight</td>
-<td>25 %</td>
-</tr>
-<tr>
-<td>Cushion pulled off with 6 kg</td>
-<td>6 %</td>
-</tr>
-</tbody>
-</table></div>
-<p><a class="full" href="img/test_cup_bag.webp" title="Open in full size"><img src="img/test_cup_bag.webp" alt="30 kg on one cup, which lies on its cushion." width="900" height="660" loading="lazy" /></a>
-<em>30 kg on one cup, which lies on its cushion.</em></p>
-<h2 id="falling-from-12-m-onto-a-wooden-floor">Falling from 1.2 m onto a wooden floor <a class="anchor" href="#falling-from-12-m-onto-a-wooden-floor" aria-label="Link to this part">#</a></h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Test</th>
-<th>Strength used</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The whole headset, onto the headband</td>
-<td>85 %</td>
-</tr>
-<tr>
-<td>The whole headset, onto the headband at a slant</td>
-<td>90 %</td>
-</tr>
-<tr>
-<td>The whole headset, flat onto one cup</td>
-<td>58 %</td>
-</tr>
-<tr>
-<td>The whole headset, onto the lower edges of both cups</td>
-<td>19 %</td>
-</tr>
-<tr>
-<td>One cup, onto its outer plate</td>
-<td>128 %</td>
-</tr>
-<tr>
-<td>One cup, onto its front</td>
-<td>148 %</td>
-</tr>
-<tr>
-<td>One cup, onto its upper corner</td>
-<td>148 %</td>
-</tr>
-<tr>
-<td>One cup, onto its buttons</td>
-<td>164 %</td>
-</tr>
-</tbody>
-</table></div>
-<p><a class="full" href="img/test_landing_tilt.webp" title="Open in full size"><img src="img/test_landing_tilt.webp" alt="The hardest fall of the whole headset, shown at the moment when the headband bends the most." width="1200" height="880" loading="lazy" /></a>
-<em>The hardest fall of the whole headset, shown at the moment when the headband bends the most.</em></p>
-<p><a class="full" href="img/test_drop_face.webp" title="Open in full size"><img src="img/test_drop_face.webp" alt="One cup lands on its outer plate." width="900" height="660" loading="lazy" /></a>
-<em>One cup lands on its outer plate.</em></p>
-<p>In a fall on the headband nothing should snap, but the two rails may stay a little bent. They are the part that gives way first, on purpose: a new pair costs a few cents. Print a spare pair while the printer is set up.</p>
-<p>When a cup hits the floor with a corner, the small spot that touches the floor goes past 100 %. The plastic there is stretched by 3 to 5 %. The data sheet says it tears at 5 % across its layers and at 9 % along them. So expect a dent or a white mark, and with bad luck a crack in the shell. You can print a new shell and move everything over with a hex key and a soldering iron.</p>
-<p>In a flat fall onto the outer plate the outer half of the hinge gets a hard knock too. After such a fall, check that the cup still tilts evenly.</p>
-<p>The model glues touching parts together. In reality they can slide a little, so the numbers leave out the places right beside such a joint.</p>
-<h2 id="what-we-changed-because-of-the-tests">What we changed because of the tests <a class="anchor" href="#what-we-changed-because-of-the-tests" aria-label="Link to this part">#</a></h2>
+<h2 id="what-the-computer-cannot-know">What the computer cannot know</h2>
 <ul>
-<li><strong>Thicker arms.</strong> With the first ones, 8 mm thick, a fall on the headband would have snapped an arm. They now measure 9.6 mm.</li>
-<li><strong>A thicker outer plate.</strong> The first one would have cracked under 30 kg.</li>
-<li><strong>The outer plate stands out by 0.4 mm.</strong> In a flat fall the plate meets the floor now, and not the thin rim around it.</li>
-<li><strong>The hinge sits on a solid block.</strong> Its two screw posts used to stand free and would have broken off when a cup fell on its lower edge.</li>
-<li><strong>A slope in the corner behind the hinge.</strong> When a cup falls onto its buttons, the arm pulls hardest at this corner. It was sharp, and a crack there would have taken the hinge off.</li>
-<li><strong>A frame around the slot for the arm.</strong> The edge of the slot was too thin for a cup that is tilted too far. The ends of the slot are now as round as the arm and lean with it, so the push spreads over a face and not over a sharp edge.</li>
-<li><strong>More air around the hinge.</strong> One corner of the inner half was only 0.02 mm away from the shell. A printed one would have jammed.</li>
-<li><strong>A thicker shell, taken out again.</strong> With 1 mm more at the places that meet the floor the cup stopped harder, and the corner fared worse.</li>
-<li><strong>Rails left as they were.</strong> At 3 mm they are strong enough, and thicker ones would press harder on your head.</li>
+<li>How good your print is. Wet filament or a cold nozzle can halve the strength between the layers. Dry PET-CF for 8 hours before you print.</li>
+<li>What happens after years of use. Do not leave the pair in a hot car, and never pull the cushions further apart than 19 cm.</li>
+<li>The exact strength between the layers when they slide on each other. Nobody publishes it, so the tests use an estimate on the low side.</li>
+<li>Anything harder than one fall. Look the pair over after a bad one: arms, hinges, and the shell around the arm.</li>
 </ul>
-<h2 id="what-the-computer-cannot-know">What the computer cannot know <a class="anchor" href="#what-the-computer-cannot-know" aria-label="Link to this part">#</a></h2>
-<ul>
-<li>How good your print is. Wet filament or a cold nozzle can halve the strength between the layers. Dry PET-CF for 8 hours before you print.</li>
-<li>What happens after years of use. A headband that sits stretched in a hot car slowly loses its force. Don't store ROOK stretched over something, and don't pull the cushions further apart than 20 cm.</li>
-<li>The exact strength between the layers when they slide on each other. Nobody publishes it, so we used an estimate on the low side.</li>
-<li>Anything harder than one fall. Look the headset over after a bad one: rails, arms, hinges, and the shell around the arm.</li>
-</ul>
-<h2 id="run-the-tests-yourself">Run the tests yourself <a class="anchor" href="#run-the-tests-yourself" aria-label="Link to this part">#</a></h2>
+<h2 id="run-the-tests-yourself">Run the tests yourself</h2>
 <p>The scripts and their results are in <a href="https://github.com/hronkrobotics/DIY_Headphones/tree/main/fea">fea</a>. <a href="https://github.com/hronkrobotics/DIY_Headphones/blob/main/fea/README.md">How to set it up</a>.</p>
 
-      </article><nav class="next" aria-label="Next guide"><a href="sound.html">← Sound</a><a href="fits.html">Fits →</a></nav></main>
-      <nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#wearing-it-and-putting-it-on">Wearing it and putting it on</a></li><li><a href="#arm-and-hinge">Arm and hinge</a></li><li><a href="#everyday-life-of-a-cup">Everyday life of a cup</a></li><li><a href="#falling-from-12-m-onto-a-wooden-floor">Falling from 1.2 m onto a wooden floor</a></li><li><a href="#what-we-changed-because-of-the-tests">What we changed because of the tests</a></li><li><a href="#what-the-computer-cannot-know">What the computer cannot know</a></li><li><a href="#run-the-tests-yourself">Run the tests yourself</a></li></ul></nav>
-    </div>
-    <footer class="site-footer"><div class="container inner"><p>ROOK is open source under the MIT license. Print it, change it, share it.</p><p><a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files</a></p></div></footer>
-    <script type="module" src="js/guide.js"></script>
+    </main>
+    <footer><div class="column"><p>ROOK is open source under the MIT license. Print it, change it, share it. <a href="https://github.com/hronkrobotics/DIY_Headphones">Code and files</a></p></div></footer>
+    <script type="module" src="js/page.js"></script>
   </body>
 </html>

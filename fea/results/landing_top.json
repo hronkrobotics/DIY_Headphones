@@ -1,6 +1,18 @@
 {
+ "model": "860e30aa",
  "title": "Landing on top of the headband",
- "text": "Nothing should snap, but the headband strips may stay a little bent.",
- "peak": 0.85,
- "parts": {}
+ "text": "The cups reach the end of their hinges so hard that a hinge half is likely to crack. The steel may stay bent.",
+ "peak": 4.9,
+ "parts": {
+  "hinge": {
+   "use": 4.899
+  },
+  "arm": {
+   "use": 0.756
+  },
+  "steel": {
+   "use": 1.5,
+   "stays": -48.1
+  }
+ }
 }

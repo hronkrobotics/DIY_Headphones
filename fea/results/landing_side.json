@@ -1,6 +1,18 @@
 {
+ "model": "860e30aa",
  "title": "Landing flat on one ear cup",
- "text": "Nothing should snap, but the headband strips may stay a little bent.",
- "peak": 0.58,
- "parts": {}
+ "text": "The cups reach the end of their hinges so hard that a hinge half is likely to crack. The steel stays as it is.",
+ "peak": 3.65,
+ "parts": {
+  "hinge": {
+   "use": 3.652
+  },
+  "arm": {
+   "use": 0.217
+  },
+  "steel": {
+   "use": 0.993,
+   "stays": 0.0
+  }
+ }
 }

@@ -30,7 +30,7 @@ Write the results in [acoustics/log.csv](acoustics/log.csv).
 
 ![Calculated bass with a good seal, a leak, an open vent and a smaller cup](docs/img/bass.png)
 
-A leaking cushion costs far more bass than anything else, so fix the seal first. An open vent gives more bass but a hole near 170 Hz. Felt closes that hole.
+A leaking cushion costs far more bass than anything else, so fix the seal first. An open vent gives more bass but a hole near 180 Hz. Felt closes that hole.
 
 ## The equaliser
 

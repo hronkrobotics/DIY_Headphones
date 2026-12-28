@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, Roboto, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" role="img" aria-labelledby="t d" font-family="'Noto Sans', 'Segoe UI', sans-serif">
 <title id="t">Wiring diagram</title>
 <desc id="d">Left cup: the battery plugs into the USB-C charger, which feeds the power switch. A button shows the battery level on four lights. Left speaker. Four wires run through the headband: 5 volts, ground, left plus, left minus. Right cup: amplifier board with resistors, Bluetooth board, three buttons, AUX socket and right speaker. Seven plugs are marked A to G.</desc>
-<style>.p{fill:#fff;stroke:#dbe1e9;stroke-width:1.5}.b{fill:#f4f6f9;stroke:#b9c3d0;stroke-width:1.5}.k{fill:#fff4ed;stroke:#ea7a45;stroke-width:1.5}.h{font-size:20px;font-weight:700;fill:#0f172a}.n{font-size:17px;font-weight:650;fill:#0f172a}.s{font-size:14px;fill:#475569}.w{font-size:13.5px;fill:#334155}.l{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.r{stroke:#d92d20}.g{stroke:#1f2937}.a{stroke:#64748b}.y{stroke:#d9a406}.e{stroke:#0f9d6b}.u{stroke:#2563eb}.t{stroke:#a3acb9}.q rect{fill:#fff;stroke:#0f172a;stroke-width:1.8}.q text{font-size:14px;font-weight:700;fill:#0f172a;text-anchor:middle}</style>
-<rect width="1240" height="720" rx="18" fill="#eef1f5"/>
-<rect class="p" x="24" y="24" width="486" height="672" rx="14"/><rect class="p" x="530" y="24" width="160" height="672" rx="14"/><rect class="p" x="710" y="24" width="506" height="672" rx="14"/>
+<style>.p{fill:#fff;stroke:#dbdbdb;stroke-width:1.5}.b{fill:#f5f5f5;stroke:#dbdbdb;stroke-width:1.5}.k{fill:#f5f5f5;stroke:#dbdbdb;stroke-width:1.5}.h{font-size:20px;font-weight:600;fill:#363636}.n{font-size:17px;font-weight:600;fill:#363636}.s{font-size:14px;fill:#4a4a4a}.w{font-size:13.5px;fill:#4a4a4a}.l{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.r{stroke:#d92d20}.g{stroke:#1f2937}.a{stroke:#64748b}.y{stroke:#d9a406}.e{stroke:#0f9d6b}.u{stroke:#2563eb}.t{stroke:#a3acb9}.q rect{fill:#fff;stroke:#363636;stroke-width:1.8}.q text{font-size:14px;font-weight:600;fill:#363636;text-anchor:middle}</style>
+<rect width="1240" height="720" rx="10" fill="#f5f5f5"/>
+<rect class="p" x="24" y="24" width="486" height="672" rx="10"/><rect class="p" x="530" y="24" width="160" height="672" rx="10"/><rect class="p" x="710" y="24" width="506" height="672" rx="10"/>
 <text class="h" x="48" y="62">Left cup</text><text class="h" x="554" y="62">Headband</text><text class="h" x="734" y="62">Right cup</text>
 <g>
 <path class="l r" d="M244 118H292M472 118H620V438H734"/><path class="l g" d="M244 152H270V214H600V464H734"/>

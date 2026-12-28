@@ -6,6 +6,7 @@ warnings.filterwarnings('ignore')
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); OUT = HERE.parent/'docs/drawings'
 from made import *
 import band, tolerances as T
+sys.path.append(str(HERE.parent/'render')); from shoot import stamp
 
 FS, CW = 4.3, 4.3*.55                                  # text size (capitals are 3 mm high) and width of one letter
 F = lambda v: f'{v:.2f}'
@@ -81,7 +82,7 @@ class Sheet:
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" width="1188" height="840" font-family="Consolas, Menlo, \'DejaVu Sans Mono\', monospace">'
                '<defs><pattern id="h" width="1.8" height="1.8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="1.8" stroke="#555" stroke-width=".18"/></pattern></defs>'
                '<rect width="297" height="210" fill="#fff"/>'+''.join(s.e+b.e)+'</svg>')
-        OUT.mkdir(parents=True, exist_ok=True); (OUT/f'{s.key}.svg').write_text(svg, encoding='utf8')
+        OUT.mkdir(parents=True, exist_ok=True); (OUT/f'{s.key}.svg').write_text(svg, encoding='utf8'); stamp(OUT/f'{s.key}.svg')
 
 class View:
     "a view looking along d with up upwards, scaled, its middle at the page point mid. cut = (point, normal towards the viewer): section"
@@ -95,7 +96,8 @@ class View:
         def pts(e):
             try: n = 1 if e.geom_type == GeomType.LINE else min(max(int(e.length*scale/.7), 12), 400); return [(q.X, q.Y) for q in (e.position_at(i/n) for i in range(n+1))]
             except Exception: return []                                   # an edge of no length
-        V = [q for q in map(pts, vis) if q]; X = [x for P in V for x, _ in P]; Y = [y for P in V for _, y in P]
+        bb = shape.bounding_box(); C = [Vector(x, y, z) for x in (bb.min.X, bb.max.X) for y in (bb.min.Y, bb.max.Y) for z in (bb.min.Z, bb.max.Z)]; lo, hi = [(min(c.dot(w) for c in C)-.1, max(c.dot(w) for c in C)+.1) for w in (v.r, v.u)]
+        V = [q for q in map(pts, vis) if q and all(lo[0] < x < lo[1] and hi[0] < y < hi[1] for x, y in q)]; X = [x for P in V for x, _ in P]; Y = [y for P in V for _, y in P]
         v.c = (min(X)+max(X))/2, (min(Y)+max(Y))/2; v.m = mid; v.box = (mid[0]-(max(X)-min(X))*scale/2, mid[1]-(max(Y)-min(Y))*scale/2, mid[0]+(max(X)-min(X))*scale/2, mid[1]+(max(Y)-min(Y))*scale/2)
         for f in faces:
             path = ''
@@ -116,31 +118,28 @@ class View:
         return v.flat((p.dot(v.r), p.dot(v.u)))
 
 def arm_sheet():
-    s = Sheet('arm', 'Arm', 'PET-CF', 'Print lying on a flat', '2:1, end 4:1', 1); a = arm(); L, D, Ff, R = ARM_L, ARM_D/2, ARM_F/2, BALL
-    gw = T.code('made.py', r'extrude\(SlotOverall\(b-a\+[\d.]+, ([\d.]+)\), 4\)'); gz = T.code('made.py', r'Plane\(origin=\(0, \(a\+b\)/2, ([\d.]+)-ARM_D/2\)')
-    gz = ARM_D/2-gz
-    v = View(s, a, (-1, 0, 0), (0, 0, 1), 2, (105, 50)); w = View(s, a, (0, 0, -1), (-1, 0, 0), 2, (105, 122))
-    e = View(s, a & box(-10, 10, 29, 31, -10, 10), (0, -1, 0), (0, 0, 1), 4, (240, 60), cut=((0, 30, 0), (0, 1, 0)))
-    s.title(105, 14, 'SIDE: flat face towards you'); s.title(105, 95, 'FRONT: groove side hidden'); s.title(240, 33, 'SECTION through shaft')
-    s.line([v(0, -R-3, 0), v(0, L+3, 0)], .13, '6,1.5,1,1.5'); s.line([v(0, 0, -R-3), v(0, 0, R+3)], .13, '6,1.5,1,1.5')
-    s.dim(v(0, L-9, D), v(0, L-9, -D), v(0, L, 0)[0]+6, '⌀'+shaft(2*D), 'v', where=v(0, L, D)[1]-9)
-    s.dim(v(0, 0, 0), v(0, L, -D), 78, f'{L-.2:.1f}-{L+.2:.1f}')
-    s.leader(v(0, -R*.7, R*.7), (43, 24), [f'S⌀{shaft(2*R)}'], False)
-    s.fcf(63, 24, 'cylindricity', '0.10', tip=v(0, 30, D)); s.datum((v(0, L, 0)[0]+6, v(0, L, -D)[1]), (v(0, L, 0)[0]+6, 70), 'A')
-    s.fcf(105, 61, 'profile', '0.20', ('A',)); s.line([v(0, R*.7, -R*.7), (105, 64)], .18); s.arrow(v(0, R*.7, -R*.7), (105, 64))
-    s.dim(w(-Ff, 45, 0), w(Ff, 45, 0), w(0, L, 0)[0]+8, shaft(ARM_F), 'v')
-    s.datum(w(-Ff, 56, 0), (w(0, 56, 0)[0], w(-Ff, 0, 0)[1]-9), 'B')
-    s.fcf(62, w(-Ff, 0, 0)[1]-13, 'flatness', '0.10', tip=w(-Ff, 25, 0)); s.fcf(100, w(Ff, 0, 0)[1]+8, 'parallelism', '0.15', ('B',), tip=w(Ff, 40, 0))
-    s.dim(e(-Ff, 30, -D*.45), e(Ff, 30, -D*.45), 88, shaft(ARM_F), where=e(0, 30, 0)[0]+30)
-    s.leader(e(ARM_ID/2*.7, 30, ARM_ID/2*.7), (262, 40), [f'⌀{bore_(ARM_ID)}'])
-    s.leader(e(0, 30, -gz), (245, 106), ['Set screw groove', f'{gw:.1f} wide', f'floor {shaft(gz)}', 'from the axis'])
-    s.text(175, 150, 'Ball flats and shaft flats are one surface.', 'start'); s.text(175, 157, 'Bow of the whole arm: 0.10 at most.', 'start'); s.save()
+    s = Sheet('arm', 'Arm', 'PET-CF', 'Print lying on a flat', '2:1, end 4:1', 1); a = arm(); D, Ff, R = ARM_D/2, ARM_F/2, BALL; end = arm_end(); tip = end.origin-end.y_dir*D
+    gw = T.code('made.py', r'p -= bow\(Pos\(0, q\+2\)\*Rectangle\(([\d.]+), 4\), a, b\)'); gz = ARM_D/2-T.code('made.py', r'q = ARM_D/2-([\d.]+); p -= bow')
+    v = View(s, a, (-1, 0, 0), (0, 0, 1), 2, (100, 58)); w = View(s, a, (0, 0, -1), (-1, 0, 0), 2, (100, 130)); um = sum(REACH)/2-(OPEN-STOP)
+    e = View(s, arm_end(um).location.inverse()*a & box(-10, 10, -10, 10, -1, 1), (0, 0, 1), (0, -1, 0), 4, (240, 66), cut=((0, 0, 0), (0, 0, -1)))
+    s.title(100, 14, 'SIDE: flat face towards you'); s.title(100, 103, 'From OUTSIDE'); s.title(240, 38, 'SECTION through the groove')
+    s.line([v(0, -R-3, 0), v(0, NECK, 0)]+[v(arm_end(ARM_ARC*i/40).origin) for i in range(43)], .13, '6,1.5,1,1.5'); s.line([v(0, 0, -R-3), v(0, 0, R+3)], .13, '6,1.5,1,1.5')
+    s.dim(v(0, 0, 0), v(tip), 25, f'{tip.Y-.2:.1f}-{tip.Y+.2:.1f}'); s.dim(v(0, 0, 0), v(0, NECK, 0), 92, f'[{NECK:.0f}]')
+    m = arm_end(ARM_ARC*.52).origin; s.leader(v(m), (v(m)[0]-16, 88), [f'[R{RHO:.1f}]'], False)
+    s.leader(v(0, -R*.7, -R*.7), (46, 80), [f'S⌀{shaft(2*R)}'], False); q = arm_end(ARM_ARC*.7); q = v(q.origin-q.y_dir*D); s.fcf(q[0]+12, q[1]-19, 'profile', '0.20', ('A',), tip=q)
+    s.datum(v(0, -R, 0), (v(0, -R, 0)[0]-9, 58), 'A')
+    s.dim(w(-Ff, tip.Y-12, 0), w(Ff, tip.Y-12, 0), w.box[2]+8, shaft(ARM_F), 'v'); s.datum(w(-Ff, 42, 0), (w(0, 42, 0)[0], w(-Ff, 0, 0)[1]-9), 'B')
+    s.fcf(48, w(-Ff, 0, 0)[1]-13, 'flatness', '0.10', tip=w(-Ff, 18, 0)); s.fcf(100, w(Ff, 0, 0)[1]+8, 'parallelism', '0.15', ('B',), tip=w(Ff, 34, 0))
+    s.dim(e(-Ff, 0, 0), e(Ff, 0, 0), 96, shaft(ARM_F), where=e(0, 0, 0)[0]+30); s.leader(e(-D*.55, -D*.83, 0), (212, 48), [f'⌀{shaft(2*D)}'], False)
+    s.leader(e(ARM_ID/2*.7, -ARM_ID/2*.7, 0), (262, 46), [f'⌀{bore_(ARM_ID)}'])
+    s.leader(e(0, gz, 0), (238, 114), ['Groove for the', 'stop screw', f'{gw:.1f} wide, floor', f'{shaft(gz)} from', 'the middle'])
+    s.text(112, 158, 'Ball flats and shaft flats are one surface.', 'start'); s.text(112, 165, 'Lying on a table it touches everywhere.', 'start'); s.save()
 
 def socket_sheet():
-    s = Sheet('socket', 'Hinge half (2 the same)', 'PET-CF', 'Flat face on the bed', '4:1, 3:1', 2); p = socket(); face = T.C['half_face']; r = BALL+PAD; top = SOCK_T
+    s = Sheet('socket', 'Hinge halves (2 of each)', 'PET-CF', 'Flat face on the bed', '4:1, 3:1', 2); p = socket(); face = T.C['half_face']; r = BALL+PAD; top = SOCK_T
     hw = ARM_F/2+T.code('made.py', r'q = ARM_F/2\+([\d.]+)'); ho = T.code('made.py', r'cyl\(s\*SOCK_X, 0, -1, 40, ([\d.]+)\)')
     v = View(s, p, (0, 0, 1), (0, 1, 0), 4, (88, 82)); e = View(s, p, (-1, 0, 0), (0, 0, -1), 4, (232, 82), cut=((0, 0, 0), (1, 0, 0)))
-    s.title(88, 18, 'MATING FACE'); s.title(232, 18, 'SECTION through the pocket')
+    s.title(88, 18, 'INNER HALF, mating face'); s.title(232, 18, 'SECTION through the pocket')
     for x in (-SOCK_X, SOCK_X): s.line([v(x, -4, face), v(x, 4, face)], .13, '6,1.5,1,1.5')
     s.line([v(-SOCK_X-4, 0, face), v(SOCK_X+4, 0, face)], .13, '6,1.5,1,1.5')
     s.dim(v(-SOCK_X, 0, face), v(SOCK_X, 0, face), 36, f'[{2*SOCK_X:.1f}]')
@@ -153,56 +152,43 @@ def socket_sheet():
     s.leader(a, (a[0]-8, 130), [f'SR{r-.1:.2f}-{r:.2f}'], False)
     s.dim(e(0, -SOCK_H+.6, face), e(0, -SOCK_H+1.6, top), 191, shaft(top-face), 'v')
     s.dim(e(0, 0, 0), e(0, SOCK_H-.4, face), 268, f'[{face:.2f}]', 'v', where=62)
-    f = View(s, p, (0, 1, 0), (0, 0, 1), 3, (66, 164)); s.title(66, 143, 'FRONT'); s.dim(f(SOCK_W-1, 0, face), f(SOCK_W-1, 0, EAR_T), f.box[2]+6, shaft(EAR_T-face), 'v'); s.text(66, 186, 'The two ears rest on the steps of the shell.', size=3.6)
+    f = View(s, socket_nose(), (0, 1, 0), (0, 0, 1), 3, (66, 166)); s.title(66, 139, 'OUTER HALF with its nose, from above'); s.dim(f(SOCK_W-1, 0, face), f(SOCK_W-1, 0, EAR_T), f.box[2]+6, shaft(EAR_T-face), 'v'); n = SLOT_W/2-.15; s.dim(f(-n, 0, 8.5), f(n, 0, 8.5), 147, shaft(2*n)); s.text(66, 187, 'All other sizes as on the inner half.', size=3.6)
     s.text(160, 152, 'Ball centre lies outside the part,', 'start'); s.text(160, 159, f'so two halves leave a {2*face:.1f} gap.', 'start')
     s.text(160, 166, f'Soft pads {shaft(PAD)} thick fill the pocket.', 'start'); s.save()
 
 def shoulder_sheet():
-    s = Sheet('shoulder', 'Shoulder', 'PET-CF', 'Print on its back', '1.6, 2, 2.5:1', 3); world = band.shoulder()
-    bf = Plane(origin=Vector(*band.at(0)), x_dir=(0, 1, 0), z_dir=Vector(*band.STEM_DIR)); p = bf.location.inverse()*world
-    D, Ff = (ARM_D+2*SLIDE)/2, (ARM_F+2*SLIDE)/2; c = T.C; pw = TENON+c['pocket_w0']+c['pocket_w1']; pt = RAIL[1]+c['pocket_t']; yc = RAIL_Y-RAIL[0]/2+TENON/2
-    v = View(s, p, (0, 1, 0), (-1, 0, 0), 1.6, (88, 66), cut=((0, 0, 0), (0, -1, 0))); e = View(s, p & box(-11, 11, -11, 11, -5, 14), (0, 0, 1), (0, 1, 0), 2.5, (232, 62))
-    st = band.station((RAIL_IN+END)/2); q = st.location.inverse()*world; x = View(s, q, (0, 0, 1), (0, -1, 0), 2.5, (98, 156), cut=((0, 0, 0), (0, 0, -1)))
-    s.title(88, 14, 'SECTION along the arm hole'); s.title(232, 20, 'MOUTH of the arm hole'); s.title(98, 135, 'SECTION across the rail pockets')
-    s.dim(v(0, 0, 0), v(0, 0, band.OPEN), v(0, 0, 0)[1] if False else 118, shaft(band.OPEN))
-    s.leader(e(0, D*.98, 0), (253, 25), [f'⌀{bore_(2*D)}']); s.dim(e(Ff, -D*.3, 0), e(-Ff, -D*.3, 0), 98, bore_(2*Ff))
-    s.fcf(256, 29, 'cylindricity', '0.10'); s.datum((276.6, 32.2), (287, 32.2), 'A')
-    # pockets: local x = across the band, local y = towards the head
-    ys = [qq for qq in (yc, -yc)]
-    bb = [(x(k*yc-pw/2, 0, 0), x(k*yc+pw/2, 0, 0)) for k in (1, -1)]
-    s.dim(x(-yc-pw/2, -pt/2, 0), x(-yc+pw/2, -pt/2, 0), 182, bore_(pw))
-    s.dim(x(-yc, pt/2, 0), x(yc, pt/2, 0), 144, f'[{2*yc:.2f}]')
-    xr = x(yc+pw/2, 0, 0)[0]; s.dim(x(yc+pw/2-.2, -pt/2, 0), x(yc+pw/2-.2, pt/2, 0), max(xr, x.box[2])+5, bore_(pt), 'v', where=x(0, 0, 0)[1])
-    s.fcf(14, 184, 'profile', '0.20', ('A',), tip=x(-yc-pw/4, pt/2, 0)); s.text(46, 188.5, 'both pockets', 'start')
-    s.text(172, 135, f'Rails sit {END-RAIL_IN:.0f} deep in the pockets.', 'start'); s.text(172, 142, 'File a rail end until it slides in.', 'start')
-    s.text(172, 149, f'A {ARM_D:.1f} mm arm must pass freely.', 'start'); s.save()
+    s = Sheet('shoulder', 'Shoulder', 'PET-CF', 'Print standing on its mouth', '1.5, 2.5, 2:1', 3); world = band.shoulder(); D, Ff = (ARM_D+2*SLIDE)/2, (ARM_F+2*SLIDE)/2; SL = band.SLOT; h = SL[1]+T.C['slot_more']; W, H = 2*(RAIL_Y+RAIL[0]/2), RAIL[1]
+    p = band.arc_at(0).location.inverse()*world; v = View(s, p, (-1, 0, 0), (0, -1, 0), 1.5, (76, 62), cut=((0, 0, 0), (1, 0, 0))); e = View(s, p & box(-11, 11, -11, 11, -5, 14), (0, 0, 1), (0, -1, 0), 2.5, (212, 58))
+    q = band.arc_at(END-GRIP/2).location.inverse()*world; x = View(s, q, (0, 0, 1), (0, -1, 0), 2.5, (76, 152), cut=((0, 0, 0), (0, 0, -1)))
+    r = band.arc_at(END).location.inverse()*world; t = View(s, r & box(-30, 30, -10, 10, -4, 3), (0, 0, -1), (0, -1, 0), 2, (222, 134))
+    s.title(76, 14, 'SECTION along the arm hole'); s.title(212, 20, 'MOUTH of the arm hole'); s.title(76, 116, 'SECTION across the slots for the steel'); s.title(222, 112, 'END that meets the mesh')
+    m = band.arc_at(24).origin; P = [v(band.arc_at(0).to_local_coords(band.arc_at(k).origin)) for k in np.linspace(-4, END+3, 40)]; s.line(P, .13, '6,1.5,1,1.5'); s.leader(P[16], (P[16][0]-4, 98), [f'[R{band.RHO:.1f}]'], False)
+    top = band.arc_at(0).to_local_coords(band.arc_at(band.OPEN).origin); s.dim(v(0, 0, 0), v(0, top.Y, top.Z), 24, f'{top.Z-.2:.1f}-{top.Z+.2:.1f}')
+    s.leader(e(0, -D*.98, 0), (238, 27), [f'⌀{bore_(2*D)}']); s.dim(e(-Ff, D*.3, 0), e(Ff, D*.3, 0), 92, bore_(2*Ff)); s.fcf(241, 33, 'profile', '0.20'); s.datum((262.4, 36.2), (274, 36.2), 'A')
+    s.dim(x(-RAIL_Y-SL[0]/2, h/2-IN, 0), x(-RAIL_Y+SL[0]/2, h/2-IN, 0), 178, bore_(SL[0])); s.dim(x(-RAIL_Y, -h/2-IN, 0), x(RAIL_Y, -h/2-IN, 0), 128, f'[{2*RAIL_Y:.2f}]')
+    s.dim(x(RAIL_Y+SL[0]/2-.2, -h/2-IN, 0), x(RAIL_Y+SL[0]/2-.2, h/2-IN, 0), x.box[2]+6, bore_(h), 'v', where=x(0, 0, 0)[1]+9); s.fcf(12, 185, 'profile', '0.20', ('A',), tip=x(-RAIL_Y-SL[0]/4, h/2-IN, 0)); s.text(44, 189.5, 'both slots', 'start')
+    s.dim(t(-W/2, H/2-.6, 0), t(W/2, H/2-.6, 0), 152, shaft(W)); s.dim(t(-W/2+1, -H/2, 0), t(-W/2+1, H/2, 0), t.box[0]-5, shaft(H), 'v', where=t(0, 0, 0)[1]-9)
+    s.text(176, 163, f'Groove {T.C["groove"]:.1f} deep, slots {GRIP:.1f} deep.', 'start'); s.text(176, 170, 'The mesh ends with the same outline.', 'start'); s.save()
 
-def rail_sheet():
-    s = Sheet('rail', 'Rail (2 the same)', 'PET-CF', 'Print on its side', '0.55:1, 6:1', 4); p = band.rail(); y0 = RAIL_Y-RAIL[0]/2; h = RAIL[1]; gw, gh = GROOVE
-    v = View(s, p, (0, -1, 0), (0, 0, 1), .55, (150, 56))
-    cuts = []
-    for sc, mid in ((band.LEN/2, (74, 140)), ((RAIL_IN+END)/2, (206, 140))):
-        q = band.station(sc).location.inverse()*p; q = q & box(-40, 40, -20, 20, -.6, .6); cuts.append(View(s, q, (0, 0, 1), (0, -1, 0), 6, mid, cut=((0, 0, 0), (0, 0, -1))))
-    m, e = cuts
-    s.title(150, 14, 'WHOLE RAIL as it lies on the print bed'); s.title(74, 111, 'SECTION in the middle'); s.title(206, 111, 'SECTION of an end')
-    bb = p.bounding_box(); l = v(bb.min.X, 0, bb.min.Z); r = v(bb.max.X, 0, bb.min.Z); s.dim(l, r, l[1]+9, f'{bb.size.X-1:.0f}-{bb.size.X+1:.0f}')
-    s.fcf(196, 30, 'profile', '1.0', tip=v(band.at(band.LEN*.66)[0], 0, band.at(band.LEN*.66)[2]+h/2))
-    s.dim(m(y0, -h/2, 0), m(y0+RAIL[0], -h/2, 0), 123, shaft(RAIL[0]))
-    s.dim(m(y0+RAIL[0]-.8, -h/2, 0), m(y0+RAIL[0]-.8, h/2, 0), m.box[2]+7, shaft(h), 'v', where=m(0, 0, 0)[1])
-    s.dim(m(y0, -LIP[1]/2, 0), m(y0, LIP[1]/2, 0), m.box[0]-6, bore_(LIP[1]), 'v', where=m(0, 0, 0)[1]); s.leader(m(y0+gw*.75, -gh/2, 0), (58, 176), [f'groove {bore_(gh)} high'])
-    s.dim(m(y0, gh/2, 0), m(y0+gw, gh/2, 0), 158, bore_(gw), where=m(y0, 0, 0)[0]-14)
-    s.datum(m(y0+6.6, h/2, 0), (m(y0+6.6, 0, 0)[0], 164), 'A'); s.fcf(m.box[2]+3, 163, 'flatness', '0.15', tip=m(y0+7.6, h/2, 0))
-    s.dim(e(y0, -h/2, 0), e(y0+TENON, -h/2, 0), 123, shaft(TENON))
-    s.dim(e(y0+TENON-.3, -h/2, 0), e(y0+TENON-.3, h/2, 0), e.box[2]+7, shaft(h), 'v', where=e(0, 0, 0)[1])
-    s.fcf(e(y0+TENON/2, 0, 0)[0]-14, 164, 'parallelism', '0.10', ('A',), tip=e(y0+TENON*.3, -h/2, 0) if False else e(y0+TENON*.35, h/2, 0))
-    s.text(8, 185, 'Flatness is per 100 mm of length, rail lying free.', 'start'); s.save()
+def steel_sheet():
+    s = Sheet('steel', 'Steel strip (2 the same)', 'Hard spring steel', 'Bend with the roller tool', '1:1, 1.6:1', 4); L, (w, t) = band.LEN-2*(END-GRIP), STEEL; n0 = sum(KEY)/2-(END-GRIP); (nl, nd) = NOTCH
+    p = Box(L, w, t); p = fillet([e for e in p.edges() if abs(e.length-t) < .01], 1.2); p -= [Pos(k*(L/2-n0), -w/2, 0)*Box(nl, 2*nd, 4) for k in (1, -1)]
+    a = L/BEND_R; o = lambda r, g: (r*math.sin(g), 0, r*math.cos(g)); r = Solid.extrude(Face(Wire([Edge.make_three_point_arc(o(BEND_R+t/2, -a/2), o(BEND_R+t/2, 0), o(BEND_R+t/2, a/2)), Edge.make_line(o(BEND_R+t/2, a/2), o(BEND_R-t/2, a/2)), Edge.make_three_point_arc(o(BEND_R-t/2, a/2), o(BEND_R-t/2, 0), o(BEND_R-t/2, -a/2)), Edge.make_line(o(BEND_R-t/2, -a/2), o(BEND_R+t/2, -a/2))])), Vector(0, w, 0))
+    v = View(s, r, (0, 1, 0), (0, 0, 1), 1, (110, 58)); f = View(s, p, (0, 0, -1), (0, 1, 0), 1.6, (140, 128))
+    s.title(110, 14, 'BENT, lying free on its edge'); s.title(140, 104, 'FLAT, before bending')
+    c = v(0, 0, 0); g = v(*o(BEND_R-t/2, -.35)); s.line([c, g], .18); s.arrow(g, c); s.line([(c[0]-3, c[1]), (c[0]+3, c[1])], .2); s.line([(c[0], c[1]-3), (c[0], c[1]+3)], .2); s.label(c[0]-16, c[1]-14, f'[R{BEND_R-t/2:.1f}]')
+    s.fcf(196, 30, 'profile', '1.0', tip=v(*o(BEND_R+t/2, .5))); s.text(196, 46, 'Hold it against the printed gauge.', 'start'); s.text(196, 53, 'Thickness 0.77-0.83', 'start')
+    s.dim(f(-L/2, -w/2, 0), f(L/2, -w/2, 0), 152, f'{L-.1:.1f}-{L+.5:.1f}'); s.dim(f(L/2-3, -w/2, 0), f(L/2-3, w/2, 0), f.box[2]+7, f'{w-.1:.2f}-{w+.1:.2f}', 'v', where=f(0, 0, 0)[1]-10)
+    s.dim(f(-L/2, w/2-1, 0), f(-L/2+n0, w/2-1, 0), 114, f'{n0-.3:.1f}-{n0+.3:.1f}', where=f(-L/2, 0, 0)[0]+36)
+    s.dim(f(L/2-n0-nl/2, -w/2, 0), f(L/2-n0+nl/2, -w/2, 0), 164, f'{nl-.3:.1f}-{nl+.3:.1f}', where=f(L/2, 0, 0)[0]-32); s.leader(f(-L/2+n0+nl/2, -w/2+nd, 0), (f(-L/2, 0, 0)[0]+26, 170), [f'2x notch {nd-.3:.1f}-{nd+.3:.1f} deep'])
+    s.text(8, 184, 'Round all edges. A sharp strip cuts.', 'start'); s.save()
 
 def baffle_sheet():
-    s = Sheet('baffle', 'Baffle', 'ASA or PETG', 'Magnet side on the bed', '1.25:1', 5); p = baffle(); k = 1.25
+    s = Sheet('baffle', 'Baffle', 'ASA or PETG', 'Flat side on the bed', '1.25:1', 5); p = baffle(); k = 1.25
     h = T.C['bore_hole']; cs = 2*T.code('made.py', r'Pos\(x, y, \.85\) \* Cone\(([\d.]+), [\d.]+, [\d.]+\)\)?, cyl') if False else 2*T.code('made.py', r'Pos\(x, y, \.85\) \* Cone\(([\d.]+),')
     dd = T.code('made.py', r'p -= cyl\(0, DR_Y, Z_SEAT, 60, DR_D\+([\d.]+)\)')
-    v = View(s, p, (0, 0, 1), (0, 1, 0), k, (72, 92)); e = View(s, p, (-1, 0, 0), (0, 1, 0), k, (222, 92), cut=((0, 0, 0), (1, 0, 0)))
-    s.title(72, 14, 'MAGNET SIDE'); s.title(212, 14, 'SECTION at the middle')
+    v = View(s, p, (0, 0, 1), (0, 1, 0), k, (72, 92)); e = View(s, p, (-1, 0, 0), (0, 1, 0), .8, (222, 66), cut=((0, 0, 0), (1, 0, 0)))
+    s.title(72, 14, 'SIDE OF THE CUSHION'); s.title(212, 14, 'SECTION at the middle')
     rows = []
     for i, d in enumerate(SCREWS):
         x, y = boss_at(d); q = v(x, y, 0); rows.append((i+1, -x, y)); sg = 1 if q[0] > 72 else -1
@@ -215,11 +201,10 @@ def baffle_sheet():
     s.datum((122, 181.5), (122, 190), 'B')
     z = lambda zz, y: e(0, y, zz)
     s.datum(z(PLATE, -36), (z(PLATE, 0)[0]-16, z(0, -36)[1]), 'A'); s.fcf(z(PLATE, 0)[0]-36, 30, 'flatness', '0.15', tip=z(PLATE, 40))
-    by = 38.5
     s.dim(z(0, -46), z(PLATE, -46), e.box[3]+9, shaft(PLATE))
-    s.dim(z(0, by+4.5), z(MAG_Z, by), 30 if False else e.box[1]-7, shaft(MAG_Z), where=z(0, 0)[0]-18)
-    s.fcf(184, 168, 'parallelism', '0.20', ('A',), tip=z(MAG_Z, -by))
-    s.text(z(0, 0)[0]+10, 118, 'Step for', 'start'); s.text(z(0, 0)[0]+10, 125, f'{len(MAG_DEG)} magnets', 'start'); s.text(z(0, 0)[0]+10, 132, f'⌀{shaft(MAG[0])}', 'start')
+    m = MAG_AT[1]; q = p & box(-6, 6, m-5.2, m+4.4, -1, 5); c = View(s, q, (-1, 0, 0), (0, 0, -1), 5, (238, 146), cut=((0, 0, 0), (1, 0, 0))); s.title(238, 122, 'POCKET for a magnet'); f = lambda y, zz: c(0, y, zz); d = MAG_HOLE[0]
+    s.dim(f(m-d/2, 3), f(m+d/2, 3), 171, f'⌀{bore_(d)}', where=f(m, 0)[0]+34); s.dim(f(m+2, 0), f(m+2, MAG_SKIN), c.box[0]-6, f'{MAG_SKIN-.05:.2f}-{MAG_SKIN+.05:.2f}', 'v', where=f(m, 0)[1]-7)
+    s.fcf(134, 142, 'position', '⌀0.50', ('A', 'B')); s.text(134, 159, f'{len(MAG_DEG)}x, three ribs inside', 'start'); s.text(134, 166, f'leave a circle ⌀{bore_(MAG_HOLE[1])}', 'start')
     s.save()
 
 def shell_sheet():
@@ -271,7 +256,7 @@ def clamp_sheet():
     for i, t in enumerate((f'4x ⌀{bore_(3.4)} thru', f'on radius {DR_D/2+3.8:.1f} (basic)', f'at {", ".join(str(a) for a in DRV_DEG)} deg', f'thickness {shaft(CLAMP)}')): s.text(192, 80+8*i, t, 'start')
     s.fcf(192, 115, 'position', '⌀0.40', ('A',)); s.save()
 
-SHEETS = dict(clamp=clamp_sheet, arm=arm_sheet, socket=socket_sheet, shoulder=shoulder_sheet, rail=rail_sheet, baffle=baffle_sheet, shell_right=shell_sheet, outer_plate_right=face_sheet)
+SHEETS = dict(clamp=clamp_sheet, arm=arm_sheet, socket=socket_sheet, shoulder=shoulder_sheet, steel=steel_sheet, baffle=baffle_sheet, shell_right=shell_sheet, outer_plate_right=face_sheet)
 BROWSERS = (r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe', r'C:\Program Files\Google\Chrome\Application\chrome.exe')
 def png(name):
     "a picture to check the sheet by eye, in cad/out"

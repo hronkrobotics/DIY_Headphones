@@ -7,8 +7,8 @@ def meshes():
     P = build(); D = {}
     for n, r in P.items():
         for m, s in r.items():
-            if m == 'knit': continue
-            V, F, N = soft.tess(s, .04, .14) if n in ('shell_right', 'shell_left', 'baffle', 'face_right', 'face_left', 'shoulder', 'cover_right', 'cover_left', 'rail', 'mesh', 'arm') else soft.tess(s, .05, .2); D[f'{n}|{m}|v'], D[f'{n}|{m}|f'], D[f'{n}|{m}|n'], D[f'{n}|{m}|t'] = V, F, N, np.zeros((0, 2))
+            if m == 'knit' or n.startswith('tool_'): continue
+            V, F, N = soft.tess(s, .04, .14) if n in ('shell_right', 'shell_left', 'baffle', 'face_right', 'face_left', 'shoulder', 'cover_right', 'cover_left', 'steel', 'mesh', 'arm') else soft.tess(s, .05, .2); D[f'{n}|{m}|v'], D[f'{n}|{m}|f'], D[f'{n}|{m}|n'], D[f'{n}|{m}|t'] = V, F, N, np.zeros((0, 2))
     for n, m, (V, F, N, uv, size) in (('foam', 'knit', soft.cushion()),): D[f'{n}|{m}|v'], D[f'{n}|{m}|f'], D[f'{n}|{m}|n'], D[f'{n}|{m}|t'] = V, F, N, uv*[size[0]/10, size[1]/10]
     for g in CACHE.glob('mesh+*.npz'): g.unlink()
     np.savez(f, **D); return D
@@ -44,7 +44,7 @@ def cutaway():
             if p == 'foam':
                 V, F, N, uv, size = soft.cushion(); put(name, m, loc, *clip(V, F, N, uv*[size[0]/10, size[1]/10])); S = soft.sections(96)[0]; s = P[p][m]
             S = s.solids(); S = [q for z in S for q in ((z-half).solids() if cut else [z])]
-            if p in ('screws_right', 'inserts_right', 'driver_screws', 'oring'): S = [q for q in S if q.bounding_box().max.X < 3]
+            if p in ('screws_right', 'inserts_right', 'driver_screws', 'oring', 'spacers'): S = [q for q in S if q.bounding_box().max.X < 3]
             for q in S if S else []:
                 V, F, N = soft.tess(q, .05, .16); face = (np.abs(V[F][:, :, 0]).max(1) < 1e-4) & (N[F][:, :, 0].min(1) > .99) if cut else np.zeros(len(F), bool)
                 i = len(out); sides = [] if p == 'foam' else [(m, ~face)]
@@ -56,8 +56,8 @@ def plate():
     from report import turn
     from parts import FLAT
     P = build(True); out = {}; k = [('shell_right', 0, 0, 0), ('shell_left', 92, 0, 0), ('baffle', 184, 0, 0), ('baffle', 276, 0, 0), ('mesh', 350, -27, 90), ('clamp', 350, -138, 0), ('clamp', 350, -194, 0)]
-    k += [('face_right', -14, -104, 0), ('face_left', 50, -104, 0), ('cradle', 116, -96, 0), ('shoulder', 178, -98, 0), ('shoulder', 232, -98, 0)]+[('socket', 292, -72-16*i, 0) for i in range(4)]+[('cover_right', 292, -138, 0), ('cover_left', 292, -152, 0)]
-    k += [('rail', 36, -170, 0), ('rail', 36, -187, 0), ('arm', 166, -158, 90), ('arm', 166, -178, 90), ('usb_tray', 230, -154, 0), ('light', 230, -180, 0)]+[('pad', 254+14*(i%2), -176-12*(i//2), 0) for i in range(4)]+[('slide_ring', 292+15*i, -182, 0) for i in range(2)]
+    k += [('face_right', -14, -104, 0), ('face_left', 50, -104, 0), ('cradle', 116, -96, 0), ('shoulder', 178, -98, 0), ('shoulder', 232, -98, 0)]+[(n, 292, -72-16*i, 0) for i, n in enumerate(('socket_nose', 'socket_nose', 'socket', 'socket'))]+[('cover_right', 292, -138, 0), ('cover_left', 292, -152, 0)]
+    k += [('tool_gauge', 24, -182, 0), ('tool_body', 24, -236, 0), ('tool_knob', 122, -236, 0), ('tool_yoke', 166, -236, 0), ('arm', 158, -160, 90), ('arm', 158, -188, 90), ('usb_tray', 230, -154, 0), ('light', 230, -180, 0)]+[('pad', 254+14*(i%2), -176-12*(i//2), 0) for i in range(4)]+[('slide_ring', 292+15*i, -182, 0) for i in range(2)]
     for i, (n, x, y, a) in enumerate(k):
         for m, s in P[n].items(): V, F, N = soft.tess(Pos(x, y, 0)*Rot(0, 0, a)*turn(n, FLAT[n]() if n in FLAT else s), .04, .14); q = f'{n}#{i}|{m}|'; out[q+'v'], out[q+'f'], out[q+'n'], out[q+'t'] = V.astype('f4'), F.astype('i4'), N.astype('f4'), np.zeros((0, 2), 'f4')
     np.savez(HERE/'out/plate.npz', **out); return out
@@ -70,5 +70,10 @@ def board():
         for y, c in rows: S.append((f'wire{q}{y}|w_{c}|', tube([(x, y, -.8), (x, y, h+1.0), (x+q*1.6, y, h+2.6), (x+q*7, y+(y-mid)*.2, h+2.2), (x+q*13, y+(y-mid)*.5, h+1.2), (x+q*17, y+(y-mid)*.6, h+.8)], WIRE if q < 0 else 1.0)))
     for a, s in S: V, F, N = soft.tess(loc*s, .02, .12); out[a+'v'], out[a+'f'], out[a+'n'], out[a+'t'] = V.astype('f4'), F.astype('i4'), N.astype('f4'), np.zeros((0, 2), 'f4')
     np.savez(HERE/'out/board.npz', **out); return out
+def bending():
+    "the tool that bends the steel, with a strip in it, and in front of it the gauge with a finished strip"
+    import bender; out = {}
+    for n, m, s in bender.table(): V, F, N = soft.tess(s, .03, .12); q = f'{n}|{m}|'; out[q+'v'], out[q+'f'], out[q+'n'], out[q+'t'] = V.astype('f4'), F.astype('i4'), N.astype('f4'), np.zeros((0, 2), 'f4')
+    np.savez(HERE/'out/bending.npz', **out); return out
 if __name__ == '__main__':
-    for f in (scene, cutaway, plate, board): t = time.time(); o = f(); print(f.__name__, len(o)//4, 'meshes', sum(len(v) for k, v in o.items() if k.endswith('|f')), 'triangles', round(time.time()-t), 's')
+    for f in (scene, cutaway, plate, board, bending): t = time.time(); o = f(); print(f.__name__, len(o)//4, 'meshes', sum(len(v) for k, v in o.items() if k.endswith('|f')), 'triangles', round(time.time()-t), 's')

@@ -13,13 +13,14 @@ PARTS = [
     'Hex keys 1.5, 2 and 2.5 mm',
     'Multimeter, calipers and a kitchen scale',
     'Wire stripper, side cutter, tweezers, flat pliers, and crimping pliers for PH 2.0 plugs',
-    'Epoxy glue, sandpaper 240 and 400, a small brush',
-   ], note='Everything else is in the [parts list](BOM.md).'),
+    'For the steel: a cutting disc or a triangular file, a flat file, safety glasses and work gloves',
+    'Sandpaper 240 and 400, strong tape',
+   ], pic='tools', note='Everything else is in the [parts list](BOM.md).'),
   S('measure', 'Measure the parts you bought', [
     'Measure every part in the table with calipers.',
     'If a size is more than 0.2 mm off, change it in [cad/params.py](cad/params.py).',
     'Run the commands from the [README](README.md#files). They make new print files and check that everything still fits.',
-   ], check='Every line of the table is ticked off.', note='The sizes come from shop drawings and photos. The same board from another shop can be a millimetre bigger.', table='''| Part | Measure | Name | Drawn as, mm |
+   ], pic='bought', check='Every line of the table is ticked off.', note='The sizes come from shop drawings and photos. The same board from another shop can be a millimetre bigger.', table='''| Part | Measure | Name | Drawn as, mm |
 | --- | --- | --- | --- |
 | Cushion | foam thickness, step from the fabric to the magnets | `CU_T CU_BOSS` | 21.5, 2.3 |
 | | plastic plate around the magnets, half width and half height | `CU_FLANGE` | 35.4, 45.4 |
@@ -42,47 +43,48 @@ PARTS = [
     'Go through the [ten tests](WIRING.md#test-on-the-table-in-this-order) from top to bottom. Stop at the first one that fails.',
    ], pic='wiring.svg', check='Both speakers play from your phone, and the loudest tone stays below 0.8 V.', note='Measure plus and minus of your battery plug before you connect it. Shops do not agree on them.'),
  ]),
- ('Print', 'Start with one small part and test it. After that you know that your plastic and your settings are good.', [
-  S('rail', 'Print one rail and test it', [
+ ('Print', 'Start with one small part and measure it. After that you know that your plastic and your settings are good.', [
+  S('first_part', 'Print one arm and measure it', [
     'Dry the PET-CF: 80 °C for 8 to 12 hours. Wet filament makes weak parts.',
-    'Print one `rail`. It lies on its side in the file, leave it like that. Then the layers run along the rail and it bends without breaking.',
-    'Stand it on a kitchen scale like a bridge, with both ends on paper, and press down on the top until it is 10 mm lower.',
-    'Let go and press again, twenty times.',
-   ], need=['`rail`', 'PET-CF'], pic='step_rail', check='The scale shows about 1.2 kg, and the rail springs back to its shape every time.',
-   note='Nozzle 270 to 290 °C, bed 80 to 100 °C with glue stick, fan low, slower than 100 mm/s. 0.2 mm layers, 5 walls, 100 % infill for the rails.'),
+    'Print one `arm`. It lies on its flat side in the file, leave it like that. Then the layers run along the arm and it is strong.',
+    'Measure it with calipers in three places.',
+    'Hold both ends and try to bend it, as hard as you can.',
+   ], need=['`arm`', 'PET-CF'], pic='step_first_part', check='It is 9.5 to 9.7 mm thick, 8.3 to 8.5 mm across its flat sides, and no layer opens.',
+   note='Nozzle 270 to 290 °C, bed 80 to 100 °C with glue stick, fan low, slower than 100 mm/s. Too big or too small? Change the flow of your printer first, all other parts will thank you.'),
   S('print_all', 'Print the rest', [
     'Print all files from [cad/out/stl](cad/out/stl). They already lie the right way.',
-    '0.2 mm layers, 4 walls, 40 % infill. Use 100 % for rails and arms.', 'Print two more rails as spares. In a hard fall they give way first.',
+    '0.2 mm layers, 4 walls, 40 % infill. Use 100 % for the arms.',
     'Keep every filament dry while it prints.',
    ], pic='plate', check='No part has a crack between its layers when you try to bend it by hand.', table='''| File | Qty | Plastic | Supports |
 | --- | ---: | --- | --- |
-| `rail` | 2 | PET-CF | none |
 | `arm` | 2 | PET-CF | none |
 | `shoulder` | 2 | PET-CF | yes |
-| `socket`, the halves of the hinges | 4 | PET-CF | none |
+| `socket_nose`, the outer halves of the hinges | 2 + 2 spare | PET-CF | none |
+| `socket`, the inner halves of the hinges | 2 + 2 spare | PET-CF | none |
 | `cover_right` `cover_left`, the lids | 1 + 1 | PET-CF | under the two ears, with a brim |
 | `cradle`, holds the battery | 1 | PET-CF | under the four ears |
 | `usb_tray`, holds the charger | 1 | PET-CF | none |
 | `clamp`, the rings for the speakers | 2 | PET-CF | none |
 | `shell_right` `shell_left` | 1 + 1 | ASA or ASA-GF | inside only |
 | `face_right` `face_left`, the outer plates | 1 + 1 | ASA or ASA-GF | none |
-| `baffle`, the coloured ring | 2 | ASA or PETG | under the seat of the speaker |
+| `baffle`, the coloured ring | 2 | ASA or PETG | under the flat ring and the seat of the speaker |
 | `mesh` | 1 | TPU 95A | none |
 | `pad`, for the hinges | 4 | TPU 95A | none |
 | `slide_ring` | 2 | TPU 95A | none |
 | `light` | 1 | clear PETG | none |
+| `tool_body` `tool_yoke` `tool_knob` `tool_gauge`, to bend the steel | 1 each | PETG or PLA | none |
 | `test_plate`, for the sound tests | 1 | any | none |''',
-   note='**No carbon fibre for the right shell and its outer plate.** It can block Bluetooth.'),
+   note='**No carbon fibre for the right shell and its outer plate.** It can block Bluetooth. Print the spare hinge halves too: they are what [breaks first in a fall](STRENGTH.md#what-a-fall-really-does).'),
   S('fits', 'Clean the parts and try how they fit', [
     'Cut off the supports. Sand the outside wet, first 240, then 400. Wet, because the fibres itch and you should not breathe them in.',
-    'Try every pair in the table with your hands, without glue.',
+    'Try every pair in the table with your hands.',
     'Too tight? Sand a little off the part that is easier to reach. Too loose? Print that part again 0.1 mm bigger.',
-   ], check='Every pair feels like the table says.', table='''| Try this | It should feel like this |
+   ], pic='step_fits', check='Every pair feels like the table says.', table='''| Try this | It should feel like this |
 | --- | --- |
-| rail in a shoulder | slides in with a firm push, no wobble |
+| steel strip in the slot of a shoulder | slides in by hand, hardly any wobble |
 | arm in a shoulder, with its soft ring | slides with light friction, does not rattle |
 | ball of the arm between two hinge halves with pads | turns smoothly, does not fall out |
-| magnet on the step of the baffle | lies flat |
+| magnet in one hole of the baffle | goes in with a firm push and stays |
 | baffle in a shell | drops in, no gap around it |
 | outer plate in a shell | drops in, its edge stands out a little |
 | charger in its holder | slides in to the stop |'''),
@@ -98,20 +100,38 @@ PARTS = [
     'Do the same with the second baffle.',
    ], need=['2 `baffle`', '8 inserts M3'], pic='step_inserts_baffle', check='The inserts do not stick out. The speaker has to lie flat on its seat.'),
  ]),
+ ('Bend the springs', 'Two strips of spring steel press the cups on. They come straight from the shop. A printed tool gives them their curve, and a printed gauge tells you when it is right. Wear glasses and gloves: the strip is sharp and it jumps.', [
+  S('tool', 'Build the bending tool', [
+    'Hold a bearing between the walls at the bottom. Push a bolt through from the back until its head sits in the hollow, and turn on a nut in front. Do the same on the other side.',
+    'Fix the third bearing in the small arch with a bolt and a nut, and slide the arch into the window from the front.',
+    'Push the last nut into its slot from the back. Turn the last bolt into it from above until its tip sits in the hollow of the arch.',
+    'Press the knob onto the head of this bolt.',
+    'Screw the foot to a board, or clamp it to the table.',
+   ], need=['`tool_body`', '`tool_yoke`', '`tool_knob`', '3 bearings 608', '4 bolts M8 × 40 with nuts'], pic='step_tool', check='All three rollers turn easily, and the knob moves the middle one up and down.'),
+  S('bend', 'Roll the first strip', [
+    'Cut a piece of 24 cm from the strip. Scratch it deeply with the file or the cutting disc, then break it off.',
+    'Push it through between the rollers. Turn the knob until the middle roller just touches it. Look at the mark on the knob: this is zero.',
+    'Turn the knob **6 full turns** further.',
+    'Hold the strip with pliers and pull it all the way through, in one slow move.',
+    'Lay it into the curved slot of the gauge. Not round enough? Turn 3 marks deeper and pull it through again. Nearly right? Go on with 1 mark at a time. There are 12 marks around the knob.',
+   ], need=['spring steel strip 8 × 0.8 mm', '`tool_gauge`'], pic='film_bend', check='The strip drops into the slot of the gauge by itself.',
+   note='Hard steel needs up to 8 turns. The first and the last 3 cm stay straight, that is why the piece is longer. Too round? Turn the strip over and pull it through once, with the roller only lightly down. Do the second strip with the same setting.'),
+  S('cut', 'Cut both strips to length', [
+    'Lay a strip into the gauge. The curved part has to fill the slot.',
+    'Mark the two ends where the walls of the gauge end, and the two notches where the walls have a gap.',
+    'Cut it at the ends, a hair too long rather than too short. It has to be 139 to 139.5 mm long, measured along the curve. A shorter one would press on the lid instead of the shoulder.',
+    'File the two notches into the **same** edge, 3 mm wide and 2 mm deep.',
+    'Round all corners and edges with the file.',
+   ], need=['2 bent strips'], pic='step_cut', check='Both strips look the same when you lay them on each other, and nothing scratches your finger.', note='Keep the strip cool while you grind: dip it into water. If the steel turns blue, it has lost its spring there.'),
+ ]),
  ('Speakers and cushions', 'Do this part twice, once for each side. Both sides are the same.', [
-  S('magnets', 'Let the magnets find their place', [
+  S('magnets', 'Press the magnets into the baffle', [
     'Lay a cushion on the table with its magnets up.',
-    'Put 13 round magnets on the magnetic band, spread evenly. Each one turns to its right side by itself and holds.',
-    'Keep them away from the six places where the screws will go. The picture shows them.',
-   ], need=['cushion', '13 magnets 5 × 2 mm'], pic='step_magnets', check='All 13 magnets sit flat on the band.', times='twice',
-   note='Keep the magnets away from children, and from bank cards.'),
-  S('baffle', 'Glue the magnets to the baffle', [
-    'Mix a little epoxy and put a small drop on each magnet.',
-    'Lower the baffle straight onto the cushion. The magnets land on the flat step inside its rim.',
-    'Lay a book on top and leave it until the glue is hard.',
-    'Pull the cushion off. The magnets stay on the baffle.',
-   ], need=['`baffle`', 'epoxy'], pic='step_baffle', check='The cushion snaps on by itself and you need a real pull to take it off.', times='twice',
-   note='Too much glue sticks the cushion to the baffle. A drop as big as a grain of rice is enough.'),
+    'Put the baffle on it, the way it will sit later.',
+    'Drop one magnet into each of the 14 holes. The cushion pulls it in, and it turns to its right side by itself.',
+    'Press each magnet down to the bottom of its hole with a flat stick.',
+   ], need=['`baffle`', 'cushion', '14 magnets 5 × 2 mm'], pic='step_magnets', check='Turn the baffle over: its front is flat, and no magnet falls out. The cushion snaps on by itself.', times='twice',
+   note='No glue. Three small ribs in each hole hold the magnet. If one is loose, put a strip of thin tape around it. Magnets of 5 × 3 mm fit too and hold about a third stronger. Keep them away from children and from bank cards.'),
   S('driver', 'Fix the speaker with its ring', [
     'Stick thin foam tape on the round seat, as one closed ring.',
     'Lay the speaker on it, with its front down, towards the ear.',
@@ -129,12 +149,14 @@ PARTS = [
   S('pads', 'Put the soft pads into the hinge halves', [
     'Bend a soft pad and press it into the round hollow of each half.',
     'Its two small ears go into the notches at the sides.',
-   ], need=['2 `socket`', '2 `pad`'], pic='step_pads', check='The pads stay in when you turn the halves over.', times='twice'),
-  S('half_out', 'Lay the first half into the shell', [
+    'One half has a **nose**. This is the outer one.',
+   ], need=['`socket_nose`', '`socket`', '2 `pad`'], pic='step_pads', check='The pads stay in when you turn the halves over.', times='twice'),
+  S('half_out', 'Screw the outer half into the shell', [
     'Lay the shell on its outside, so the open side looks up.',
-    'Take one half with the pad looking at you. Turn it a little to get it past the rim.',
-    'Lay it on the two steps beside the slot. The short posts on them go into the hollows of the half.',
-   ], need=['shell', '1 hinge half'], pic='step_half_out', check='It lies flat and cannot slide sideways.', times='twice'),
+    'Take the half **with the nose**, with its pad looking at you. Bring it in from the middle of the cup.',
+    'Push it up against the top of the shell, nose first, then lay it down. The short posts of the shell go into its hollows.',
+    'Turn a spacer through each of its two holes into the post below. Tighten both with the flat pliers until they sit firmly.',
+   ], need=['shell', '`socket_nose` with its pad', '2 spacers M3, 6 mm'], pic='step_half_out', check='The half lies flat and does not move. From outside you do not see its nose.', times='twice', note='The arm stops against this half. So the thin wall of the shell never has to hold it.'),
   S('arm', 'Push the arm through the slot', [
     'Push the small foam piece over the arm, down to the ball.',
     'Hold the arm so that its **long groove looks at you**.',
@@ -146,31 +168,29 @@ PARTS = [
     'Let it snap into the shallow groove just below the end.',
    ], need=['`slide_ring`'], pic='step_ring', check='The ring sits in its groove all around.', times='twice', note='This ring stops the arm from rattling in the headband.'),
   S('half_in', 'Close the hinge', [
-    'Turn the second half upside down and lay it on the ball.',
-    'Push a washer and then a rubber ring on each of the two long screws, and turn them in.',
+    'Lay the half without a nose on the ball. Its two holes go over the spacers.',
+    'Push a washer and then a rubber ring on each of the two screws, and turn them into the spacers.',
     'Tighten them in turns, a quarter turn at a time.',
     'Stop when the cup stays where you tilt it, but still moves with two fingers.',
-   ], need=['1 hinge half with its pad', '2 screws M3 × 16', '2 washers M3', '2 rubber rings 3 × 1.5 mm'], pic='step_half_in', check='Hold the arm. The cup does not sink down by itself.', times='twice',
+   ], need=['`socket` with its pad', '2 screws M3 × 8', '2 washers M3', '2 rubber rings 3 × 1.5 mm'], pic='step_half_in', check='Hold the arm. The cup does not sink down by itself.', times='twice',
    note='The small gap between the halves is right. If they touch, the pads are too thin.'),
  ]),
- ('Headband', 'The two rails are the springs. The four wires hide in their grooves, and the soft mesh covers them.', [
-  S('wires', 'Lay the wires into the rails', [
+ ('Headband', 'The steel hides in the two thick edges of the soft mesh, and the four wires lie on it.', [
+  S('wires', 'Lay the wires on the steel', [
     'Cut four wires of 70 cm: red, black, white and blue.',
-    'Lay both rails upside down on the table, with their grooves looking at each other.',
-    'Press red and black to the bottom of the groove in the **back** rail, white and blue into the **front** rail.',
-    'Leave the same length on both sides. A few strips of tape hold the wires for now.',
-   ], need=['2 `rail`', '4 wires, 70 cm'], pic='step_wires', check='The wires lie below the edge of the groove everywhere.'),
-  S('mesh', 'Click in the mesh', [
-    'Begin in the middle. Press the edge of the mesh into the groove, on top of the wires.',
-    'Work towards both ends, a few centimetres on one side, then on the other.',
-    'Take off the tape while you go.',
-   ], need=['`mesh`'], pic='step_mesh', check='Pull at the mesh with one finger. Its edge stays in the groove.'),
+    'Lay red and black side by side on the **inside** of the curve of one strip, white and blue on the other strip.',
+    'Leave the same length on both sides. Three short pieces of thin tape hold them.',
+   ], need=['2 bent strips', '4 wires, 70 cm'], pic='step_wires', check='The wires lie flat and do not cross.'),
+  S('mesh', 'Push the steel into the mesh', [
+    'The two thick edges of the mesh are hollow. The side that lay on the printer goes to the outside.',
+    'Push a strip into one edge, with its wires on it and its **notches to the middle** of the mesh. It comes out on the other side.',
+    'Do the same with the second strip: red and black go to the **back**.',
+   ], need=['`mesh`'], pic='step_mesh', check='15 mm of steel look out at each of the four ends.', note='Does it stick? A drop of soapy water helps. Let it dry before you go on.'),
   S('shoulder_R', 'Put on the first shoulder', [
     'Lead all four wires through the two openings into the hollow of the shoulder.',
-    'Put the ends of both rails into their slots. The rails are bent, so **swing the shoulder on along the curve**. It does not go on straight.',
-    'Push until 15 mm of each rail are inside.',
-    'Hang the ring at the end of the mesh over the small post.',
-   ], need=['`shoulder`'], pic='step_shoulder_R', check='The notch in each rail shows in the hollow, at the place where the ears of the lid go.'),
+    'Push the two ends of the steel into their slots. They are bent, so **swing the shoulder on along the curve**.',
+    'Push until the mesh and the shoulder meet.',
+   ], need=['`shoulder`'], pic='step_shoulder_R', check='The seam is closed all around, and the notch of each strip shows in the hollow.'),
   S('shoulder_L', 'Put on the second shoulder', [
     'Do the same on the other side.',
     'Lay the headband on the table. Both shoulders must stand straight.',
@@ -179,12 +199,12 @@ PARTS = [
     'Cut a piece of braided sleeve, 23 cm long. Melt its ends a little so they do not fray.',
     'Pull all four wires through it.',
     'Lead it from the hollow down through the hole for the arm, until its upper end sits in the hollow.',
-    'Fix this end in the hollow with a drop of glue.',
+    'Wind tape around this end until it is 5 mm thick. So it cannot slip into the arm.',
     'Do the same on the other side.',
    ], need=['2 × 23 cm braided sleeve, 3 mm'], pic='step_sleeve', check='Pull gently at the sleeve below. Nothing moves in the hollow.'),
   S('lid', 'Close the shoulders', [
     'The lids are marked **R** and **L** for the ear they belong to.',
-    'Bring the lid in from the side of the head. Its two ears drop into the notches of the rails. Now the rails cannot slide out.',
+    'Bring the lid in from the side of the head. Its two ears drop into the notches of the steel. Now the strips cannot slide out.',
     'Turn in one short screw until the lid lies flush. It cuts its own thread, so stop when it is snug.',
    ], need=['`cover_right`', '`cover_left`', '2 countersunk screws M3 × 6'], pic='step_lid', check='Pull the two shoulders 3 cm further apart and let go. Nothing clicks and nothing opens.'),
  ]),
@@ -217,7 +237,7 @@ PARTS = [
     'Hold the amplifier board with its parts towards the middle of the cup.',
     'Slide it into the two rails at the front wall until it stops.',
     'Solder the red and the black wire of the Bluetooth board to 5 V and ground.',
-   ], need=['amplifier board'], pic='step_amplifier', check='It does not rattle when you shake the cup.', note='Loose in its rails? A dot of hot glue at the end of a rail holds it.'),
+   ], need=['amplifier board'], pic='step_amplifier', check='It does not rattle when you shake the cup.', note='Loose in its rails? Put a strip of tape on the edge of the board.'),
   S('plugs_FG', 'Plug in the two sound cables', [
     'Plug **F** goes from AUX OUT of the Bluetooth board to the amplifier.',
     'Plug **G** goes from the AUX socket to AUX IN.',
@@ -228,7 +248,7 @@ PARTS = [
   S('light', 'Put in the battery lights', [
     'Solder a red wire of 7 cm to plus of the small board with the lights, and a black one of 3 cm to minus.',
     'Press the clear part into the four slots from inside.',
-    'Glue the small board behind it, with its lights looking out.',
+    'Press the small board into the hollow behind it, with its lights looking out. A strip of tape holds it.',
    ], need=['`light`', 'battery gauge'], pic='step_light', check='From outside you see four bars inside a little battery sign.',
    note='Later you press the small button beside the switch: four bars are full, one bar means charge soon.'),
   S('battery', 'Lay the battery into its holder', [
@@ -274,13 +294,13 @@ PARTS = [
     'Strip 2 mm of each wire, crimp on the contacts and click them into the plug. The colours are in [Wiring](WIRING.md#what-plugs-into-what).',
     'Measure every wire from the left plug to the right plug.',
     'Plug in **B** in the left cup and **D** in the right cup.',
-   ], need=['2 plugs PH 2.0 with 4 pins'], check='Each wire beeps with its own colour on the other side, and with no other.', note='Do this now and not earlier. The plug does not fit through the arm.'),
+   ], pic='step_plug_BD', need=['2 plugs PH 2.0 with 4 pins'], check='Each wire beeps with its own colour on the other side, and with no other.', note='Do this now and not earlier. The plug does not fit through the arm.'),
   S('first_sound', 'Listen before you close it', [
     'Plug in the speakers and the battery.',
     'Turn the volume to the lowest step, switch on, connect your phone and play something.',
     'Move both arms and tilt both cups while it plays.',
     'Try every button, the AUX socket and the battery lights. Then plug in the charger.',
-   ], check='No crackling and no dropouts, whatever you move.', note='If it is silent on one side, measure the plug of that side first.'),
+   ], pic='step_first_sound', check='No crackling and no dropouts, whatever you move.', note='If it is silent on one side, measure the plug of that side first.'),
   S('close', 'Close the cups', [
     'Stick a small piece of felt over the vent hole, from inside.',
     'Stick 1 mm foam tape into the small step on the rim of the shell, as one closed ring.',
@@ -296,17 +316,18 @@ PARTS = [
   S('tilt', 'Set the hinges', [
     'Put the headphones on. Both cups should lie flat against your head by themselves.',
     'Too stiff or too loose? Take off the cushion and the baffle, and turn both hinge screws a little, the same amount.',
-   ], check='The cups follow your head, but stay in place when you take them off.'),
+   ], pic='film_hinge', check='The cups follow your head, but stay in place when you take them off.'),
   S('pressure', 'Set the pressure', [
     'Wear them for ten minutes without music.',
-    'If they press too much, print `rail_soft`. If they slip when you bow your head, print `rail_firm`. Only the two rails change.',
-   ], check='You forget that you wear them.'),
+    'If they press too much, the strips need a slightly wider curve. If they slip when you bow your head, they need a tighter one.',
+    'Take off one shoulder, pull out the steel and roll it again. One mark on the knob changes the pressure by about a tenth.',
+   ], pic='film_wear', check='You forget that you wear them.', note='Both strips need the same curve. Lay them on each other to compare.'),
   S('pull', 'Check that everything holds', [
     'Pull each cup with 2 kg.',
     'Pull both arms out halfway. Open the band until the cushions are 18 cm apart, and let it close again. Do this twenty times.',
     'Charge them once completely and stay with them.',
-   ], check='Nothing slips, clicks or gets hot.', note='Never pull the cushions further apart than 20 cm, or the rails may stay bent. Do not leave them stretched over something, and not in a hot car. PET-CF gets soft at about 75 °C.'),
+   ], pic='film_test_arm_pull', check='Nothing slips, clicks or gets hot.', note='Never pull the cushions further apart than 19 cm, or the steel may stay open a little. Do not leave them in a hot car. PET-CF gets soft at about 75 °C.'),
   S('sound', 'Make them sound right', [
     'Follow [Sound tests](TESTS.md). It takes one evening and a cheap microphone.',
-   ], check='You want to listen to all your music again.'),
+   ], pic='bass.png', check='You want to listen to all your music again.'),
  ])]

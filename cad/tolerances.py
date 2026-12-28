@@ -1,4 +1,4 @@
-"""Tolerance stack-ups of the ten fits.   python cad/tolerances.py   ->  table and cad/out/tolerances.json
+"""Tolerance stack-ups of the fits.   python cad/tolerances.py   ->  table and cad/out/tolerances.json
 
 Every size is read from params.py, made.py, band.py, bought.py and parts.py. Sizes that are written inside a function there are picked
 out of the source by pattern. If the code changes shape, code() stops with the name of the pattern.
@@ -7,7 +7,8 @@ import itertools, json, math, pathlib, re, sys
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from made import *
-import band
+import band, fit
+SLOT = band.SLOT                                                        # made.py uses this name for the opening of the shell
 
 def code(file, pattern):
     "numbers written inside a function, read from the source"
@@ -17,9 +18,9 @@ def code(file, pattern):
 
 # ---- sizes taken from the code ------------------------------------------------------------------------------------
 C = {}
-C['pocket_w0'], C['pocket_w1'], C['pocket_t'] = code('band.py', r'w\(RAIL_Y-RAIL\[0\]/2-([\d.]+), RAIL_Y-RAIL\[0\]/2\+TENON\+([\d.]+)\), RAIL\[1\]\+([\d.]+)')
-C['mesh_out'], C['mesh_bead'] = band.EDGE_[2][1]-band.MW, band.EDGE_[2][2]      # edge of the mesh: the bead behind the lips of the groove
-C['mesh_neck'] = band.EDGE_[1][2]
+C['slot_more'], = [code('band.py', r'RAIL_Y\+SLOT\[0\]/2\), SLOT\[1\]\+([\d.]+), -IN, arc_at\)')]                    # slot of the shoulder: this much higher than the hollow in the mesh
+C['ear_less'], C['ear_short'] = code('band.py', r'strap\(\*KEY_S\(-g/2\), .*?NOTCH\[1\]-([\d.]+)\)\) for k'), .15                                             # ear of the lid: this much shorter than the notch is deep, and than its place
+C['ridge'], C['groove'] = code('band.py', r'w = vee\(([\d.]+), 9\.7\)'), code('band.py', r'station\(END\+\.01\)\*vee\(([\d.]+), 10\)')
 C['seal_tape'] = code('params.py', r'SEAL = .*?([\d.]+) mm')
 C['driver_post'] = code('made.py', r'Z_SEAT\+DR_FRAME-([\d.]+), 8\)')
 C['post_off'] = code('made.py', r'p \+= cyl\(x, y, Z_PCB\+BT_T\+([\d.]+), Z_FACE')
@@ -34,16 +35,15 @@ C['thread_d'] = code('bought.py', r'th = cyl\(0, 0, 0, BTN_THREAD, ([\d.]+)\)')
 C['head_recess'] = 2*code('made.py', r'Pos\(0, 0, -5\) \* Cylinder\(([\d.]+), 10\), f \* Pos\(0, 0, 2\.6')
 C['lid_gap'] = code('band.py', r'g = ([\d.]+); b = blank')
 C['open_w'], C['open_h'], C['floor_z'], C['rec_w'], C['rec_h'] = code('made.py', r'SlotOverall\(([\d.]+), ([\d.]+)\), 8, both=True\)\); cut\.append\(f \* Pos\(0, 0, ([\d.]+)\) \* extrude\(SlotOverall\(([\d.]+), ([\d.]+)\)')
+C['slot_end'] = code('band.py', r'strap\(END-GRIP-([\d.]+), END\+2')                                      # the slot is this much deeper than the end of the steel needs
 C['stop_play'] = code('made.py', r'z0, z1 = [\d.]+, [\d.]+\+l\+([\d.]+)')
 C['usb_front'] = code('bought.py', r'q = Pos\(0, -([\d.]+), t\)')
 C['charger_z'] = code('parts.py', r"made\.USB_AT\.location \* Pos\(0, [\d.]+, ([\d.]+)\) \* Rot\(90, 0, 0\)")
 C['usb_surface'] = code('made.py', r'USB_AT, GAUGE_AT = frame\(USB_DEG, Z_BTN, ([\d.]+)\)')
 
-MW = band.MW
-L_in = END-RAIL_IN                                                      # end of a rail inside the shoulder
-cosl = math.cos(math.radians(LEAN))
-def reach(out): return (B+out-PIN_Y)/cosl                              # hinge pin to the lower end of the shoulder
-def engaged(out): return min(ARM_L-reach(out), band.OPEN)              # arm inside the round hole
+def reach(out): return out                                             # middle of the ball to the lower end of the shoulder
+def engaged(out): return min(band.OPEN, band.OPEN-(band.OPEN+(out-NECK)*ARC_R/band.RHO-fit.ARM_ARC))      # arm inside its hole, along the arc
+STRIP, SPRINGY = (.1, .03), GRIP**2/8*(1/BEND_R-1/ARC_R)                  # how exact a bought strip is: width, thickness; its ends are a little rounder than the slot, which takes up some of the play
 
 # ---- the printer ---------------------------------------------------------------------------------------------------
 PRINTERS = dict(tuned=dict(t=.1, shrink=.1, flat=.15), rough=dict(t=.2, shrink=.1, flat=.3))
@@ -69,10 +69,10 @@ def fits(printer):
     pm = lambda n, d: (n-d, n+d)
     R = {}
     # a) arm in the shoulder
-    cd, cf = ARM_D+2*SLIDE, ARM_F+2*SLIDE; Lmin = engaged(ARM_OUT[1])
+    cd, cf = ARM_D+2*SLIDE, ARM_F+2*SLIDE; Lmin = engaged(fit.OUT[1])
     v = dict(HD=hole(cd), D=out(ARM_D), HF=hole(cf), F=out(ARM_F), bow=(0, fl*Lmin/100))
     R['a_arm_slides'] = res(lambda x: np.minimum(x['HD']-x['D'], x['HF']-x['F'])-x['bow'], v, 2*SLIDE, lambda s: s <= 0)
-    for name, o in (('short', ARM_OUT[0]), ('long', ARM_OUT[1])):
+    for name, o in (('short', fit.OUT[0]), ('long', fit.OUT[1])):
         Le = engaged(o); lever = reach(o)+PIN_Y+Le/2
         R[f'a_wobble_{name}'] = dict(res(lambda x: np.maximum(x['HF']-x['F'], 0)/Le*lever, dict(HF=hole(cf), F=out(ARM_F)), 2*SLIDE/Le*lever), engaged=round(Le, 1), lever=round(lever, 1))
     flat_len = 2*math.sqrt((ARM_D/2)**2-(ARM_F/2)**2)
@@ -86,17 +86,26 @@ def fits(printer):
     R['b_squeeze_possible'] = res(lambda x: np.clip(touch(x)*sn/2, 0, x['pA']), v, min(PAD, face*sn))
     R['b_gap_after_clamping']['squeeze_assumed'] = sq
     R['b_half_to_wall'] = res(lambda x: x['wall']-x['half'], dict(wall=pm(PIN_Y+SOCK_H+.35, t), half=pm(PIN_Y+SOCK_H, t)), .35, lambda s: s <= 0)                # corners of the halves against the shell
-    # c) rail end in the pocket
-    pw, pt = TENON+C['pocket_w0']+C['pocket_w1'], RAIL[1]+C['pocket_t']
-    R['c_rail_width'] = res(lambda x: x['H']-x['S'], dict(H=hole(pw), S=out(TENON)), pw-TENON, lambda s: s < 0)
-    R['c_rail_thick'] = res(lambda x: x['H']-x['S'], dict(H=hole(pt), S=out(RAIL[1])), pt-RAIL[1], lambda s: s < 0)
-    R['c_play_at_ear'] = dict(res(lambda x: np.maximum(x['H']-x['S'], 0)*130/L_in, dict(H=hole(pt), S=out(RAIL[1])), (pt-RAIL[1])*130/L_in), engaged=L_in)
-    # d) wires and mesh edge in the groove
-    into = MW+C['mesh_out']-(RAIL_Y-RAIL[0]/2); bought_w = .05; soft = -.1            # soft wire jacket and soft mesh give 0.1
-    R['d_wire_height'] = res(lambda x: x['g']-x['w'], dict(g=hole(GROOVE[1]), w=pm(WIRE, bought_w)), GROOVE[1]-WIRE, lambda s: s < soft)
-    R['d_edge_height'] = res(lambda x: x['g']-x['e'], dict(g=hole(GROOVE[1]), e=out(C['mesh_bead'])), GROOVE[1]-C['mesh_bead'], lambda s: s < soft)
-    R['d_edge_clicks_in'] = res(lambda x: x['e']-x['m'], dict(e=out(C['mesh_bead']), m=hole(LIP[1])), C['mesh_bead']-LIP[1], lambda s: s <= 0)
-    R['d_depth'] = res(lambda x: x['g']-x['m']-x['w1']-x['w2'], dict(g=hole(GROOVE[0]), m=out(into), w1=pm(WIRE, bought_w), w2=pm(WIRE, bought_w)), GROOVE[0]-into-2*WIRE, lambda s: s < 2*soft)
+    # c) end of the steel in the shoulder
+    st = dict(w=pm(STEEL[0], STRIP[0]), t=pm(STEEL[1], STRIP[1])); slot = SLOT[1]+C['slot_more']
+    R['c_steel_width'] = res(lambda x: x['H']-x['w'], dict(H=hole(SLOT[0]), w=st['w']), SLOT[0]-STEEL[0], lambda s: s < 0)
+    R['c_steel_thick'] = res(lambda x: x['H']-x['t'], dict(H=hole(slot), t=st['t']), slot-STEEL[1], lambda s: s < 0)
+    R['c_play_at_ear'] = dict(res(lambda x: np.maximum(x['H']-x['t']-SPRINGY, 0)*130/GRIP, dict(H=hole(slot), t=st['t']), (slot-STEEL[1]-SPRINGY)*130/GRIP), engaged=GRIP, bent=round(SPRINGY, 3))
+    # l) notches of the steel, made by hand, and the ears of the lid
+    ear = KEY[1]-KEY[0]-C['ear_short']
+    R['l_ear_length'] = res(lambda x: (x['n']-x['e'])/2-abs(x['at']), dict(n=pm(NOTCH[0], .3), e=out(ear), at=(-.3, .3)), (NOTCH[0]-ear)/2, lambda s: s < 0)
+    R['l_ear_depth'] = res(lambda x: x['d']-x['e'], dict(d=pm(NOTCH[1], .3), e=pm(NOTCH[1]-C['ear_less'], t)), C['ear_less'], lambda s: s < 0)
+    # n) length of the steel: its ends rest on the bottom of the slots before the ears of the lids are pushed
+    R['n_steel_end'] = res(lambda x: x['slot']-x['long']/2, dict(slot=pm(C['slot_end'], t), long=(0, .5)), C['slot_end'], lambda s: s < 0)
+    # o) nose of the outer half of the hinge in the shell
+    R['o_nose_side'] = res(lambda x: x['H']-x['S'], dict(H=hole(SLOT_W), S=out(SLOT_W-.3)), .3, lambda s: s < 0)
+    # d) steel and two wires in the edge of the mesh. The soft plastic gives 0.15
+    bought_w = .05; soft = -.15
+    R['d_steel_width'] = res(lambda x: x['g']-x['w'], dict(g=hole(SLOT[0]), w=st['w']), SLOT[0]-STEEL[0], lambda s: s < soft)
+    R['d_steel_and_wire'] = res(lambda x: x['g']-x['t']-x['w'], dict(g=hole(SLOT[1]+SLOT[2]), t=st['t'], w=pm(WIRE, bought_w)), SLOT[1]+SLOT[2]-STEEL[1]-WIRE, lambda s: s < soft)
+    # m) seam between shoulder and mesh: a ridge centres it
+    R['m_seam_step'] = res(lambda x: x['a']-x['b'], dict(a=pm(0, t/2), b=pm(0, t/2)), 0)
+    R['m_ridge'] = res(lambda x: x['g']-x['r'], dict(g=pm(C['groove'], t/2), r=pm(C['ridge'], t/2)), C['groove']-C['ridge'], lambda s: s < 0)
     # e) baffle on shell
     c = dict(H=hole(C['bore_hole']), F=pm(C['screw_d']-.03, .05))
     R['e_screw_room'] = res(lambda x: (x['H']-x['F'])/2, c, (C['bore_hole']-C['screw_d'])/2)
@@ -109,9 +118,11 @@ def fits(printer):
     R['e_joint_gap'] = res(lambda x: x['a']+x['b'], dict(a=(0, g), b=(0, g)), 0)
     R['e_seal_squeeze'] = res(lambda x: x['tape']-x['step']-x['a']-x['b'], dict(tape=pm(C['seal_tape'], .1), step=pm(SEAL[0], t), a=(0, g), b=(0, g)), C['seal_tape']-SEAL[0], lambda s: s <= 0)
     R['k_driver_clamped'] = res(lambda x: x['frame']-x['post'], dict(frame=pm(C['driver_post'], .1), post=pm(0, t)), C['driver_post'], lambda s: s <= 0)
-    # f) magnets
-    v = dict(depth=pm(MAG_Z, t), m=pm(MAG[1], .1), glue=(0, .1))
-    R['f_magnet_gap'] = res(lambda x: x['depth']-x['m']-x['glue'], v, MAG_Z-MAG[1])
+    # f) magnets, pressed into their pockets. Three small ribs give way for them
+    mag = pm(MAG[0], .1); f_ = lambda v: (v[0]+.05, v[1]+.05)                                            # the holes are short and open, so they come out a little less small
+    R['f_magnet_grip'] = res(lambda x: x['m']-x['ribs'], dict(m=mag, ribs=f_(hole(MAG_HOLE[1]))), MAG[0]-MAG_HOLE[1], lambda s: s <= 0)
+    R['f_magnet_room'] = res(lambda x: x['H']-x['m'], dict(H=f_(hole(MAG_HOLE[0])), m=mag), MAG_HOLE[0]-MAG[0], lambda s: s < 0)
+    R['f_magnet_gap'] = res(lambda x: x['skin'], dict(skin=pm(MAG_SKIN, .05 if printer == 'tuned' else .1)), MAG_SKIN)
     # g) outer plate
     R['g_plate_in_recess'] = res(lambda x: x['H']-x['S'], dict(H=hole(2*FA), S=out(2*(FA-C['recess_gap']))), 2*C['recess_gap'], lambda s: s < 0)
     board_pos = .1
@@ -153,7 +164,7 @@ def run():
     for p in R:
         g = R[p]['f_magnet_gap']; g['pull_nominal'], g['pull_typical'], g['pull_worst'] = (round(pull_ratio(g[q]), 2) for q in ('nominal', 'typical', 'worst_max'))
     return dict(assumptions=dict(printers=PRINTERS, note='printed sizes +-t, holes and slots come out `shrink` too small, flatness `flat` mm per 100 mm, bought parts +-0.05 to 0.1 mm, random draws are a bell curve cut at the ends of the range',
-        ball_squeeze_mm=.2, usb_setback_allowed_mm=.7, usb_c_grip_max=[12.35, 6.5], rail_play_distance_mm=130, draws=NR), code=C, **R)
+        ball_squeeze_mm=.2, usb_setback_allowed_mm=.7, usb_c_grip_max=[12.35, 6.5], steel_play_distance_mm=130, steel_mm=dict(width=STRIP[0], thickness=STRIP[1]), draws=NR), code=C, **R)
 
 if __name__ == '__main__':
     R = run(); (HERE/'out').mkdir(exist_ok=True); (HERE/'out/tolerances.json').write_text(json.dumps(R, indent=1))
