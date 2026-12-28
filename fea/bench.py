@@ -26,7 +26,9 @@ def drop():
     m = Model([[box((0, 0, 0), (60, 10, 10))]], {}, edge=2.5, mats={0: ISO}); r = m.drop((-1, 0, 0), 1200, dt=1e-6, tmax=1.2e-4, damp=0, zone=.5, floor=1e9); f = np.array(r.history); k = (f[:, 0] > .015) & (f[:, 0] < .05); on = f[f[:, 1] > 200, 0]; return ('bar falls 1.2 m on its end', 'force N', f[k, 1].mean(), 4852*(5300*1.29e-9)**.5*100), ('', 'touches the floor for ms', on.max()-on.min(), .1184/2)
 if __name__ == '__main__':
     if len(sys.argv) > 1:
-        for t, w, a, b in globals()[sys.argv[1]](): print(f'{t:36s}{w:34s}{a:9.3f}  known {b:9.3f}  {100*(a/b-1):+5.1f} %')
+        for t, w, a, b in globals()[sys.argv[1]](): print(f'{t:36s}{w:34s}{a:9.5g}  known {b:9.5g}  {100*(a/b-1):+5.1f} %')
     else:
         q = [subprocess.Popen([sys.executable, __file__, n], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for n in ('bend', 'layers', 'large', 'contact', 'joint', 'drop')]
-        for p in q: print('\n'.join(p.communicate()[0].strip().splitlines()[-6:]))
+        L = [l for p in q for l in p.communicate()[0].strip().splitlines()[-6:]]; print('\n'.join(L)); R = [l for l in L if '  known ' in l]; assert len({l[:36] for l in R if l[:36].strip()}) == 6, 'one of the cases did not finish'
+        import json; rows = [dict(case=l[:36].strip(), what=l[36:70].strip(), ours=float(l[70:79]), known=float(l.split('known')[1].split()[0])) for l in R]
+        (pathlib.Path(__file__).parent/'results/bench.json').write_text(json.dumps(rows, indent=1), encoding='utf8')

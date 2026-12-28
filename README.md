@@ -6,7 +6,7 @@ Bluetooth headphones you 3D print and build at home: 50 mm speakers, soft cushio
 
 > **Designed and tested on the computer, not built yet.** Fit, strength, weight and loudness are calculated. Some bought parts are drawn from shop photos, so [measure yours](BUILD.md#2-measure-the-parts-you-bought) before you print.
 
-**[See it in 3D](https://rook.hronk.ca)** · **[Build it](BUILD.md)** · [Parts and price](BOM.md) · [Wiring](WIRING.md) · [Sound](TESTS.md) · [Strength](STRENGTH.md) · [Fits and drawings](TOLERANCES.md)
+**[See it in 3D](https://rook.hronk.ca)** · **[Build it](BUILD.md)** · [Parts and price](BOM.md) · [Wiring](WIRING.md) · [Sound](TESTS.md) · [Strength](STRENGTH.md) · [Fits and drawings](TOLERANCES.md) · [Paper (draft)](paper/ROOK_paper.pdf)
 
 ## What you need
 
@@ -44,6 +44,7 @@ No carbon fibre for the right cup, because it can block Bluetooth. [Step 6](BUIL
 | [fea](fea) | the strength tests: stretching, twisting, dropping. [Every test with its film and its result](STRENGTH.md) |
 | [docs/drawings](docs/drawings) | drawings with tolerances of the parts that fit together |
 | [electrical](electrical), [acoustics](acoustics) | loudness, battery life, bass model, equaliser tool |
+| [paper](paper) | a draft paper about the design and its tests, in the format of the journal HardwareX. It takes its numbers from the test results |
 | [render](render), [site](site), [docs](docs) | pictures and website |
 
 ```

@@ -1,0 +1,127 @@
+{
+ "model": "860e30aa",
+ "factor": 1.42,
+ "tests": {
+  "band_worn": {
+   "factor": 1.42,
+   "usual": 0.346,
+   "larger": 0.353,
+   "change": 0.02
+  },
+  "band_open": {
+   "factor": 1.42,
+   "usual": 0.635,
+   "larger": 0.651,
+   "change": 0.025
+  },
+  "band_pocket": {
+   "factor": 1.42,
+   "usual": 0.405,
+   "larger": 0.411,
+   "change": 0.015
+  },
+  "band_lock": {
+   "factor": 1.42,
+   "usual": 0.827,
+   "larger": 0.792,
+   "change": -0.042
+  },
+  "band_twist": {
+   "factor": 1.42,
+   "usual": 0.773,
+   "larger": 0.816,
+   "change": 0.056
+  },
+  "hinge_clamp": {
+   "factor": 1.42,
+   "usual": 0.078,
+   "larger": 0.079,
+   "change": 0.013
+  },
+  "arm_out": {
+   "factor": 1.2,
+   "usual": 0.308,
+   "larger": 0.291,
+   "change": -0.055
+  },
+  "arm_front": {
+   "factor": 1.2,
+   "usual": 0.301,
+   "larger": 0.282,
+   "change": -0.063
+  },
+  "arm_pull": {
+   "factor": 1.42,
+   "usual": 0.883,
+   "larger": 0.814,
+   "change": -0.078
+  },
+  "hinge_stop": {
+   "factor": 1.42,
+   "usual": 1.008,
+   "larger": 0.822,
+   "change": -0.185,
+   "finer": 0.961
+  },
+  "cup_thumb": {
+   "factor": 1.42,
+   "usual": 0.194,
+   "larger": 0.19,
+   "change": -0.021
+  },
+  "cup_button": {
+   "factor": 1.42,
+   "usual": 0.182,
+   "larger": 0.18,
+   "change": -0.011
+  },
+  "cup_usb": {
+   "factor": 1.42,
+   "usual": 0.642,
+   "larger": 0.659,
+   "change": 0.026
+  },
+  "cup_bag": {
+   "factor": 1.42,
+   "usual": 0.543,
+   "larger": 0.539,
+   "change": -0.007
+  },
+  "cup_cushion": {
+   "factor": 1.42,
+   "usual": 0.065,
+   "larger": 0.068,
+   "change": 0.046
+  },
+  "cup_screw": {
+   "factor": 1.42,
+   "usual": 0.235,
+   "larger": 0.233,
+   "change": -0.009
+  },
+  "drop_face": {
+   "factor": 1.42,
+   "usual": 1.174,
+   "larger": 1.066,
+   "change": -0.092
+  },
+  "drop_front": {
+   "factor": 1.42,
+   "usual": 1.361,
+   "larger": 1.336,
+   "change": -0.018
+  },
+  "drop_top": {
+   "factor": 1.42,
+   "usual": 1.857,
+   "larger": 1.996,
+   "change": 0.075
+  },
+  "drop_bottom": {
+   "factor": 1.42,
+   "usual": 1.992,
+   "larger": 1.786,
+   "change": -0.103
+  }
+ }
+}

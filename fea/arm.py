@@ -86,7 +86,7 @@ def stop(far=3, steps=(.15, .3, .45, .6, .8, 1)):
         got = run(m, lambda r: abs(r.force['end'][0])*lever/1000, fix={'wall': 'xyz'}, move={'end': (way*(far if way < 0 or far > 3 else 2*far), 0, None)}, springs={'seat': RINGS, 'stud': STUDS}, contact=[('ball', 'cavity', 1.), ('stem', 'edge_', 0), ('back', 'block', 1.), ('rim', 'flange', 0), ('foot', 'step', .3)], steps=list(steps), tol=3e-2, noise=.12, hard=1e3, soft=.03, quiet='loud' not in sys.argv)
         if far > 3: done[name] = knocked(name, m, got, far, lever); continue
         P = [q.peak for _, q in got]; full = float(np.interp(1, P, [f for f, _ in got])) if P[-1] > 1 else got[-1][0]/P[-1]; r = close(got, .93); done[name] = (r, full); say(f'stop {name}: at 0.93 N m, 1 kg at the lower edge (from step {r.force0:.2f}); 100 % at about {full:.2f} N m', r)
-    if far > 3: f = ROOT/'fea/results/hinge_knock.json'; put(f, json.dumps({**(json.loads(f.read_text()) if f.exists() else {}), **done, 'model': model()}, indent=1).encode()); return
+    if far > 3: f = ROOT/'fea/results/hinge_knock.json'; USUAL and put(f, json.dumps({**(json.loads(f.read_text()) if f.exists() else {}), **done, 'model': model()}, indent=1).encode()); return
     if K == 1:
         r, full = max(done.values(), key=lambda q: q[0].peak)
         r.save('hinge_stop', 'Cup turned too far', f'The cup was pushed past the end of its swing with 1 kg at its lower edge, to both sides. The most loaded spot used {100*r.peak:.0f} % of its strength. It takes about {full/.93:.1f} kg to damage the hinge.', view=(.5, .9, .7), up=(0, 0, 1))

@@ -6,7 +6,7 @@ Finite element tests of the real printed parts. Each part knows which way its la
 uv venv .venv-fea --python 3.12
 uv pip install --python .venv-fea -r fea/requirements.txt
 .venv/Scripts/python fea/export.py          every part as a closed surface in its place (CAD Python)
-.venv-fea/Scripts/python fea/bench.py       checks the toolbox against cases with a known answer
+.venv-fea/Scripts/python fea/bench.py       checks the toolbox against cases with a known answer, writes results/bench.json
 .venv-fea/Scripts/python fea/band.py        stretching and twisting the headband
 .venv-fea/Scripts/python fea/arm.py         pushing, pulling and tilting a cup
 .venv-fea/Scripts/python fea/cup.py         everyday loads on a cup: thumb, buttons, plug, full bag
@@ -15,10 +15,11 @@ uv pip install --python .venv-fea -r fea/requirements.txt
 .venv/Scripts/python fea/landing.py         dropping the whole headset (beams and two heavy cups, one minute)
 .venv/Scripts/python fea/landing.py high    the same from many heights: from where on does something break?
 .venv-fea/Scripts/python fea/film.py        the films of all tests that are newer than their film
+.venv-fea/Scripts/python fea/mesh.py band   the tests of band.py once more with larger elements, writes results/mesh.json (also hinge arm cup drop)
 .venv/Scripts/python fea/page.py            writes STRENGTH.md from the results
 ```
 
-The first line of every script says which tests it knows. A drop takes about 13 minutes and up to 12 GB of memory, every other test a few minutes and less memory. A test waits until 5 GB are free, `ROOM=3` lets it start with 3 GB, `PIECES=file.npz` takes other parts than the exported ones.
+The first line of every script says which tests it knows. A drop takes about 13 minutes and up to 12 GB of memory, every other test a few minutes and less memory. A test waits until 5 GB are free, `ROOM=3` lets it start with 3 GB, `PIECES=file.npz` takes other parts than the exported ones. `MESH=1.42` makes all elements 1.42 times as long and leaves the results in `cad/out/fea/mesh_1.42`. `MESH=1,.6,.6,.7` has one factor for each body of a test. `fea/mesh.py fine` uses that for the hinge, which is small and changes most.
 
 Every result notes which state of the parts it was made with. After a change to a part, `page.py` and `site/check.py` name the tests that have to run again.
 
@@ -36,7 +37,7 @@ print(r); r.parts['shell_L']['use']; r.force; r.picture('a.png', view=(1, .6, .4
 
 World: x to the right ear, y to the front, z up. Units: mm, N, MPa, grams. `cut`, `shift`, `rod` and `box` make halves, moved pieces, screws and stamps.
 
-**What the result means.** "Uses 60 % of its strength": 100 % is where the plastic starts to bend for good (slow loads) or cracks from one single knock (drops). Data come from the filament makers' sheets for printed bars. The strength between layers in shear is an estimate, 0.7 times the strength across the layers. The peak is the value that 0.5 mm³ of plastic goes beyond, so a single sharp corner does not decide.
+**What the result means.** "Uses 60 % of its strength": 100 % is where the plastic starts to bend for good (slow loads) or cracks from one single knock (drops). Data come from the filament makers' sheets for printed bars. PET-CF has two stiffnesses there, one from pulling (4730 MPa) and one from bending (5320 MPa). The tests use the one from bending, because every arm, hinge and shell here is bent. The strength between layers in shear is an estimate, 0.7 times the strength across the layers. The peak is the value that 0.5 mm³ of plastic goes beyond, so a single sharp corner does not decide.
 
 ## Good to know
 

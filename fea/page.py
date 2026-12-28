@@ -1,5 +1,5 @@
 """Writes STRENGTH.md: every strength test with its load, its result from fea/results, and what was changed after it. The website takes its table and its films from here too.   python fea/page.py"""
-import json, pathlib, sys
+import json, math, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.append(str(ROOT/'render')); from shoot import model
 def result(key):
     r = json.loads((ROOT/f'fea/results/{key}.json').read_text(encoding='utf8'))
@@ -8,6 +8,9 @@ def result(key):
 def use(key):
     "how much of its strength the hardest working spot uses, in percent"
     r = result(key); return round(100*max([r['peak']]+[q['use'] for n, q in r['parts'].items() if part(n) and not key.startswith('drop_')]))
+def exact():
+    M = json.loads((ROOT/'fea/results/mesh.json').read_text(encoding='utf8'))['tests']; c = sorted(100*abs(q['change']) for q in M.values()); h = M['hinge_stop']; assert max(M, key=lambda k: abs(M[k]['change'])) == 'hinge_stop'
+    return f"- The last few percent. The computer cuts every part into small blocks. All {len(M)} tests ran a second time with larger blocks. Half of the numbers moved by less than {math.ceil(c[len(c)//2]):.0f} %, and all but one by at most {c[-2]:.0f} %. The cup that is tilted too far moved most, from {100*h['usual']:.0f} to {100*h['larger']:.0f} %. With smaller blocks it gave {100*h['finer']:.0f} %."
 def share(key): return 'past the limit' if key.startswith('landing_') and use(key) > 100 else f'{use(key)} %'                    # how far past it nobody knows: the part is broken by then
 def height(key):
     "from which height a fall breaks something. A cup alone springs back up to its limit, so its load grows with the speed on the floor, the root of the height"
@@ -48,7 +51,7 @@ TESTS = [
   ('landing_top', 'The pair lands on its headband', True, 'The whole pair falls onto a hard floor with the headband first. Both cups swing on and pull the band open.', lambda k: result(k)['text']+height(k), 'The first arms, 8 mm thick, would have snapped. They are 9.6 mm thick now.', 'landing.py top'),
   ('landing_tilt', 'The pair lands on its headband at a slant', True, 'The same fall, but turned a little, so one side has to stop both cups.', lambda k: result(k)['text']+height(k), '', 'landing.py tilt'),
   ('landing_side', 'The pair lands flat on one cup', True, 'The pair falls on its side. The upper cup keeps falling and lands on the lower one.', lambda k: result(k)['text']+height(k), 'We tried hinge halves that are printed on their side, so that their layers run the other way. They gave way at the same angle, so they stay flat.', 'landing.py side'),
-  ('landing_upright', 'The pair lands on both cups', False, 'The pair falls the way you would put it down.', lambda k: uses(k)+' '+result(k)['text'], '', 'landing.py upright'),
+  ('landing_upright', 'The pair lands on both cups', False, 'The pair falls the way you would put it down.', lambda k: uses(k)+' '+result(k)['text']+f' But both cups hit the floor with their lower edges, and this test does not look at their shells. [The test with a single cup](#one-cup-lands-on-its-buttons) does: a shell can crack there from a height of about {5*round(24/result("drop_bottom")["peak"]**2)} cm.', '', 'landing.py upright'),
   ('drop_face', 'One cup lands on its outer plate', True, 'The left cup, the heavier one, falls on a wooden floor with its battery, speaker and buttons inside.', lambda k: uses(k, falls=True)+height(k), 'The outer plate stands out by 0.4 mm, so it meets the floor and not the thin rim around it.', 'drop.py face'),
   ('drop_front', 'One cup lands on its front', False, 'The same cup, falling on its front edge.', lambda k: uses(k, falls=True)+height(k), '', 'drop.py front'),
   ('drop_top', 'One cup lands on its upper corner', False, 'The same cup, falling on the corner beside the hinge.', lambda k: uses(k, falls=True)+height(k), 'The hinge used to sit on two free posts that would have broken off. It sits on a solid block now.', 'drop.py top'),
@@ -64,7 +67,7 @@ FAILED = [('The first arms, 8 mm thick', 'A fall on the headband snapped them', 
 def pictures(): return [t[0] for _, T in TESTS for t in T]
 def table(short=False):
     "all tests as one table, or only those for the front page"
-    return '| Test | Strength used |\n|---|---|\n'+'\n'.join(f'| **{g}** | |\n'+'\n'.join(f'| {t[1]} | {share(t[0])} |' for t in T if t[2] or not short) for g, T in TESTS)+'\n'
+    return '| Test | Strength used |\n|---|---|\n'+'\n'.join(f'| **{g}** | |\n'+'\n'.join(f'| {t[1]}{", band only" if t[0] == "landing_upright" else ""} | {share(t[0])} |' for t in T if t[2] or not short) for g, T in TESTS)+'\n'
 def verdict():
     day, rough = (max(use(t[0]) for t in T if t[0] != 'hinge_stop') for _, T in TESTS[:2]); hinge = use('hinge_stop'); H = result('landing_height'); one = max(use(t[0]) for t in TESTS[2][1] if t[0].startswith('drop'))
     assert max(day, rough) < 95 and 95 <= hinge <= 105 and H['top']['hinge'] and H['side']['hinge'] and not H['upright']['hinge'] and one > 100, 'the results changed: write these sentences again'
@@ -97,6 +100,7 @@ These designs did not survive their test. They are the reason why the parts look
 
 ## What the computer cannot know
 
+'''+exact()+'''
 - How good your print is. Wet filament or a cold nozzle can halve the strength between the layers. Dry PET-CF for 8 hours before you print.
 - What happens after years of use. Do not leave the pair in a hot car, and never pull the cushions further apart than 19 cm.
 - The exact strength between the layers when they slide on each other. Nobody publishes it, so the tests use an estimate on the low side.
@@ -106,7 +110,7 @@ These designs did not survive their test. They are the reason why the parts look
 
 The scripts and their results are in [fea](fea). [How to set it up](fea/README.md).
 '''
-FALLS = '''**The hinges give way first.** The cups are heavy, and each one hangs on a ball. When the band stops on the floor, the cups swing on and hit the end of their hinges. A hinge half can crack from a height of about {top} cm when the pair lands on its headband, {side} cm when it lands flat on one cup, and {tilt} cm when it lands at a slant. When it lands upright on both cups, nothing breaks, not even from 1.2 m.
+FALLS = '''**The hinges give way first.** The cups are heavy, and each one hangs on a ball. When the band stops on the floor, the cups swing on and hit the end of their hinges. A hinge half can crack from a height of about {top} cm when the pair lands on its headband, {side} cm when it lands flat on one cup, and {tilt} cm when it lands at a slant. When it lands upright, the headband and the hinges hold. Then the cups hit the floor with their lower edges, and that is where a cup is weakest.
 
 The arms hold in all four falls. A hinge half is a small print behind the cushion and quick to change, so make two spare ones of each kind while the printer is set up. A stronger hinge is the next thing to work on.
 

@@ -1,7 +1,7 @@
 """The whole headset falls 1.2 m and lands.   .venv/Scripts/python -X utf8 fea/landing.py [name ...] [fine] [y=1500] [high]      names: top tilt side upright. y: another strength of the steel, only prints. high: from which height the hinges give way
 A chain of beams in the plane of the headband (x to the right ear, z up) with the two cups as rigid bodies on friction hinges. The steel strips bend for good
 where the bending gets too large; everything printed only springs. Units: N, mm, s, tonne. Explicit time steps; all falls run side by side.
-Not in the model: anything out of that plane (twist, front to back), the play of the arm in the shoulder, a cup touching the band. The mesh counts as weight only."""
+Not in the model: anything out of that plane (twist, front to back), the play of the arm in the shoulder, a cup touching the band. The mesh counts as weight only. The cups are rigid here: what the floor does to their shells is in drop.py."""
 import sys, json, math, pathlib, time
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT/'cad'))
@@ -141,7 +141,7 @@ def words(n, k, R):
     a, s, b = R['arm'][k]/STRONG, R['steel'][k]/M_EL, opened_by(R['bent'][k])
     if a >= 1: return 'The printed arm is likely to snap from this one fall.'
     if R['hinge'][k] >= 1: return 'The cups reach the end of their hinges so hard that a hinge half is likely to crack.'+(' The steel stays as it is.' if s < 1 else ' The steel may stay bent.')
-    return 'Nothing breaks and nothing stays bent.' if s < 1 else 'Nothing breaks. The steel may keep a slight bend, less than you can see.' if abs(b) < 3 else f'Nothing breaks, but the steel may stay bent: the cups end up about {abs(b):.0f} mm {"further apart" if b > 0 else "closer together"}. Roll the strips again to fix it.'
+    return 'The headband and the hinges hold, and nothing stays bent.' if s < 1 else 'The headband and the hinges hold. The steel may keep a slight bend, less than you can see.' if abs(b) < 3 else f'The headband and the hinges hold, but the steel may stay bent: the cups end up about {abs(b):.0f} mm {"further apart" if b > 0 else "closer together"}. Roll the strips again to fix it.'
 ONLY = 'fine' in sys.argv or YIELD != 1000
 if __name__ == '__main__':
     if 'high' in sys.argv:

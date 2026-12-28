@@ -179,12 +179,13 @@ PARTS = [
   S('wires', 'Lay the wires on the steel', [
     'Cut four wires of 70 cm: red, black, white and blue.',
     'Lay red and black side by side on the **inside** of the curve of one strip, white and blue on the other strip.',
-    'Leave the same length on both sides. Three short pieces of thin tape hold them.',
+    'Leave the same length on both sides. Hold them with two short pieces of thin tape, one at each end of the steel.',
    ], need=['2 bent strips', '4 wires, 70 cm'], pic='step_wires', check='The wires lie flat and do not cross.'),
   S('mesh', 'Push the steel into the mesh', [
     'The two thick edges of the mesh are hollow. The side that lay on the printer goes to the outside.',
     'Push a strip into one edge, with its wires on it and its **notches to the middle** of the mesh. It comes out on the other side.',
     'Do the same with the second strip: red and black go to the **back**.',
+    'Take the tape off again. So the steel can come out later without the wires.',
    ], need=['`mesh`'], pic='step_mesh', check='15 mm of steel look out at each of the four ends.', note='Does it stick? A drop of soapy water helps. Let it dry before you go on.'),
   S('shoulder_R', 'Put on the first shoulder', [
     'Lead all four wires through the two openings into the hollow of the shoulder.',
@@ -320,7 +321,7 @@ PARTS = [
   S('pressure', 'Set the pressure', [
     'Wear them for ten minutes without music.',
     'If they press too much, the strips need a slightly wider curve. If they slip when you bow your head, they need a tighter one.',
-    'Take off one shoulder, pull out the steel and roll it again. One mark on the knob changes the pressure by about a tenth.',
+    'Open both lids, slide one shoulder off and pull the steel out. The wires stay in the mesh. Roll both strips again and put everything back. One mark on the knob changes the pressure by about a tenth.',
    ], pic='film_wear', check='You forget that you wear them.', note='Both strips need the same curve. Lay them on each other to compare.'),
   S('pull', 'Check that everything holds', [
     'Pull each cup with 2 kg.',

@@ -1,0 +1,559 @@
+% ROOK: draft manuscript in the format of HardwareX.
+% Layout: HardwareX article template, version 2 (June 2021), by Todd Duncombe, https://doi.org/10.5281/zenodo.5078227, licence CC BY 4.0.
+% Changed here: the tables use tabularx instead of tabu, which is no longer maintained and missing in new TeX systems.
+% Numbers, tables, charts and pictures come from the result files:  .venv/Scripts/python paper/make.py
+% Build:  latexmk -pdf -interaction=nonstopmode ROOK_paper.tex
+\documentclass[11pt, letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{titlesec}
+\usepackage{xltabular,array,booktabs}
+\usepackage{enumitem}
+\usepackage{amssymb,amsmath}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{placeins,needspace}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, filecolor=magenta, citecolor=blue, urlcolor=blue, pdftitle={ROOK: an open-source, 3D-printed over-ear headphone (draft manuscript)}, pdfauthor={Haroon Khalid}}
+\urlstyle{same}
+\titleformat{\section}[block]{\hspace{1em}\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}[block]{\hspace{1em}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\graphicspath{{fig/}}
+\setlength{\emergencystretch}{2em}
+\hyphenpenalty=600
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.85}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+
+% numbers: \val{name} is a value from numbers.tex. A name that does not exist stops the run
+\newcommand{\rookdef}[2]{\expandafter\def\csname rook@#1\endcsname{#2}}
+\newcommand{\val}[1]{\ifcsname rook@#1\endcsname\csname rook@#1\endcsname\else\errmessage{unknown number: #1}\fi}
+\input{numbers.tex}
+\makeatletter\newcommand{\rows}[1]{\@@input #1.tex }\makeatother      % table rows written by make.py
+\newcommand{\pc}{\,\%}
+\newcommand{\repo}{https://github.com/hronkrobotics/DIY_Headphones}
+\newcommand{\file}[1]{\href{\repo/tree/main/#1}{\nolinkurl{#1}}}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\todo}[1]{\textcolor{red!75!black}{[#1]}}      % what the author still has to fill in
+\newcommand{\head}[1]{\par\textit{#1.}\ }
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hsize=#1\hsize}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\tablefont}{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}}
+\newcommand{\panel}[3]{\begin{minipage}[t]{#1\linewidth}\centering\includegraphics[width=\linewidth]{#2}\\[2pt]\footnotesize\raggedright #3\par\end{minipage}}
+\newlist{steps}{enumerate}{1} \setlist[steps]{label=\arabic*.,leftmargin=1.8em,itemsep=1pt,topsep=2pt,parsep=2pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt,topsep=2pt,parsep=2pt}
+
+\begin{document}
+\begin{flushleft}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+\fcolorbox{black!45}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Draft manuscript, 27 December 2026.} Written in the format of HardwareX. Not submitted and not reviewed. The headphones are designed and tested in simulation. No pair has been built yet, so every number about them is calculated, and the table of measurements is still empty. Text in \todo{red brackets} is what the author has to add before submission.}}
+
+\textbf{Article title}\\
+ROOK: an open-source, 3D-printed over-ear headphone with adjustable clamping force for listening and fit experiments
+
+\textbf{Authors}\\
+Haroon Khalid*
+
+\textbf{Affiliations}\\
+\todo{department, institution and full postal address}
+
+\textbf{Corresponding author's email address and Twitter handle}\\
+\todo{email address, and a handle if there is one}
+
+\textbf{Abstract}\\
+ROOK is a closed, wireless over-ear headphone that is designed to be printed, assembled and repaired with hand tools, and all of its design files are open. Two strips of spring steel inside a soft printed mesh press the cups on. A printed tool bends them, so the clamping force can be set between \val{fit.bend.76} and \val{fit.bend.68}~N. This makes the headphone a platform for experiments on fit, where commercial models are closed and their force is fixed. The paper describes the design, parts for about 310 Canadian dollars, the assembly, and a method to judge printed parts before they are built: finite element models that know the direction of the print layers, \val{tol.draws} virtual builds for the fits, and a simple model of the bass. The finite element code reproduces \val{bench.n} cases with known answers within \val{bench.max}\pc{}. Of 16 everyday and rough loads, 15 stay within the strength of the parts, and one reaches it. A fall from 1.2~m damages a hinge or a cup in all eight directions that were tried. Nothing has been measured on a built pair yet. The paper therefore fixes a prediction and a limit for each planned test.
+
+\textbf{Keywords}\\
+audio hardware; fused filament fabrication; finite element analysis; tolerance analysis; drop test; repairability
+
+\newpage
+\textbf{Specifications table}\\
+\vskip 0.2cm
+{\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Hardware name} & ROOK \\ \hline
+\textbf{Subject area} & Educational tools and open source alternatives to existing infrastructure \\ \hline
+\textbf{Hardware type} & Mechanical engineering and materials science \\ \hline
+\textbf{Closest commercial analog} & Closed, wireless over-ear headphones in general. No commercial model with published design files was found. \\ \hline
+\textbf{Open source license} & MIT, for the hardware, the software and the documents \\ \hline
+\textbf{Cost of hardware} & About 310 Canadian dollars for one pair, before tax and shipping (December 2026) \\ \hline
+\textbf{Source file repository} & \url{https://github.com/hronkrobotics/DIY_Headphones}\newline \todo{DOI of the archived version at Zenodo, OSF or Mendeley Data} \\ \hline
+\end{tabularx}}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=.82\linewidth]{readme}
+\caption{ROOK, drawn from its CAD model. The headband is a soft printed mesh with two strips of spring steel in its thick edges.}
+\label{fig:rook}
+\end{figure}
+\end{flushleft}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newpage
+\section{Hardware in context}
+Headphones are a standard instrument in hearing research, audiology and psychoacoustics, and the way they sit decides what reaches the ear. Kulkarni and Colburn placed headphones on a manikin 20 times and found that the transfer function changed strongly from one placement to the next \cite{kulkarni2000}. Paquier and Koehl placed each headphone eight times on a dummy head, and listeners could nearly always tell the placements apart \cite{paquier2015}. Welti made more than 2000 measurements with ten headphones on eight people and showed how strongly a leak between cushion and head changes the bass \cite{welti2015}. One quantity behind these effects is the clamping force, with which the headband presses the cups on the head. Yu et al.\ used a rig with a track and a dynamometer to set it for their study of comfort \cite{yu2024}.
+
+Commercial headphones are rarely a good tool for such studies. Their design files are closed, the maker has fixed their clamping force, and many of them cannot be opened without damage. A study can therefore hardly change one property and keep all others, and another laboratory cannot build the same device.
+
+Open hardware has solved this problem for many scientific instruments \cite{pearce2012,oberloier2017}, for example for recorders that monitor animals by their sounds \cite{hill2019}. For the ear there are open platforms for research on hearing aids \cite{sengupta2020,kayser2022,alexander2018} and for sensors worn in the ear \cite{roddiger2022}. Ploopy has published an open over-ear headphone with planar drivers, open backs and a USB cable \cite{ploopy}. No open design of a closed, wireless over-ear headphone with a published analysis of its fit, its force and its strength was found for this paper.
+
+Printed devices of this kind raise a second question: is a part strong enough before many hours of printing are spent on it? Prints are weaker across their layers than along them \cite{petcf,asa}. The tensile behaviour of printed PET with short carbon fibres has been studied on bars \cite{blaj2024}, but a headphone is loaded in many directions at once, and a fall loads it within a few milliseconds \cite{goyal1999,tempelman2012}. ROOK was therefore tested in simulation first, with models that know the direction of the layers in every part. This paper reports the models with the detail that guidelines for finite element studies ask for \cite{erdemir2012}. It also fixes a prediction and a limit for every planned measurement before the first pair is built, so that the design can be judged by others and not only by its author.
+
+\section{Hardware description}
+ROOK has two closed cups with a 50~mm dynamic driver each, common oval cushions that hold with magnets, and a headband that opens like a spring (Figs.~\ref{fig:rook} and \ref{fig:inside}). It is \val{cad.width}~mm wide and \val{cad.height}~mm high, and its calculated mass is \val{cad.total}~g: \val{cad.right}~g in the right cup, \val{cad.left}~g in the left cup and \val{cad.band}~g in the headband. All parts that carry load are printed, except the two steel strips, screws, threaded inserts and spacers. One pair needs about \val{cad.asa}~g of ASA for the cups, \val{cad.petcf}~g of PET with carbon fibres (PET-CF) for arms, shoulders, hinges and holders, and \val{cad.tpu}~g of soft TPU for the mesh and the pads. No printed part is glued, so everything can be taken apart again.
+
+\begin{figure}[t]
+\centering
+\includegraphics[height=5.35cm]{apart}\hfill
+\includegraphics[height=5.35cm]{cutaway_labels}
+\caption{All parts of the headphones (left) and a cut through the right cup (right).}
+\label{fig:inside}
+\end{figure}
+
+\head{Headband} Two strips of hardened spring steel, 8~$\times$~0.8~mm, lie in the thick edges of the mesh. They are the only spring. A printed tool with three rollers bends them for good to a radius of \val{cad.steel_radius}~mm. On a head they open elastically and press the cups on. The force follows from the radius: strips bent to 68~mm press with \val{fit.bend.68}~N on an average head, strips bent to 76~mm with \val{fit.bend.76}~N. The first design had printed springs. They were given up because plastic that stays bent slowly gives in.
+
+\head{Fit to the head} The arms slide in the shoulders, so the cups move up and down by \val{fit.travel}~mm between a small and a large head. Each arm ends in a ball with two flat sides, held between two printed halves with soft pads. The cup tilts around it, so that its upper or its lower edge moves towards the head, and two screws set how easily it does. From front to back the cup has only the small play of the arm in the shoulder.
+
+\head{Acoustics} The whole cup is the air volume behind the driver, \val{cad.air_right}~cm\textsuperscript{3} on the right and \val{cad.air_left}~cm\textsuperscript{3} on the left. A vent hole of 2.5~mm with felt lies in the baffle, the plate that carries the driver. The baffle is sealed against the cup with foam tape. Driver, vent and damping can be changed after six screws are taken out.
+
+\head{Electronics} A Bluetooth receiver board with a Qualcomm QCC5125 and a PCM5102A converter \cite{pcm5102} sits in the right cup with a differential headphone amplifier, a MAX97220 \cite{max97220}. A 2000~mAh lithium cell with its protection circuit, a USB-C charger with 5~V output, the power switch and a battery gauge sit in the left cup (Fig.~\ref{fig:wiring}). Four thin wires in the headband carry 5~V, ground and the signal of the left driver. A divider of 10 and 2~k$\Omega$ in front of the amplifier limits the level: the loudest possible tone is \val{level.with}~dB instead of \val{level.without}~dB. Both drivers have their own two-pin plugs. A laboratory amplifier can therefore drive them directly, without the wireless link and its delay.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.86\linewidth]{sheet_wiring}
+\caption{Wiring diagram. The letters A to G mark the plugs, so the battery, both drivers and the headband come off without a soldering iron.}
+\label{fig:wiring}
+\end{figure}
+
+ROOK can help other researchers in these ways:
+\begin{itemize}
+\item \textbf{Clamping force as a variable.} One pair with several sets of steel strips gives several forces, while the drivers, cushions and cups stay the same.
+\item \textbf{Open acoustics.} All sizes are parameters in one file. Air volume, vent and damping can be changed one at a time, and the printed parts can take microphones or other sensors.
+\item \textbf{Direct access to the drivers.} The plugs allow measurements with laboratory amplifiers, with the same cups and cushions as in wireless use.
+\item \textbf{A test case for printed products.} The predicted strength for 16 loads and 8 falls is published before the first test. Others can check their own models against it, or against the measurements that will follow.
+\item \textbf{Teaching.} Mechanics, electronics, acoustics and tolerances meet in one object that students can build and measure.
+\end{itemize}
+
+\section{Design files summary}
+\begingroup\tablefont
+\begin{xltabular}{\linewidth}{|L{1.05}|L{.85}|L{.55}|L{1.55}|}
+\hline
+\textbf{Design filename} & \textbf{File type} & \textbf{Open source license} & \textbf{Location of the file} \\ \hline
+\endfirsthead
+\hline
+\textbf{Design filename} & \textbf{File type} & \textbf{Open source license} & \textbf{Location of the file} \\ \hline
+\endhead
+CAD source & Python, build123d & MIT & \file{cad} \\ \hline
+Parts and assembly & STEP & MIT & \file{cad/out/step} \\ \hline
+Files to print & STL & MIT & \file{cad/out/stl} \\ \hline
+Drawings with tolerances & SVG & MIT & \file{docs/drawings} \\ \hline
+Wiring diagram and wire tables & SVG, Markdown & MIT & \file{WIRING.md} \\ \hline
+Build guide & Markdown, pictures, films & MIT & \file{BUILD.md}, \url{https://rook.hronk.ca/build} \\ \hline
+Fit, force and tolerances & Python, JSON & MIT & \file{cad/fit.py}, \file{cad/roll.py}, \file{cad/tolerances.py} \\ \hline
+Finite element tests & Python, JSON, MP4 & MIT & \file{fea}, \file{docs/video} \\ \hline
+Loudness and playing time & Python, JSON & MIT & \file{electrical} \\ \hline
+Bass model, equaliser, sound log & Python, JSON, CSV & MIT & \file{acoustics} \\ \hline
+This paper with its data & LaTeX, Python, CSV & MIT & \file{paper} \\ \hline
+\end{xltabular}
+\addtocounter{table}{-1}% this table has no number
+\endgroup
+
+All files are in one public repository \cite{rook}.
+\begin{itemize}
+\item \textbf{CAD source} builds every part from the sizes in \file{cad/params.py}, using build123d \cite{build123d}. After a change it also checks for overlaps, cable space and assembly paths.
+\item \textbf{Parts and assembly} are the same shapes for any other CAD program. \textbf{Files to print} already lie the way they are printed.
+\item \textbf{Drawings} show the parts that fit together, with limits for each size that matters.
+\item \textbf{Wiring diagram and wire tables} give each wire with its colour, length and plug.
+\item \textbf{Build guide} has 49 steps, each with a picture, the parts it needs and a check.
+\item \textbf{Fit, force and tolerances} calculate the band on a head, the bending tool and the fits.
+\item \textbf{Finite element tests} hold the solver scripts, all results and a film of every test.
+\item \textbf{Loudness and playing time}, \textbf{bass model, equaliser, sound log} belong to the electronics and the sound.
+\item \textbf{This paper} includes the script that writes its numbers, tables and charts, and the file for the measurements.
+\end{itemize}
+
+\section{Bill of materials summary}
+Table~\ref{tab:bom} lists what one pair needs. The designators are the names in the CAD source, where a part has one. Prices for the boards, drivers, cushions and battery were seen in shops in December 2026. The others are estimates. The printing time and the tools are not included. The repository keeps the current list with what to look for in each part (\file{BOM.md}).
+
+\begingroup\tablefont
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.15cm}|L{1.35}|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}p{1.35cm}|>{\raggedright\arraybackslash}p{1.35cm}|L{.65}|>{\raggedright\arraybackslash}p{2.1cm}|}
+\caption{Bill of materials for one pair, in Canadian dollars.}\label{tab:bom}\\
+\hline
+\textbf{Designator} & \textbf{Component} & \textbf{Number} & \textbf{Cost per unit, CAD} & \textbf{Total cost, CAD} & \textbf{Source of materials} & \textbf{Material type} \\ \hline
+\endfirsthead
+\hline
+\textbf{Designator} & \textbf{Component} & \textbf{Number} & \textbf{Cost per unit, CAD} & \textbf{Total cost, CAD} & \textbf{Source of materials} & \textbf{Material type} \\ \hline
+\endhead
+\rows{tab_bom}
+\end{xltabular}
+\endgroup
+
+The screws and spacers are all M3: 12 countersunk screws of 8~mm for the baffles, 13 screws of 8~mm for the clamp rings, the hinges and the charger holder, 8 screws of 5~mm for the outer plates, 2 countersunk screws of 6~mm for the lids, 2 set screws of 3~mm for the stops, 4 hex spacers of 6~mm with a stud, and 4 washers and 4 rubber rings under the hinge screws.
+
+\section{Build instructions}
+The build guide in the repository and on the website shows 49 steps with a picture and a check for each. This section describes the same ten parts in short and explains the decisions behind them.
+
+\textbf{Safety.} Use only a lithium cell with a protection circuit, measure its plug before connecting it, and stay with it during the first charge. Wear glasses and gloves when bending and cutting the steel. Sand parts with carbon fibre wet, and do not breathe in the dust. Never leave out the resistors in front of the amplifier: without them the headphones could damage hearing at once.
+
+\textbf{Tools.} A 3D printer with a hardened 0.4~mm nozzle, a soldering iron with a tip for threaded inserts, a wire stripper, a side cutter, tweezers, flat pliers, crimping pliers for PH plugs, hex keys of 1.5, 2 and 2.5~mm, a caliper, a multimeter, a kitchen scale, a file and a cutting disc.
+
+\subsection{Get ready}
+Measure every bought part and compare it with the sizes in \file{cad/params.py}. The Bluetooth board and the charger have no data sheet, so their sizes were taken from shop drawings and photos, and another version can differ. If a size is off by more than 0.2~mm, change it and run the CAD scripts again. Then solder the amplifier board (Fig.~\ref{fig:cups}, left) and connect all electronics on the table. The ten table tests in \file{WIRING.md} have to pass before anything large is printed. The most important one is the loudest tone, which must stay below 0.8~V.
+
+\subsection{Print}
+Table~\ref{tab:prints} lists the parts. All use 0.2~mm layers, 4 walls and 40\pc{} infill, the arms 100\pc{}. PET-CF has to be dried at 80\,\textdegree{}C for 8 to 12 hours. The right cup and its outer plate must not contain carbon fibre, which can block the Bluetooth signal. Print one arm first and measure it (9.5 to 9.7~mm thick, 8.3 to 8.5~mm across its flat sides). Then clean all parts, try each fit by hand and melt in the threaded inserts at 250\,\textdegree{}C.
+
+\begingroup\tablefont
+\begin{xltabular}{\linewidth}{|L{1.75}|L{.6}|L{.65}|L{1}|}
+\caption{Printed parts of one pair and of the bending tool.}\label{tab:prints}\\
+\hline
+\textbf{File} & \textbf{Number} & \textbf{Plastic} & \textbf{Supports} \\ \hline
+\endfirsthead
+\hline
+\textbf{File} & \textbf{Number} & \textbf{Plastic} & \textbf{Supports} \\ \hline
+\endhead
+\rows{tab_prints}
+\end{xltabular}
+\endgroup
+
+\textit{Why these plastics.} PET-CF is stiff and keeps its shape at higher temperatures than PLA. ASA resists sunlight and lets radio waves pass. Soft TPU makes the mesh and the pads that grip the ball. Spare hinge halves are part of the list because by calculation they break first when the pair falls (Section~\ref{sec:falls}).
+
+\subsection{Bend the springs}
+The steel is sold as a straight strip or a loose roll. The bending tool uses three bearings of the size 608 and one M8 bolt as its screw (Fig.~\ref{fig:band}a). Cut a piece of 24~cm, push it between the rollers, turn the knob until the middle roller touches it, and turn it 6 full turns further. Pull the strip through in one slow move and lay it into the printed gauge. Then go on in small steps until the strip drops into the gauge by itself. A strip whose steel starts to flow at 1000~MPa needs \val{roll.1000.turns} turns in the calculation, one at 1500~MPa \val{roll.1500.turns} turns. Cut both strips to 139 to 139.5~mm along the curve and file two notches into one edge (Fig.~\ref{fig:band}b).
+
+\textit{Why rolled steel.} Bending by hand over a form gives no even curve, because hardened steel springs back by a different amount at each point. Three rollers give the same curve along the whole strip, and the gauge shows when it is right. Heating the steel would take away its spring.
+
+\begin{figure}[t]
+\centering
+\panel{.32}{step_tool}{\textbf{a}~~Bending tool with three bearings}\hfill
+\panel{.32}{step_cut}{\textbf{b}~~Gauge with a strip, cut to length}\hfill
+\panel{.32}{step_wires}{\textbf{c}~~Wires on the inside of the strips}\\[8pt]
+\panel{.32}{step_mesh}{\textbf{d}~~Strips and wires in the edges of the mesh}\hfill
+\panel{.32}{step_shoulder_R}{\textbf{e}~~Shoulder on the ends of the steel}\hfill
+\panel{.32}{step_lid}{\textbf{f}~~Lid with two ears that lock the steel}
+\caption{Building the headband. New parts of each step are orange.}
+\label{fig:band}
+\end{figure}
+
+\subsection{Drivers and cushions}
+Put the baffle on the magnets of a cushion and drop one magnet of 5~$\times$~2~mm into each of its 14 holes. The cushion turns each magnet to its right side. Press them down with a flat stick until they end flush (Fig.~\ref{fig:cups}b). Then lay the driver on a closed ring of foam tape and fix it with the clamp ring and four screws (Fig.~\ref{fig:cups}c).
+
+\textit{Why pressed magnets.} Three small ribs in each hole hold the magnet, so no glue is needed. The hole is closed on the side of the cushion by 0.6~mm of plastic, so the cushion cannot pull the magnet out.
+
+\subsection{Hinges}
+Press the soft pads into both hinge halves. Screw the outer half, the one with a nose, into the shell with two hex spacers (Fig.~\ref{fig:cups}d). Push the arm through the slot from inside, lay the inner half on the ball and tighten its two screws in turns until the cup stays where it is tilted (Fig.~\ref{fig:cups}e).
+
+\textit{Why a nose and spacers.} At the end of its swing the arm meets this nose and not the thin edge of the shell. In an earlier version the edge took this load and used all of its strength. The spacers keep the outer half from tipping when the arm pushes on its nose.
+
+\subsection{Headband}
+Tape two wires to the inside of each strip, at its ends: red and black on one, white and blue on the other. Push the strips into the edges of the mesh, with their notches to the middle, and take the tape off. The steel can then come out later without the wires. Swing a shoulder onto the ends of the steel along the curve, pull the four wires through a braided sleeve, and close the shoulder with its lid. Two ears of the lid drop into the notches and lock the strips (Fig.~\ref{fig:band}c to f).
+
+\begin{figure}[t]
+\centering
+\panel{.32}{amplifier}{\textbf{a}~~Amplifier board with the resistors that limit the level}\hfill
+\panel{.32}{step_magnets}{\textbf{b}~~Magnets pressed into the baffle}\hfill
+\panel{.32}{step_driver}{\textbf{c}~~Driver under its clamp ring}\\[8pt]
+\panel{.32}{step_half_out}{\textbf{d}~~Outer hinge half on its spacers}\hfill
+\panel{.32}{step_half_in}{\textbf{e}~~Inner hinge half on the ball}\hfill
+\panel{.32}{step_ties}{\textbf{f}~~Two cable ties take every pull at the cable}
+\caption{Building the cups.}
+\label{fig:cups}
+\end{figure}
+
+\subsection{Right cup and left cup}
+The right cup takes the three buttons, the Bluetooth board, the AUX socket and the amplifier board. The left cup takes the battery gauge, the battery in its holder, the switch, the battery button and the charger (Fig.~\ref{fig:wired}). Four short screws go through the Bluetooth board, or through the battery holder, into the outer plate and clamp the shell in between. The buttons have to be wired before the board goes in, and the switch goes in after the battery holder. The CAD scripts checked this order: each part has a free path to its place.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.49\linewidth]{wiring_left}\hfill
+\includegraphics[width=.49\linewidth]{wiring_right}
+\caption{Left cup (left) and right cup (right) with all cables. The wire tables in the repository give the colour and the length of each wire.}
+\label{fig:wired}
+\end{figure}
+
+\subsection{Put it together}
+Lead the sleeve through the arm, slide the arm into the shoulder and turn in the stop screw. Leave a loop of 10~cm in the cup and tie the cable down on both sides of its post (Fig.~\ref{fig:cups}f). Only now crimp the four-pin plugs, because they do not fit through the arm. Play music with open cups while moving both arms and tilting both cups. If nothing crackles, stick the felt on the vent and the foam tape on the rim, plug in the drivers and close each cup with six countersunk screws, tightened crosswise. The cushions click on.
+
+\subsection{Make it fit}
+Set the hinge screws so that the cups lie flat on the head by themselves. Wear the headphones for ten minutes. If they press too much or slip, take out the steel and roll it again (Section~\ref{sec:operation}). Pull each cup with 2~kg and open the band twenty times until the cushions are 18~cm apart before the first long use.
+
+\section{Operation instructions}
+\label{sec:operation}
+\begin{figure}[t]
+\centering
+\panel{.32}{buttons_left}{\textbf{a}~~Left cup: power switch, battery button, USB-C}\hfill
+\panel{.32}{buttons_right}{\textbf{b}~~Right cup: three music buttons, AUX}\hfill
+\panel{.32}{worn}{\textbf{c}~~On a head of average size}
+\caption{Controls and wearing position.}
+\label{fig:use}
+\end{figure}
+\begin{steps}
+\item \textbf{Charge} with a USB-C cable at the left cup. Press the button beside the switch to see the battery level: four bars are full. Do not wear the headphones while they charge.
+\item \textbf{Switch on} with the power switch at the left cup and connect a phone or computer by Bluetooth, or use the AUX socket at the right cup. For measurements, plug C and plug E lead straight to the drivers.
+\item \textbf{Start at the lowest volume.} The middle button at the right cup starts and stops the music. The back button goes back, and quieter when held. The front button goes on, and louder when held.
+\item \textbf{Put them on.} Pull the cups apart, at most to 19~cm between the cushions, and slide the arms until the mesh touches the head and the cushions close around the ears.
+\item \textbf{Change the clamping force} by changing the steel. Open the lids of both shoulders, because their ears hold the strips at both ends. Slide one shoulder off and pull the strips out of the mesh. The wires stay inside. Put in a set with another radius, or roll the strips again. One mark on the knob of the tool changes the force by about a tenth. Both strips need the same curve, and each radius needs its own printed gauge. The radius is one number in \file{cad/params.py}. Measure the force as in test B1 (Table~\ref{tab:plan}).
+\item \textbf{Clean} the cushions with a damp cloth. They pull off without a tool.
+\end{steps}
+\textbf{Hazards.} The loudest possible level, about \val{level.with}~dB, still harms hearing. Before others listen, measure the level at the ear and set a limit in the source. Never charge the headphones unattended, and stop using a cell that is swollen or was squeezed in a fall. Do not leave the headphones in a hot car. The magnets are dangerous when swallowed. After a hard fall, check the arms, the hinge halves and the shell around the arm for cracks.
+
+\section{Validation and characterization}
+\label{sec:validation}
+\subsection{Status and strategy}
+No pair has been built yet. This section therefore has two parts that must not be mixed up. The first part, Sections~\ref{sec:methods} and \ref{sec:results}, holds calculated results and the checks of the calculation. The second part, Section~\ref{sec:plan}, is the plan for the measurements. Its predictions and limits were written down before anything was measured, and its column for measured values is empty. The strategy follows the usual order for test plans: ask one question per test, fix the setup, the number of repeats and the limit in advance, vary one thing at a time, report every reading, and state the uncertainty \cite{moffat1988,falco2018}.
+
+\subsection{Methods}
+\label{sec:methods}
+\head{Geometry} All models use the final shape of the CAD source, version \cmd{\val{model}}. Every result file stores this version, and a script refuses results that belong to older parts.
+
+\head{Fit and clamping force} The headband is modelled as a chain in the plane of the head, called the band model here: two elastic steel strips with the initial radius of the bent strip, stiff shoulders, and arms on a circle. The equations for large bending are integrated along the strip, and the force at the ears and the length of the arms are found by a root search, so that the cushions touch the ears and the mesh touches the top of the head. Three heads were used: \val{head.small}, \val{head.average} and \val{head.large}~mm (width at the ears $\times$ height from the ear to the top). They are design assumptions and not percentiles of a population. The bending tool is modelled as a strip between three rollers, elastic up to the yield strength and perfectly plastic beyond it.
+
+\head{Finite elements} Each part is exported as a closed surface and filled with tetrahedra by fTetWild \cite{hu2020}. The displacement is quadratic in each element, and the equations are solved with NGSolve \cite{ngsolve,schoberl1997}. The size of the elements is between 1.1 and 5~mm, depending on the test. After each meshing, 1500 points inside every part are tested. If more than 1\pc{} of them lie outside the mesh, the part is meshed again with finer settings, or the test stops. This check was added after a mesh had silently lost a patch of a shell and had given a wrong result.
+
+\head{Material model} Printed plastic is linear elastic and transversely isotropic: it has one stiffness along the layers and another one across them, and every part knows the direction in which it was printed. Table~\ref{tab:mat} lists the values. Two assumptions need attention. First, the stiffness of PET-CF is the bending stiffness of the data sheet (5320 and 2210~MPa, rounded). The tensile stiffness is about a tenth lower along the layers (4730~MPa). Tests with a given force hardly depend on this choice, and tests with a given movement come out slightly too severe. Second, the parts are modelled as solid. The prints have four walls and 40\pc{} infill, so only walls up to about 3.3~mm are really solid, and the arms, which are printed full.
+
+\begin{table}[t]
+\tablefont
+\caption{Material data. \textit{Along} and \textit{across} refer to the print layers. Plastics: data sheets of the filament makers \cite{petcf,asa,tpu}, bars printed solid and annealed. Steel: the softest strip that is still sold as spring steel (assumption). The strength in one knock follows from Eq.~(\ref{eq:knock}). For TPU and steel it is an estimate.}
+\label{tab:mat}
+\begin{tabularx}{\linewidth}{|L{.6}|C{1.9cm}|C{1.5cm}|C{1.9cm}|C{2.1cm}|C{1.7cm}|L{1.4}|}
+\hline
+\textbf{Material} & \textbf{Stiffness along / across, MPa} & \textbf{Poisson's ratio} & \textbf{Strength along / across, MPa} & \textbf{Strength in one knock, MPa} & \textbf{Density, g/cm\textsuperscript{3}} & \textbf{Parts} \\ \hline
+PET-CF & 5300 / 2200 & 0.38 & 74 / 35 & 125 / 41 & 1.29 & arms, shoulders, hinges, holders \\ \hline
+ASA & 2450 / 2120 & 0.38 & 37 / 31 & 75 / 45 & 1.07 & shells, outer plates, baffles \\ \hline
+TPU 95A & 35 / 35 & 0.47 & 30 / 15 & 60 / 30 & 1.21 & pads, rings \\ \hline
+Spring steel & 193\,000 & 0.30 & 1000 & 1300 & 7.9 & strips \\ \hline
+\end{tabularx}
+\end{table}
+
+\head{How a result is judged} For every point of a part, the stress is turned into the axes of the print. The share of strength used is
+\begin{equation}
+u=\max\left(\frac{\sigma_a}{S_a},\ \sqrt{\left(\frac{\langle\sigma_n\rangle}{S_n}\right)^{2}+\left(\frac{\tau}{0.7\,S_n}\right)^{2}}\right),
+\label{eq:use}
+\end{equation}
+where $\sigma_a$ is the largest tension in the plane of the layers (compression counts 1/1.3), $\langle\sigma_n\rangle$ the tension across the layers, $\tau$ the shear between layers, and $S_a$ and $S_n$ the strengths along and across the layers. No maker publishes the shear strength between layers. The factor 0.7 is an estimate on the low side. The reported value is the one that 0.5~mm\textsuperscript{3} of the part goes beyond, so a single sharp corner does not decide. At 100\pc{} the part reaches the strength of the printed bar.
+
+\head{Slow loads} Sixteen everyday and rough loads were calculated (Table~\ref{tab:strength}). In the nine tests of the headband, the arm and the hinge, the load grows in small steps with Newton's method. Large movements, as in the headband, use the full Green--Lagrange strain. Parts that slide on each other are in contact without friction (penalty of 5000~N/mm\textsuperscript{3}, and 1000 at the end of the hinge's swing). In the other seven tests, on the cups and at the ears of the lid, nothing moves far, so one linear step is enough. The outer plate can lift off the ledge of its shell there. The scripts in \file{fea} hold the exact faces that are held and loaded.
+
+\head{Falls} A fall lasts only milliseconds, and the plastic can take more stress in one short knock than in a slow test. The model stays linear, so the limit was raised to the stress at which it stores the same energy as the printed bar at break,
+\begin{equation}
+S_\mathrm{knock}=\sqrt{E\,S\,\varepsilon_\mathrm{break}},
+\label{eq:knock}
+\end{equation}
+and then lowered by 5 to 18\pc{}. This is an estimate and one of the first things that the drop tests have to check. Two models were used:
+\begin{itemize}
+\item \textit{A single cup} falls 1.2~m onto a wooden floor (40~N/mm per mm\textsuperscript{2} of contact) with its driver, battery, screws and buttons inside. The motion is integrated with Newmark's method \cite{newmark1959} ($\beta=0.3025$, $\gamma=0.6$, steps of 0.02~ms) and up to 500 points that can touch the floor. Values closer than 1.5~mm to the edge of a joint are left out, because the model glues parts there that are screwed in reality. The load grows with the speed at the floor, so damage starts at the height $h=1.2~\mathrm{m}/u^{2}$.
+\item \textit{The whole pair} is a chain of beams with two heavy, rigid cups on friction hinges. The steel can bend for good. This model judges the headband, the arms and the hinges, but not the shells of the cups. How the hinge behaves at the end of its swing comes from a separate finite element test. The explicit time integration was repeated for many heights until the hinge or the steel reached its limit.
+\end{itemize}
+
+\head{Fits} \val{tol.n} fits and clearances were calculated as chains of sizes, once in the worst combination and once for \val{tol.draws} random builds. A tuned printer was assumed to hold sizes within 0.1~mm, to make holes 0.1~mm too small, and to print faces flat within 0.15~mm per 100~mm. A rough printer was assumed to be twice as far off in size and flatness.
+
+\head{Bass, level and playing time} The cup is a lumped model of driver, air volumes, leak and vent, valid below about 1~kHz. The data of the driver (resonance 80~Hz, moving mass 0.35~g, area 12.6~cm\textsuperscript{2}, quality factor 2.0) are assumed and not measured. The model can therefore only compare changes. The loudest level follows from the full output of the converter (2.1~V), the divider, the gain of 6~dB and the sensitivity in the listing of the driver (106~dB at 1~mW). The playing time uses the capacity of the battery and an efficiency of 85\pc{}.
+
+\todo{Software and assistance: the publisher asks that AI tools used in the design, the code or the analysis are described here, with name, version, purpose and how their output was checked. To be written by the author.}
+
+\subsection{Results}
+\label{sec:results}
+\head{Checks of the finite element code} Six cases with known answers were calculated with the same code (Table~\ref{tab:bench}). The largest difference is \val{bench.max}\pc{}, for the time that a falling bar stays on the floor. The clamping force is a second, independent check: the finite element model of the headband gives \val{fea.force}~N on an average head, the chain model \val{fit.average.force_N}~N.
+
+\begin{table}[t]
+\centering\tablefont
+\caption{The finite element code against cases with a known answer.}
+\label{tab:bench}
+\begin{tabular}{|l|l|r|r|r|}
+\hline
+\textbf{Case} & \textbf{Quantity} & \textbf{Calculated} & \textbf{Known} & \textbf{Difference, \%} \\ \hline
+\rows{tab_bench}
+\end{tabular}
+\end{table}
+
+\head{Size of the elements} All 20 finite element tests were repeated with elements \val{mesh.factor} times as long, so each one has almost three times the volume. The sideways push found no balance with elements that long, so it was repeated with 1.2 times. The strength used changed by \val{mesh.median}\pc{} in the middle of all tests (last column of Table~\ref{tab:strength}). A change of more than 15\pc{} was taken as the sign that a test needs a closer look. One test passed this mark: the cup that is tilted too far, with \val{larger.hinge_stop} instead of \val{use.hinge_stop}\pc. With elements 0.6 times as long in the hinge and 0.7 times in the arm, it gives \val{finer.hinge_stop}\pc{} in the same part, at the mirror image of the same spot. The usual elements are therefore fine enough for this test, and only the larger ones are too coarse for such a small part. The next largest change is \val{mesh.second}\pc. The four falls of the whole pair were repeated with a finer chain of beams, with pieces of 2.6 instead of 4~mm. No value below the limit moved by more than two percentage points. Two sizes show how far the results move. They are too few for a full study of the convergence \cite{roache1994}.
+
+\head{Fit and force} The band presses with \val{fit.small.force_N}, \val{fit.average.force_N} and \val{fit.large.force_N}~N on the small, average and large head, and the steel reaches \val{fit.small.stress_MPa}, \val{fit.average.stress_MPa} and \val{fit.large.stress_MPa}~MPa, less than half of its yield strength (Fig.~\ref{fig:force}). Table~\ref{tab:budget} shows how much each uncertain quantity moves the force. The thickness of the strip matters most, because the force grows with its third power. Together they give about $\pm$\val{budget.total}\pc{}. This is the reason for the limit of 15\pc{} in the plan.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.82\linewidth]{chart_force}
+\caption{Calculated clamping force. \textbf{a}~On heads of different width, with strips bent to \val{cad.steel_radius}~mm. \textbf{b}~On an average head, for strips bent to different radii.}
+\label{fig:force}
+\end{figure}
+
+\begin{table}[t]
+\centering\tablefont
+\caption{What the clamping force on an average head depends on (calculated).}
+\label{tab:budget}
+\begin{tabular}{|l|l|r|}
+\hline
+\textbf{Quantity} & \textbf{Range} & \textbf{Change of the force, \%} \\ \hline
+\rows{tab_budget}
+\end{tabular}
+\end{table}
+
+\head{Strength under slow loads} Table~\ref{tab:strength} and Fig.~\ref{fig:strength} show the results, and Fig.~\ref{fig:tests} shows eight of the loads. All nine everyday loads stay below the strength of the parts. The highest value, \val{use.band_lock}\pc{}, belongs to the ears of a lid when a strip is pulled with 30~N. Of the seven rough loads, one reaches the limit: a cup that is pushed beyond the end of its swing with 9.8~N at its lower edge uses \val{use.hinge_stop}\pc{} of the strength of the outer hinge half. This is the weakest spot of the design. A cup can be pulled down with about \val{limit.pull}~N, or pushed sideways with about \val{limit.side}~N, before a part reaches its strength.
+
+\begin{figure}[t]
+\centering
+\panel{.24}{test_band_open}{Put on a wide head}\hfill
+\panel{.24}{test_band_twist}{Band twisted}\hfill
+\panel{.24}{test_arm_out}{Cup pushed sideways}\hfill
+\panel{.24}{test_arm_pull}{Cup pulled down}\\[6pt]
+\panel{.24}{test_hinge_stop}{Cup tilted too far}\hfill
+\panel{.24}{test_band_lock}{Pull at a strip}\hfill
+\panel{.24}{test_cup_usb}{Rough hands on the plug}\hfill
+\panel{.24}{test_cup_bag}{Heavy load on a cup}
+\caption{Eight of the slow loads. Grey parts carry little, dark red spots carry most. The movements are drawn larger than they are where they would not be visible.}
+\label{fig:tests}
+\end{figure}
+
+\begin{table}[tp]
+\tablefont
+\caption{Loads of the finite element tests, the part that is loaded most, and the share of its strength that it uses. The last two columns repeat the test with elements \val{mesh.factor} times as long, and 1.2 times for a cup pushed sideways or to the front.}
+\label{tab:strength}
+\begin{tabularx}{\linewidth}{|L{1.05}|L{1.35}|L{.6}|>{\raggedleft\arraybackslash}p{1.45cm}|>{\raggedleft\arraybackslash}p{1.6cm}|>{\raggedleft\arraybackslash}p{1.35cm}|}
+\hline
+\textbf{Test} & \textbf{Load} & \textbf{Part} & \textbf{Strength used, \%} & \textbf{With larger elements, \%} & \textbf{Change, \%} \\ \hline
+\rows{tab_strength}
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=.8\linewidth]{chart_strength}
+\caption{Strength used under the everyday and rough loads of Table~\ref{tab:strength}.}
+\label{fig:strength}
+\end{figure}
+
+\head{Falls} \label{sec:falls}%
+Falls are the weak side of the design (Table~\ref{tab:landing}, Fig.~\ref{fig:falls}). When the whole pair falls 1.2~m, the hinge goes past its limit in three of four directions. A hinge half can crack from \val{height.top.hinge}~cm when the pair lands on the headband, from \val{height.tilt.hinge}~cm when it lands there at a slant, and from \val{height.side.hinge}~cm when it lands flat on one cup. In the first two cases the steel strips already stay bent from \val{height.top.steel}~cm and from \val{height.tilt.steel}~cm or less. The arms hold in all four falls. When the pair lands upright, headband and hinges hold as well, but the cups hit the floor with their lower edges. There the test with a single cup counts, and in it the shell can crack from \val{height.bottom}~cm. A single cup that falls 1.2~m is damaged in all four directions, from heights between \val{height.bottom} and \val{height.face}~cm. The hinge halves are therefore treated as spare parts. They are small prints behind the cushion and the baffle, and two more of each kind are printed from the start.
+
+\begin{figure}[tp]
+\centering
+\panel{.24}{test_landing_top}{Pair, on the headband}\hfill
+\panel{.24}{test_landing_tilt}{Pair, at a slant}\hfill
+\panel{.24}{test_landing_side}{Pair, flat on one cup}\hfill
+\panel{.24}{test_landing_upright}{Pair, upright}\\[6pt]
+\panel{.24}{test_drop_face}{Cup, on its outer plate}\hfill
+\panel{.24}{test_drop_front}{Cup, on its front}\hfill
+\panel{.24}{test_drop_top}{Cup, on the hinge corner}\hfill
+\panel{.24}{test_drop_bottom}{Cup, on its buttons}\\[8pt]
+\includegraphics[width=.8\linewidth]{chart_falls}
+\caption{The eight falls, and the height at which the first part reaches its limit.}
+\label{fig:falls}
+\end{figure}
+
+\begin{table}[tb]
+\tablefont
+\caption{Falls of the whole pair. Strength used in a fall from 1.2~m, and the height from which the hinge breaks or the steel stays bent. The shells of the cups are not part of this model.}
+\label{tab:landing}
+\begin{tabularx}{\linewidth}{|L{1.5}|L{.9}|L{.7}|L{.9}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\hline
+\textbf{How it lands} & \textbf{Hinge} & \textbf{Arm} & \textbf{Steel strips} & \textbf{Hinge breaks from, cm} & \textbf{Steel stays bent from, cm} \\ \hline
+\rows{tab_landing}
+\end{tabularx}
+\end{table}
+
+\head{What the tests changed} Nine earlier versions of a detail did not pass their test, and \file{STRENGTH.md} lists them all. The most important changes are arms of 9.6 instead of 8~mm, a thicker outer plate, a solid block under the hinge instead of two free posts, a slope in the corner behind it, the nose and the spacers of the hinge, and steel instead of printed springs.
+
+\head{Fits} With a tuned printer, no fit misses its limits in more than \val{tol.bad}\pc{} of the builds (Fig.~\ref{fig:tol}). That fit is the ear of the lid in the notch of the steel, which can be filed. With a rough printer, the foam tape under the baffle does not seal in \val{tol.rough_seal}\pc{} of the builds, and the screws of the outer plate go in crooked in \val{tol.rough_screw}\pc{}. The first of these costs bass, so the printer has to be tuned before the cups are printed.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.8\linewidth]{chart_tolerance}
+\caption{Room that is left in 16 of the fits with a tuned printer, from \val{tol.draws} random builds.}
+\label{fig:tol}
+\end{figure}
+
+\head{Bass} In the model, the seal of the cushion matters more than anything else (Fig.~\ref{fig:bass}). A leak of 4~mm width, as under the arm of a pair of glasses, takes away \val{bass.leak.30.abs}~dB at 30~Hz. An open vent adds bass below 150~Hz and tears a hole near 180~Hz, which felt closes. Half the air volume costs about 2~dB.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.62\linewidth]{chart_bass}
+\caption{Calculated bass for changes of the cup, against the level at 500~Hz with a good seal. The data of the driver are assumed.}
+\label{fig:bass}
+\end{figure}
+
+\head{Level and playing time} The loudest tone is \val{level.with}~dB (\val{level.volt}~V at the driver). Without the divider the amplifier would clip at \val{level.without}~dB. The \val{level.wh}~Wh of the battery last \val{hours.80}, \val{hours.120} or \val{hours.160} hours for a current of 80, 120 or 160~mA. The real current is not known yet.
+
+\FloatBarrier
+\subsection{Planned measurements}
+\label{sec:plan}
+Table~\ref{tab:plan} lists the tests for the first pairs. The predictions come from Section~\ref{sec:results}, and the limits were set before any measurement. A script fills the last column from \file{paper/measurements.csv}, which holds one line for each single reading. Readings are left out only if the setup was visibly wrong, and the file then says why.
+
+\head{Setup for the clamping force} Two flat wooden blocks stand in for the head, one of them on a scale or a load cell. The distance of their outer faces is set to 128, 145 and 160~mm with a caliper ($\pm$0.5~mm, about \val{budget.block}~N). The cups sit on the blocks at the height of the ears. A third block carries the mesh 118, 130 or 145~mm above this height, so that the arms are out as far as on a head of this size. The headphones are taken off completely between two readings. A reading is taken after 30~s, because the foam of the cushions needs time to settle.
+
+\head{Setup for falls} The pair hangs on a thread in the direction of the test, and the thread is burnt, so that it falls without turning. The floor is a wooden board on concrete. After each fall all parts are taken apart, checked with a lens and measured. A new crack, or more than 0.2~mm of lasting change, counts as damage. The height rises in steps, and the height of the first damage is the result.
+
+\head{Setup for sound} The printed test plate stands in for the side of a head and holds a measurement microphone. Room EQ Wizard \cite{rew} records sweeps from 20~Hz to 20~kHz. The plate is good for bass and for comparing two versions, and not for judging treble. The headphones are taken off and put on again between two sweeps.
+
+\head{Uncertainty and number of repeats} The uncertainty of a mean is reported as a 95\pc{} interval from the scatter of the repeats and the resolution of the instrument \cite{moffat1988}. Ten readings give an interval of $\pm$0.72 standard deviations. Tests that can only pass or fail say little when they are few: if three pairs pass, the chance of passing is above 37\pc{} with 95\pc{} confidence, and 29 passes in a row would be needed to show 90\pc{} \cite{falco2018}. The strength tests are therefore checks of the predictions and no proof of reliability. Two methods for the same quantity, such as the band model and the scale, are compared by their differences and not by their correlation \cite{bland1986}.
+
+\begingroup\tablefont
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{.7cm}|L{1.35}|L{.85}|L{.75}|L{1}|L{1.05}|>{\raggedright\arraybackslash}p{1.7cm}|}
+\caption{Planned tests. Prediction and limit were fixed before the first measurement.}\label{tab:plan}\\
+\hline
+\textbf{No.} & \textbf{What is measured} & \textbf{With what} & \textbf{Repeats} & \textbf{Predicted} & \textbf{Limit} & \textbf{Measured} \\ \hline
+\endfirsthead
+\hline
+\textbf{No.} & \textbf{What is measured} & \textbf{With what} & \textbf{Repeats} & \textbf{Predicted} & \textbf{Limit} & \textbf{Measured} \\ \hline
+\endhead
+\rows{tab_plan}
+\end{xltabular}
+\endgroup
+
+\subsection{Planned scientific use: does more force make headphones repeatable?}
+\label{sec:use}
+The question behind this first experiment comes from the studies in Section~1: placements differ, but it is open how much of this can be avoided by a higher clamping force. ROOK can answer it because the force can change alone.
+\begin{itemize}
+\item \textit{Hypothesis.} A higher clamping force lowers the spread of the level at 30 to 100~Hz between placements.
+\item \textit{Variable.} Three sets of strips, bent to 68, 72 and 76~mm with a gauge for each radius (predicted \val{fit.bend.68}, \val{fit.bend.72} and \val{fit.bend.76}~N). The force of each set is measured as in test B1 and used instead of the prediction.
+\item \textit{Procedure.} \val{n.ratio2} placements for each set on an artificial head with a soft ear, in random order, with a sweep after each one. The same cups, drivers and cushions are used throughout.
+\item \textit{Analysis.} The standard deviations of the softest and the hardest set are compared with a one-sided F test at 5\pc{}. With \val{n.ratio2} placements per set, a ratio of 2 is found with a chance of 80\pc{}. A ratio of 1.5 would need \val{n.ratio15}.
+\item \textit{Result.} \todo{not measured yet. The journal expects this demonstration on the real hardware.}
+\end{itemize}
+
+\subsection{Capabilities and limitations}
+All values are calculated.
+\begin{itemize}
+\item Fits heads from \val{head.min_w} to \val{head.max_w}~mm width at the ears and \val{head.min_h} to \val{head.max_h}~mm from the ear to the top.
+\item Clamping force \val{fit.small.force_N} to \val{fit.large.force_N}~N on these heads, and \val{fit.bend.76} to \val{fit.bend.68}~N on an average head for strips bent to 76 to 68~mm.
+\item Loudest level \val{level.with}~dB, playing time \val{hours.160} to \val{hours.80}~hours.
+\item Holds 30~kg on one cup (\val{use.cup_bag}\pc{} of its strength) and a pull of 80~N at a cup (\val{use.arm_pull}\pc{}).
+\item \textbf{Not built yet.} Fit, force, strength, sound and playing time still have to be measured.
+\item \textbf{Not safe in falls.} A hinge can break when the pair falls 10 to 30~cm onto its headband or one cup, and the shell of a cup when it falls about 30~cm onto its lower edge.
+\item \textbf{Heavy.} \val{cad.total}~g, which can influence comfort in long experiments.
+\item \textbf{Data from others.} The strength comes from solid, annealed bars of the filament makers. Real prints with infill, damp filament or a cold nozzle can be much weaker. Ageing, creep and repeated loads are not part of the models.
+\item \textbf{Sound unknown.} The driver is a bought part without a full data sheet. No statement about its frequency response is possible before it is measured.
+\item \textbf{Wireless delay.} The Bluetooth link adds a delay that was not determined. Use the driver plugs when timing matters.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\vskip 0.4cm
+\noindent
+\textbf{Ethics statements}\\
+This work did not involve human subjects or animals. The heads in the models are design assumptions. \todo{Listening tests or measurements on other people need informed consent, and the approval that the author's institution asks for.}
+
+\textbf{CRediT author statement}\\
+\textbf{Haroon Khalid}: \todo{roles to be confirmed by the author, for example Conceptualization, Methodology, Investigation, Writing}
+
+\textbf{Declaration of Competing Interest}\\
+\todo{to be confirmed by the author}
+
+\textbf{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}\\
+\todo{Required by the publisher. The author has to name each tool, what it was used for, and how its output was checked and edited.}
+
+\textbf{Acknowledgements}\\
+\todo{to be completed by the author. If there was no grant, the journal asks for this sentence: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.}
+
+\renewcommand{\bibsection}{\textbf{References}\par}
+\bibliographystyle{elsarticle-num}
+{\small\bibliography{references}}
+\end{document}

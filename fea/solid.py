@@ -11,12 +11,14 @@ ng.SetNumThreads(8); ng.ngsglobals.msg_level = 0
 ROOT = pathlib.Path(__file__).resolve().parent.parent; OUT = ROOT/'cad/out/fea'; G = 9810.
 sys.path.append(str(ROOT/'render')); from shoot import model, put
 # From makers' data sheets for printed bars. E, S: stiffness and tensile strength along the layers, Ez, Sz: across them. The shear strength between layers is an estimate, 0.7 times the strength across them.
+# PET-CF: E and Ez are the stiffness in bending (5320 and 2210), because every arm and hinge here is bent. Pulled, a bar gives 4730 and 2160.
 # B, Bz: elastic stress at which a part cracks from one single knock. A plastic yields before it breaks, so this is sqrt(E * S * stretch at break), lowered a little because knocks are fast (stretch at break: PET-CF 4.5 / 2.4 %, ASA 9.2 / 4.6 %)
 PETCF = dict(E=5300., Ez=2200., nu=.38, S=74., Sz=35., B=125., Bz=41., rho=1.29e-9); ASA = dict(E=2450., Ez=2120., nu=.38, S=37., Sz=31., B=75., Bz=45., rho=1.07e-9)
 TPU = dict(E=35., Ez=35., nu=.47, S=30., Sz=15., B=60., Bz=30., rho=1.21e-9); STEEL = dict(E=2e5, Ez=2e5, nu=.3, S=600., Sz=600., B=1000., Bz=1000., rho=7.85e-9); FOAM = dict(E=.3, Ez=.3, nu=.2, S=9., Sz=9., B=9., Bz=9., rho=1e-10)
 # hard spring steel strip: starts to bend for good at 1000 to 1500 MPa, depending on what you get. The lowest is used here
 SPRING = dict(E=1.93e5, Ez=1.93e5, nu=.3, S=1000., Sz=1000., B=1300., Bz=1300., rho=7.9e-9)
 MATERIAL = dict(shell=ASA, face=ASA, baffle=ASA, arm=PETCF, steel=SPRING, shoulder=PETCF, cover=PETCF, socket=PETCF, cradle=PETCF, usb=PETCF, clamp=PETCF, pad=TPU, slide=TPU, mesh=TPU, oring=TPU, spacers=STEEL, screws=STEEL, tray=STEEL, lid=STEEL, set=STEEL, battery=ASA, driver=STEEL, charger=ASA, foam=FOAM, frame=ASA, switch=STEEL, button=STEEL, rod=STEEL)
+MESH = [float(q) for q in os.environ.get('MESH', '1').split(',')]; USUAL = MESH == [1.]        # MESH=1.42 makes all elements 1.42 times as long, to see how much a result depends on them (fea/mesh.py). MESH=1,.6,.6 has one factor for each body. Such results go to cad/out/fea/mesh_1.42
 LOAD = ['#d8dce1', '#f0c0a0', '#ea8a4e', '#cf4a14', '#6b1a04']               # colours of the pictures: no load to the limit
 def room(gb=float(os.environ.get('ROOM', 5)), most=900):
     "waits until the computer has this much free memory, so that several experiments at once do not choke it"
@@ -55,7 +57,7 @@ def gaps(P, v, T, eps, n=1500):
     return out
 def tets(names, edge, eps=.08, P=None):
     "tetrahedra that fill the pieces. Pieces that touch or overlap stick together. The later piece in the list wins where two overlap"
-    P = P or pieces(); P = [P[n] if isinstance(n, str) else n for n in names]; key = hashlib.md5(b''.join(np.round(v, 3).tobytes()+f.tobytes() for v, f, *_ in P)+f'{edge} {eps}'.encode()).hexdigest()[:12]; f = OUT/f'mesh_{key}.npz'
+    edge = round(edge, 6); P = P or pieces(); P = [P[n] if isinstance(n, str) else n for n in names]; key = hashlib.md5(b''.join(np.round(v, 3).tobytes()+f.tobytes() for v, f, *_ in P)+f'{edge} {eps}'.encode()).hexdigest()[:12]; f = OUT/f'mesh_{key}.npz'
     if not f.exists():
         import pytetwild, pyvista as pv; t = time.time(); title = '+'.join(n if isinstance(n, str) else 'body' for n in names)
         V = np.vstack([p[0] for p in P]).astype(float); k = np.cumsum([0]+[len(p[0]) for p in P]); F = np.vstack([p[1]+o for p, o in zip(P, k)]).astype(np.int32)
@@ -80,7 +82,7 @@ class Model:
     def __init__(self, bodies, faces={}, edge=3., order=2, mats={}, eps=.08):
         P = pieces(); V, T, W = [], [], []; self.names = []; off = 0
         for b in bodies:
-            v, t, own = tets(b, *(q if np.isscalar(q) else q[len(V)] for q in (edge, eps)), P=P); V.append(v); T.append(t+off); W.append(own+len(self.names)); off += len(v); self.names += [n if isinstance(n, str) else n[3] if n[3] not in self.names and n[3] != 'body' else f'{n[3]}{len(self.names)+i}' for i, n in enumerate(b)]
+            e, thin = (q if np.isscalar(q) else q[len(V)] for q in (edge, eps)); v, t, own = tets(b, e*MESH[min(len(V), len(MESH)-1)], thin, P=P); V.append(v); T.append(t+off); W.append(own+len(self.names)); off += len(v); self.names += [n if isinstance(n, str) else n[3] if n[3] not in self.names and n[3] != 'body' else f'{n[3]}{len(self.names)+i}' for i, n in enumerate(b)]
         body = np.concatenate([np.full(len(t), i) for i, t in enumerate(T)]); self.V, self.T, self.own = np.vstack(V), np.vstack(T), np.concatenate(W); flat = [p for b in bodies for p in b]
         self.mat = [mats.get(i, mats.get(n)) or MATERIAL[n.split('_')[0]] for i, n in enumerate(self.names)]; self.axis = [(P[p] if isinstance(p, str) else p)[2] for p in flat]; self.C, self.Q = zip(*(stiffness(m, a) for m, a in zip(self.mat, self.axis)))
         F = np.vstack([self.T[:, k] for k in ((1, 2, 3), (0, 3, 2), (0, 1, 3), (0, 2, 1))]); opp = np.concatenate([self.T[:, k] for k in range(4)]); el = np.tile(np.arange(len(self.T)), 4); _, i, n = np.unique(np.sort(F, 1), axis=0, return_index=True, return_counts=True); i = i[n == 1]; F, opp, el = F[i], opp[i], el[i]
@@ -191,8 +193,8 @@ class Result:
     def picture(self, file, **k): return draw(self.look(**k), file)
     def save(self, key, title, text, picture=True, **k):
         "writes fea/results/<key>.json, cad/out/fea/<key>.png and, for the films of fea/film.py, cad/out/fea/<key>.pkl"
-        (ROOT/'fea/results').mkdir(exist_ok=True); put(ROOT/f'fea/results/{key}.json', json.dumps(dict(title=title, text=text, peak=round(self.peak, 3), scale=k.get('scale', 1), model=model(), parts=self.parts), indent=1).encode())
-        if picture: q = self.look(**k); put(OUT/f'{key}.pkl', pickle.dumps(q)); return draw(q, OUT/f'{key}.png')
+        to = ROOT/'fea/results' if USUAL else OUT/('mesh_'+'_'.join(f'{q:g}' for q in MESH)); to.mkdir(exist_ok=True); put(to/f'{key}.json', json.dumps(dict(title=title, text=text, peak=round(self.peak, 3), scale=k.get('scale', 1), model=model(), parts=self.parts), indent=1).encode())
+        if picture and USUAL: q = self.look(**k); put(OUT/f'{key}.pkl', pickle.dumps(q)); return draw(q, OUT/f'{key}.png')
 def draw(q, file, t=1., still=False):
     "coloured picture of a result: light grey = no load, dark orange = at its limit. t: share of the load. still: the picture shows the same section for every t. q['veil']: pieces to look through, q['box']: two corners of what the picture shows"
     import pyvista as pv; from matplotlib.colors import LinearSegmentedColormap

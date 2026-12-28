@@ -142,7 +142,7 @@
 <td class="bar" style="--share:200%"><span></span></td>
 </tr>
 <tr>
-<th scope="row">The pair lands on both cups</th>
+<th scope="row">The pair lands on both cups, band only</th>
 <td>66 %</td>
 <td class="bar" style="--share:66%"><span></span></td>
 </tr>
@@ -240,7 +240,7 @@
 <p><strong>Changed after it.</strong> We tried hinge halves that are printed on their side, so that their layers run the other way. They gave way at the same angle, so they stay flat.</p>
 <p><code>python fea/landing.py side</code></p>
 </div><figure><video controls muted loop playsinline preload="none" poster="img/test_landing_side.webp" width="1200" height="880" aria-label="The pair lands flat on one cup"><source src="video/test_landing_side.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="the-pair-lands-on-both-cups">The pair lands on both cups</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The pair falls the way you would put it down.</p>
-<p><strong>Result.</strong> The steel uses 66 % of its strength and the arm 17 %. Nothing breaks and nothing stays bent.</p>
+<p><strong>Result.</strong> The steel uses 66 % of its strength and the arm 17 %. The headband and the hinges hold, and nothing stays bent. But both cups hit the floor with their lower edges, and this test does not look at their shells. <a href="#one-cup-lands-on-its-buttons">The test with a single cup</a> does: a shell can crack there from a height of about 30 cm.</p>
 <p><code>python fea/landing.py upright</code></p>
 </div><figure><video controls muted loop playsinline preload="none" poster="img/test_landing_upright.webp" width="1200" height="880" aria-label="The pair lands on both cups"><source src="video/test_landing_upright.mp4" type="video/mp4" /></video></figure></div></section><section><h3 id="one-cup-lands-on-its-outer-plate">One cup lands on its outer plate</h3><div class="beside"><div class="words"><p><strong>Load.</strong> The left cup, the heavier one, falls on a wooden floor with its battery, speaker and buttons inside.</p>
 <p><strong>Result.</strong> The outer plate uses 117 % of its strength and the shell 98 %. That starts at a height of about 85 cm.</p>
@@ -258,7 +258,7 @@
 <p><strong>Changed after it.</strong> The arm pulls at the corner behind the hinge in this fall. This corner was sharp and would have cracked. It has a slope now.</p>
 <p><code>python fea/drop.py bottom</code></p>
 </div><figure><video controls muted loop playsinline preload="none" poster="img/test_drop_bottom.webp" width="1200" height="880" aria-label="One cup lands on its buttons"><source src="video/test_drop_bottom.mp4" type="video/mp4" /></video></figure></div></section><h2 id="what-a-fall-really-does">What a fall really does</h2>
-<p><strong>The hinges give way first.</strong> The cups are heavy, and each one hangs on a ball. When the band stops on the floor, the cups swing on and hit the end of their hinges. A hinge half can crack from a height of about 25 cm when the pair lands on its headband, 20 cm when it lands flat on one cup, and 10 cm when it lands at a slant. When it lands upright on both cups, nothing breaks, not even from 1.2 m.</p>
+<p><strong>The hinges give way first.</strong> The cups are heavy, and each one hangs on a ball. When the band stops on the floor, the cups swing on and hit the end of their hinges. A hinge half can crack from a height of about 25 cm when the pair lands on its headband, 20 cm when it lands flat on one cup, and 10 cm when it lands at a slant. When it lands upright, the headband and the hinges hold. Then the cups hit the floor with their lower edges, and that is where a cup is weakest.</p>
 <p>The arms hold in all four falls. A hinge half is a small print behind the cushion and quick to change, so make two spare ones of each kind while the printer is set up. A stronger hinge is the next thing to work on.</p>
 <p><strong>The steel may stay bent.</strong> It takes most of the hit when the band lands first. Take the strips out and roll them again.</p>
 <p><strong>A single cup</strong> goes past its limit too when it falls 1.2 m. It is weakest when it lands on its buttons or on the upper corner beside the hinge. There the shell can crack from a height of about 30 to 35 cm, on the buttons first at the end of the charging slot. On its front a cup takes about 65 cm, on the outer plate about 85 cm. A cracked shell is no lost cup. Print a new one and move everything over with a hex key and a soldering iron.</p>
@@ -323,6 +323,7 @@
 </table></div>
 <h2 id="what-the-computer-cannot-know">What the computer cannot know</h2>
 <ul>
+<li>The last few percent. The computer cuts every part into small blocks. All 20 tests ran a second time with larger blocks. Half of the numbers moved by less than 5 %, and all but one by at most 10 %. The cup that is tilted too far moved most, from 101 to 82 %. With smaller blocks it gave 96 %.</li>
 <li>How good your print is. Wet filament or a cold nozzle can halve the strength between the layers. Dry PET-CF for 8 hours before you print.</li>
 <li>What happens after years of use. Do not leave the pair in a hot car, and never pull the cushions further apart than 19 cm.</li>
 <li>The exact strength between the layers when they slide on each other. Nobody publishes it, so the tests use an estimate on the low side.</li>

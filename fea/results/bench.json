@@ -1,0 +1,74 @@
+[
+ {
+  "case": "bar bent by 5 N",
+  "what": "tip moves mm",
+  "ours": 3.3608,
+  "known": 3.3543
+ },
+ {
+  "case": "",
+  "what": "stress near x = 20 MPa",
+  "ours": 15.028,
+  "known": 15.024
+ },
+ {
+  "case": "pulled across its layers, 10 MPa",
+  "what": "gets longer mm",
+  "ours": 0.18173,
+  "known": 0.18182
+ },
+ {
+  "case": "",
+  "what": "strength used",
+  "ours": 0.294,
+  "known": 0.28571
+ },
+ {
+  "case": "strongly bent spring",
+  "what": "tip sinks mm",
+  "ours": 49.365,
+  "known": 49.35
+ },
+ {
+  "case": "",
+  "what": "tip comes closer mm",
+  "ours": 16.135,
+  "known": 16.06
+ },
+ {
+  "case": "block set down on another, 640 N",
+  "what": "pressure MPa",
+  "ours": 10.003,
+  "known": 10.0
+ },
+ {
+  "case": "",
+  "what": "closes the 0.1 mm gap: moves mm",
+  "ours": 0.11651,
+  "known": 0.11913
+ },
+ {
+  "case": "spring wedged in a stiff block",
+  "what": "foot moves mm",
+  "ours": 7.442,
+  "known": 7.1878
+ },
+ {
+  "case": "",
+  "what": "force at the wall N",
+  "ours": 1.0,
+  "known": 1.0
+ },
+ {
+  "case": "bar falls 1.2 m on its end",
+  "what": "force N",
+  "ours": 1266.4,
+  "known": 1268.7
+ },
+ {
+  "case": "",
+  "what": "touches the floor for ms",
+  "ours": 0.062,
+  "known": 0.0592
+ }
+]

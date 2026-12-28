@@ -30,7 +30,7 @@ Where a test led to a change, its entry says so.
 | The pair lands on its headband | past the limit |
 | The pair lands on its headband at a slant | past the limit |
 | The pair lands flat on one cup | past the limit |
-| The pair lands on both cups | 66 % |
+| The pair lands on both cups, band only | 66 % |
 | One cup lands on its outer plate | 117 % |
 | One cup lands on its front | 136 % |
 | One cup lands on its upper corner | 186 % |
@@ -261,7 +261,7 @@ In the films of the whole pair, the fall is about 80 times slower than for real.
 
 **Load.** The pair falls the way you would put it down.
 
-**Result.** The steel uses 66 % of its strength and the arm 17 %. Nothing breaks and nothing stays bent.
+**Result.** The steel uses 66 % of its strength and the arm 17 %. The headband and the hinges hold, and nothing stays bent. But both cups hit the floor with their lower edges, and this test does not look at their shells. [The test with a single cup](#one-cup-lands-on-its-buttons) does: a shell can crack there from a height of about 30 cm.
 
 `python fea/landing.py upright`
 
@@ -313,7 +313,7 @@ In the films of the whole pair, the fall is about 80 times slower than for real.
 
 ## What a fall really does
 
-**The hinges give way first.** The cups are heavy, and each one hangs on a ball. When the band stops on the floor, the cups swing on and hit the end of their hinges. A hinge half can crack from a height of about 25 cm when the pair lands on its headband, 20 cm when it lands flat on one cup, and 10 cm when it lands at a slant. When it lands upright on both cups, nothing breaks, not even from 1.2 m.
+**The hinges give way first.** The cups are heavy, and each one hangs on a ball. When the band stops on the floor, the cups swing on and hit the end of their hinges. A hinge half can crack from a height of about 25 cm when the pair lands on its headband, 20 cm when it lands flat on one cup, and 10 cm when it lands at a slant. When it lands upright, the headband and the hinges hold. Then the cups hit the floor with their lower edges, and that is where a cup is weakest.
 
 The arms hold in all four falls. A hinge half is a small print behind the cushion and quick to change, so make two spare ones of each kind while the printer is set up. A stronger hinge is the next thing to work on.
 
@@ -341,6 +341,7 @@ These designs did not survive their test. They are the reason why the parts look
 
 ## What the computer cannot know
 
+- The last few percent. The computer cuts every part into small blocks. All 20 tests ran a second time with larger blocks. Half of the numbers moved by less than 5 %, and all but one by at most 10 %. The cup that is tilted too far moved most, from 101 to 82 %. With smaller blocks it gave 96 %.
 - How good your print is. Wet filament or a cold nozzle can halve the strength between the layers. Dry PET-CF for 8 hours before you print.
 - What happens after years of use. Do not leave the pair in a hot car, and never pull the cushions further apart than 19 cm.
 - The exact strength between the layers when they slide on each other. Nobody publishes it, so the tests use an estimate on the low side.

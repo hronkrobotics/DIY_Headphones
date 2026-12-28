@@ -18,7 +18,7 @@ def slug(t): return re.sub(r'[^\w\- ]', '', re.sub('<[^>]+>', '', html.unescape(
 # ---- pieces of a page
 # the name as it stands on the outer plates: a band over the two O's makes them a pair of headphones. The same lines as in cad/shapes.py
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.6 -1.9 19 19"><g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="#363636" d="M12.2 3.1A4.9 3.1 0 0 1 22 3.1"/><g stroke="#cf4a14"><rect x="9" y="4.85" width="6.4" height="10" rx="3.2"/><rect x="18.8" y="4.85" width="6.4" height="10" rx="3.2"/></g></g></svg>'
-ICONS = {'guide': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5C6.5 2.4 4 2 1.5 2.3v10.4C4 12.4 6.5 12.9 8 14c1.5-1.1 4-1.6 6.5-1.3V2.3C12 2 9.5 2.4 8 3.5zM8 3.5V14"/></svg>',
+ICONS = {'paper': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h6.5L13 5v9.5H3zM9.5 1.5V5H13M5.5 8h5M5.5 11h5"/></svg>', 'guide': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5C6.5 2.4 4 2 1.5 2.3v10.4C4 12.4 6.5 12.9 8 14c1.5-1.1 4-1.6 6.5-1.3V2.3C12 2 9.5 2.4 8 3.5zM8 3.5V14"/></svg>',
          'parts': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5H14M5.5 8H14M5.5 12.5H14M2 3.5h.5M2 8h.5M2 12.5h.5"/></svg>', 'code': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12M9.3 2.5 6.7 13.5"/></svg>'}
 FORWARD = f'<script>if (location.hostname === "hronkrobotics.github.io") location.replace("{SITE}" + location.pathname.split("/").slice(2).join("/") + location.hash)</script>'      # the site moved: old links lead to the new address
 def head(title, about, file=''):
@@ -227,6 +227,7 @@ def write(f, t):
     raise OSError(f'cannot write {f}')
 def main():
     if '--pictures' in sys.argv: pictures()
+    (DOCS/'ROOK_paper.pdf').write_bytes((ROOT/'paper/ROOK_paper.pdf').read_bytes())
     write(DOCS/'img/favicon.svg', FAVICON); write(ROOT/'BUILD.md', steps_md()); (DOCS/'.nojekyll').touch(); write(DOCS/'index.html', tight(fill((HERE/'index.html').read_text(encoding='utf8'))))
     for f in PAGES: write(DOCS/f, tight(guide(f)))
     write(DOCS/'404.html', missing()); print('index.html', *PAGES, '404.html')

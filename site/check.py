@@ -5,7 +5,7 @@ browser    a real browser opens every page at three widths and does what a reade
 look       the pages against the screenshots in site/look. Only a person can accept a new look: --accept
 Every message says what is wrong, where, and what to do about it."""
 import subprocess, functools, hashlib, html.parser, http.server, io, json, pathlib, re, sys, threading
-ROOT = pathlib.Path(__file__).resolve().parent.parent; DOCS = ROOT/'docs'; sys.path[:0] = [str(ROOT/'render'), str(ROOT/'site')]
+ROOT = pathlib.Path(__file__).resolve().parent.parent; DOCS = ROOT/'docs'; PAPER = ROOT/'paper/ROOK_paper.pdf'; sys.path[:0] = [str(ROOT/'render'), str(ROOT/'site')]
 PAGES = ['index.html', 'build.html', 'parts.html', 'wiring.html', 'strength.html', 'fits.html', 'sound.html', '404.html']; WIDTHS = (390, 768, 1280)
 found = []
 def bad(where, what, fix): found.append(f'{where}: {what}\n    {fix}')
@@ -27,7 +27,7 @@ def stylesheet():
             if prop in NEVER: bad(at, prop, NEVER[prop])
             if 'gradient(' in v and '.bars' not in line: bad(at, 'a gradient', 'Use one plain colour, var(--white) or var(--pale).')
             if prop == 'font-size' and not re.fullmatch(r'var\(--size-\w+\)', v.strip()): bad(at, f'font-size {v}', f'Use one of {names("--size")}.')
-            if prop == 'border-radius' and v.strip() not in ('0', 'var(--round)', '100vw'): bad(at, f'border-radius {v}', 'Use var(--round) for pictures, 100vw for the three buttons, or 0.')
+            if prop == 'border-radius' and v.strip() not in ('0', 'var(--round)', '100vw'): bad(at, f'border-radius {v}', 'Use var(--round) for pictures, 100vw for the buttons, or 0.')
             if re.fullmatch(r'(padding|margin)(-\w+)?|(row-|column-)?gap', prop) and not SPACE.fullmatch(v): bad(at, f'{prop} {v}', 'Use a named distance: var(--near), var(--gap) or var(--far).')
             if prop.startswith('border') and re.search(r'\d+px', v): bad(at, f'{prop} {v}', 'Use var(--thin) or var(--thick).')
     for t in TOKENS:
@@ -90,7 +90,11 @@ def pages():
     else:
         never = re.compile('|'.join(f'(?:{q})' for q in SECRET.read_text(encoding='utf8').split('\n') if q.strip()), re.I); git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, encoding='utf8').stdout.split('\n')
         for u in sorted({*git('ls-files'), *git('ls-files', '-o', '--exclude-standard')}):
-            if pathlib.Path(u).suffix in ('.md', '.html', '.css', '.js', '.py', '.json', '.svg', '.txt', '.csv', '.jsonc', '.scad', '.sh', '.toml', '') and (ROOT/u).is_file() and (m := never.search((ROOT/u).read_text(encoding='utf8', errors='ignore'))): bad(u, f'the private word "{m[0]}"', 'Take it out before anybody sees it.')
+            if pathlib.Path(u).suffix in ('.md', '.html', '.css', '.js', '.py', '.json', '.svg', '.txt', '.csv', '.jsonc', '.scad', '.sh', '.toml', '.tex', '.bib', '') and (ROOT/u).is_file() and (m := never.search((ROOT/u).read_text(encoding='utf8', errors='ignore'))): bad(u, f'the private word "{m[0]}"', 'Take it out before anybody sees it.')
+        from pypdf import PdfReader
+        for i, q in enumerate(PdfReader(PAPER).pages, 1):
+            if m := never.search(q.extract_text()): bad(f'paper/{PAPER.name}, page {i}', f'the private word "{m[0]}"', 'Take it out before anybody sees it.')
+    if (DOCS/PAPER.name).read_bytes() != PAPER.read_bytes(): bad(f'docs/{PAPER.name}', 'is another version than the one in paper/', 'Run site/build.py.')
     text = js+CSS+(DOCS/'css/plain.css').read_text(encoding='utf8')+''.join(f.read_text(encoding='utf8') for f in [*ROOT.glob('*.md'), *DOCS.glob('*.html'), *(DOCS/'vendor').rglob('*.js')]); same = {}
     for f in sorted(q for q in DOCS.rglob('*') if q.is_file() and q.name != 'OFL.txt' and q.parent.name in ('img', 'video', 'drawings', 'models', 'fonts', 'js', 'css')):
         if not re.search(rf'(?<![\w-]){re.escape(f.name)}', text): bad(str(f.relative_to(ROOT)), 'no page uses it', 'Delete it.')
@@ -108,6 +112,7 @@ def pictures():
         how = next((v.format(f.stem[len(k):]) for k, v in HOW.items() if f.stem.startswith(k)), {'drawings': f'cad/drawings.py {f.stem}', 'models': 'cad/web.py', 'video': f'render/pictures.py film_{f.stem}'}.get(f.parent.name, f'render/pictures.py {f.stem}, render/table.py {f.stem} or site/build.py --pictures'))
         bad(str(f.relative_to(ROOT)), f'shows the parts as they were in state {made.get(f.name, "unknown")}, now they are in state {now}', f'Make it again: python {how}')
     for f in sorted((ROOT/'fea/results').glob('*.json')):
+        if f.name == 'bench.json': continue                                                # simple bars, not the parts
         if (r := json.loads(f.read_text(encoding='utf8'))) and r.get('model') != now: bad(f'fea/results/{f.name}', 'is a test of older parts', 'Run it again, fea/README.md has the command.')
 
 # ---- a real browser
@@ -176,7 +181,7 @@ def browser():
         pg = B.open('build.html', 1280); at = 'build.html'; line = pg.locator('.progress strong'); n = pg.locator('[data-step]').count(); pg.on('dialog', lambda d: d.accept())
         pg.locator('.tick input').nth(0).check(); expect(line.inner_text() == f'1 of {n} steps done.', at, f'a tick counts as "{line.inner_text()}"', 'See build.js.'); pg.reload(); pg.wait_for_timeout(300); expect(pg.locator('.tick input').nth(0).is_checked(), at, 'the ticks are gone after a reload', 'See keep() in build.js.')
         pg.locator('.progress a').click(); pg.wait_for_timeout(900); expect(pg.locator('[data-step]').nth(1).evaluate('e => Math.abs(e.getBoundingClientRect().top) < 200'), at, '"Go on with step 2" does not lead to step 2', 'See build.js.'); pg.locator('.progress button').click(); pg.wait_for_timeout(200); expect(line.inner_text() == f'0 of {n} steps done.', at, '"Start again" keeps the ticks', 'See build.js.'); close(pg)
-        pg = B.open('index.html', 1280); go = [a.get_attribute('href') for a in pg.locator('.buttons a').all() if not a.get_attribute('href').startswith('http')]; close(pg)
+        pg = B.open('index.html', 1280); go = [a.get_attribute('href') for a in pg.locator('.buttons a').all() if not re.match(r'http|.*\.pdf$', a.get_attribute('href'))]; close(pg)
         for u in go+[q for q in PAGES[1:-1]]:
             pg = B.open(u, 1280); t = pg.locator('h1').inner_text(); pg.locator('nav a').first.click(); pg.wait_for_timeout(200); expect(pg.locator('h1').inner_text().startswith('ROOK'), u, 'the link ROOK does not lead back to the front page', 'See nav() in site/build.py.'); close(pg)
         pg = B.b.new_context(java_script_enabled=False, viewport=dict(width=1280, height=900)).new_page(); pg.goto(B.base+'index.html'); hidden = [i for i, q in enumerate(pg.locator('.panel').all()) if not q.is_visible()]; expect(not hidden, 'index.html without scripts', f'{len(hidden)} panels stay hidden', 'See docs/css/plain.css.'); close(pg)

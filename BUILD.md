@@ -375,7 +375,7 @@ The steel hides in the two thick edges of the soft mesh, and the four wires lie 
 
 1. Cut four wires of 70 cm: red, black, white and blue.
 2. Lay red and black side by side on the **inside** of the curve of one strip, white and blue on the other strip.
-3. Leave the same length on both sides. Three short pieces of thin tape hold them.
+3. Leave the same length on both sides. Hold them with two short pieces of thin tape, one at each end of the steel.
 
 **Check:** The wires lie flat and do not cross.
 
@@ -388,6 +388,7 @@ The steel hides in the two thick edges of the soft mesh, and the four wires lie 
 1. The two thick edges of the mesh are hollow. The side that lay on the printer goes to the outside.
 2. Push a strip into one edge, with its wires on it and its **notches to the middle** of the mesh. It comes out on the other side.
 3. Do the same with the second strip: red and black go to the **back**.
+4. Take the tape off again. So the steel can come out later without the wires.
 
 **Check:** 15 mm of steel look out at each of the four ends.
 
@@ -727,7 +728,7 @@ Ten minutes now make them comfortable for years.
 
 1. Wear them for ten minutes without music.
 2. If they press too much, the strips need a slightly wider curve. If they slip when you bow your head, they need a tighter one.
-3. Take off one shoulder, pull out the steel and roll it again. One mark on the knob changes the pressure by about a tenth.
+3. Open both lids, slide one shoulder off and pull the steel out. The wires stay in the mesh. Roll both strips again and put everything back. One mark on the knob changes the pressure by about a tenth.
 
 **Check:** You forget that you wear them.
 

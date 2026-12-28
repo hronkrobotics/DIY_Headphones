@@ -58,7 +58,7 @@ def run(head):
     print(f'RESULT {head}: worn {a[0]:.2f} N {100*a[1]:.0f} %, putting on {b[0]:.2f} N {100*b[1]:.0f} % (expected {h["force"]} and {h["open"]} N; run ends at {rows[-1][4]} mm, {rows[-1][2]})', flush=True); return m, rows, a, b
 def stretch():
     "the average head, and on until the steel starts to bend for good"
-    m, rows, a, b = run('average'); put(ROOT/'fea/results/band_curve.json', json.dumps(dict(model=model(), normal=[[r[4], r[1], round(r[2], 3)] for r in rows])).encode())
+    m, rows, a, b = run('average'); USUAL and put(ROOT/'fea/results/band_curve.json', json.dumps(dict(model=model(), normal=[[r[4], r[1], round(r[2], 3)] for r in rows])).encode())
     shot(m, rows, 'average', a[0], 'band_worn', 'Headband on an average head', f'We spread the band as far as an average head does. Each cup presses with about {a[0]:.1f} N. The steel uses {100*a[1]:.0f} % of its strength.', a[1])
 def small(): run('small')
 def large():
