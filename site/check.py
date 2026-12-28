@@ -128,6 +128,11 @@ class Browser:
 def close(pg): pg.context.close()
 WIDE = '''() => document.documentElement.scrollWidth <= innerWidth ? [] : [...document.querySelectorAll("body *")].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest(".scroll, .strip, .tab-list, pre, .stage")).slice(0, 3).map(e => e.tagName.toLowerCase() + (e.className ? "." + e.className : ""))'''
 SMALL = '''() => [...document.querySelectorAll("button, .buttons a, .tick, input")].filter(e => e.offsetParent && e.getBoundingClientRect().height < 13).map(e => e.outerHTML.slice(0, 60))'''
+CROSSED = '''() => { // names in the 3D view that lie on each other, or that the line of another name runs through
+  const o = document.querySelector('.stage .names').getBoundingClientRect(), S = [...document.querySelectorAll('.stage .names span')], R = S.map(s => s.getBoundingClientRect()), name = i => `"${S[i].textContent}"`, out = []
+  document.querySelectorAll('.stage .names i').forEach((e, k) => { const m = new DOMMatrix(getComputedStyle(e).transform), L = parseFloat(e.style.height); R.forEach((r, j) => { for (let t = 0; j !== k && t <= 1; t += .02) { const x = o.x + m.e + m.c * L * t, y = o.y + m.f + m.d * L * t; if (x > r.left + 1 && x < r.right - 1 && y > r.top + 4 && y < r.bottom - 4) { out.push(`the line of ${name(k)} runs through ${name(j)}`); break } } }) })
+  R.forEach((a, i) => R.forEach((b, j) => { if (j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 4 && b.top < a.bottom - 4) out.push(`${name(i)} lies on ${name(j)}`) }))
+  return out }'''
 def browser():
     def expect(ok, at, what, fix): return ok or bad(at, what, fix)
     with Browser() as B:
@@ -158,6 +163,15 @@ def browser():
                 for x, y in ((.5, .5), (.4, .5), (.6, .5), (.5, .4), (.5, .6), (.3, .5), (.7, .5)):
                     pg.mouse.move(q['x']+x*q['width'], q['y']+y*q['height']); pg.wait_for_timeout(250); seen = seen or pg.locator('.part-tip').is_visible()
                 expect(seen or w < 768, at, 'pointing at a part does not say what it is', 'See view.js, "part-tip".')
+            close(pg)
+        for w in (390, 768, 1280):                                               # the names in the 3D view, also while the model swings
+            pg = B.open('index.html', w); pg.locator('#stage').scroll_into_view_if_needed()
+            try: pg.wait_for_selector('.stage.is-live', timeout=90000)
+            except Exception: bad(f'index.html at {w} px', 'the 3D model does not start', 'Open the page in a browser and read its console.'); close(pg); continue
+            for tab in pg.locator('.tab-list [data-mode]').all():
+                tab.click(); az = pg.evaluate('document.querySelector("#stage").view.state.az'); found = set()
+                for d in (-9, 0, 9): pg.evaluate(f'document.querySelector("#stage").view.set({{k: 1, az: {az+d}}})'); pg.wait_for_timeout(250); found |= set(pg.evaluate(CROSSED))
+                for q in sorted(found): bad(f'index.html at {w} px, 3D view "{tab.inner_text()}"', q, 'Give one of them another side or distance in NAMES, docs/js/view.js.')
             close(pg)
         pg = B.open('build.html', 1280); at = 'build.html'; line = pg.locator('.progress strong'); n = pg.locator('[data-step]').count(); pg.on('dialog', lambda d: d.accept())
         pg.locator('.tick input').nth(0).check(); expect(line.inner_text() == f'1 of {n} steps done.', at, f'a tick counts as "{line.inner_text()}"', 'See build.js.'); pg.reload(); pg.wait_for_timeout(300); expect(pg.locator('.tick input').nth(0).is_checked(), at, 'the ticks are gone after a reload', 'See keep() in build.js.')

@@ -54,7 +54,7 @@ export async function mount(stage, bar, { calm = false } = {}) {
   const by = Object.fromEntries(pieces.map(p => [p.n, p]))
 
   // ---- page: buttons, slider, names, card
-  const S = { mode: "all", k: 0, az: 0, el: 0, zoom: 1, sway: !calm, pin: null }, small = () => stage.clientWidth < 640
+  const S = { mode: "all", k: 0, az: 0, el: 0, zoom: 1, sway: !calm, pin: null }, room = () => (stage.clientWidth >= 640) + (stage.clientWidth >= 900), small = () => !room() // 0 phone, 1 tablet, 2 desk
   const button = (text, on, props = {}) => el("button", { type: "button", textContent: text, onclick: on, ...props })
   const picks = Object.entries(MODES).map(([m, [t]]) => { const b = button(t, () => show(m)); b.dataset.mode = m; return b }), group = el("div", { className: "tab-list" }, ...picks); group.setAttribute("role", "group"); group.setAttribute("aria-label", "What to show")
   bar.replaceChildren(group)
@@ -70,7 +70,7 @@ export async function mount(stage, bar, { calm = false } = {}) {
   const way = p => (S.mode === "all" ? p.way.all : p.way.one)
   function show(mode, keep) {
     S.mode = mode; picks.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode))); seen = pieces.filter(p => mode === "all" || p.c === mode); for (const p of pieces) p.o.visible = seen.includes(p)
-    S.pin = null; look(null); names.replaceChildren(); tags = NAMES[mode].filter(n => !small() || n[4]).map(([n, text, edge, gap]) => { const s = el("span", { textContent: text }), i = el("i"); names.append(i, s); return { p: by[n], s, i, edge, gap } })
+    S.pin = null; look(null); names.replaceChildren(); tags = NAMES[mode].filter(n => n[4] || room() > ("RL".includes(mode) ? 1 : 0)).map(([n, text, edge, gap]) => { const s = el("span", { textContent: text }), i = el("i"); names.append(i, s); return { p: by[n], s, i, edge, gap } })
     ;[S.az, S.el] = MODES[mode][small() ? 2 : 1]; S.zoom = 1; if (!keep) { S.k = calm ? 1 : 0.25; go({ k: 1 }, 1300) } wake()
   }
   function go(to, ms = 800) { if (calm) { Object.assign(S, to); slider.value = S.k * 100 } else glide = { t: performance.now(), ms, to, from: Object.fromEntries(Object.keys(to).map(k => [k, S[k]])) }; wake() }
@@ -91,16 +91,22 @@ export async function mount(stage, bar, { calm = false } = {}) {
   const screen = v => { const q = H / 2 / Math.tan(FOV / 2 * rad) / (F.d - v.dot(dir)); return [W / 2 + (v.dot(side) - F.x) * q, H / 2 - (v.dot(up) - F.y) * q] }
   function draw() {
     const a = S.pin ? 0 : clamp((S.k - 0.86) / 0.12); names.style.opacity = a; names.style.visibility = a ? "" : "hidden"; if (!a) return
-    const v = new T.Vector3(), used = []
+    const v = new T.Vector3(), used = [], h = 22
     for (const t of tags) {
       const o = at(t.p).clone(), B = [1e9, -1e9, 1e9, -1e9]; for (const c of t.p.corners) { const [a, b] = screen(v.copy(c).add(o)); B[0] = Math.min(B[0], a); B[1] = Math.max(B[1], a); B[2] = Math.min(B[2], b); B[3] = Math.max(B[3], b) }
-      const w = t.w ||= t.s.offsetWidth, h = 22, g = t.gap * H / 2 / Math.tan(FOV / 2 * rad) / F.d, cx = (B[0] + B[1]) / 2, cy = (B[2] + B[3]) / 2, [sx, sy] = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }[t.edge]
+      const w = t.w ||= t.s.offsetWidth, g = t.gap * H / 2 / Math.tan(FOV / 2 * rad) / F.d, cx = (B[0] + B[1]) / 2, cy = (B[2] + B[3]) / 2, [sx, sy] = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }[t.edge]
       let X = cx + sx * ((B[1] - B[0]) / 2 + g + w / 2), Y = cy + sy * ((B[3] - B[2]) / 2 + g + h / 2)
-      X = clamp(X, w / 2 + 6, W - w / 2 - 6); Y = clamp(Y, h / 2 + 6, H - h / 2 - 6); for (const [a, b, c] of used) if (Math.abs(a - X) < (w + c) / 2 + 6 && Math.abs(b - Y) < h + 2) Y = b + (Y < b ? -h - 3 : h + 3); used.push([X, Y, w])
+      X = clamp(X, w / 2 + 6, W - w / 2 - 6); Y = clamp(Y, h / 2 + 6, H - h / 2 - 6); for (let n = 0, q; n < 4 && (q = used.find(([a, b, c]) => Math.abs(a - X) < (w + c) / 2 + 6 && Math.abs(b - Y) < h + 2)); n++) Y = q[1] + (Y < q[1] ? -h - 3 : h + 3); used.push([X, Y, w])
       if (!t.a || Math.abs(S.az - t.az) + Math.abs(S.el - t.el) > 25) { let best = 1e9; t.az = S.az; t.el = S.el; for (const c of t.p.dots) { const [a, b] = screen(v.copy(c).add(o)), m = (a - X) ** 2 + (b - Y) ** 2; if (m < best) { best = m; t.a = c } } } // the line ends on the part itself
-      const [x, y] = screen(v.copy(t.a).add(o))
-      t.s.style.transform = `translate(${(X - w / 2).toFixed(1)}px,${(Y - h / 2).toFixed(1)}px)`; const dx = x - X, dy = y - Y, L = Math.hypot(dx, dy), cut = Math.min(L, Math.abs(dy) > Math.abs(dx) * h / w ? h / 2 * L / Math.abs(dy) : w / 2 * L / Math.abs(dx)); t.i.style.height = `${Math.max(0, L - cut).toFixed(1)}px`
-      t.i.style.transform = `translate(${(X + dx * cut / L).toFixed(1)}px,${(Y + dy * cut / L).toFixed(1)}px) rotate(${(Math.atan2(-dx, dy)).toFixed(4)}rad)`
+      const [x, y] = screen(v.copy(t.a).add(o)); Object.assign(t, { X, Y, x, y })
+    }
+    for (const t of tags) for (const q of tags) { // where the line of one name would run through another name, that name steps aside
+      const f = clamp((q.Y - t.Y) / (t.y - t.Y || 1)), X = t.X + (t.x - t.X) * f, far = q.w / 2 + 5
+      if (q !== t && Math.abs(t.Y + (t.y - t.Y) * f - q.Y) < h / 2 && Math.abs(X - q.X) < far) q.X = clamp(X + (q.X < X ? -far : far), q.w / 2 + 6, W - q.w / 2 - 6)
+    }
+    for (const { X, Y, x, y, w, s, i } of tags) {
+      s.style.transform = `translate(${(X - w / 2).toFixed(1)}px,${(Y - h / 2).toFixed(1)}px)`; const dx = x - X, dy = y - Y, L = Math.hypot(dx, dy), cut = Math.min(L, Math.abs(dy) > Math.abs(dx) * h / w ? h / 2 * L / Math.abs(dy) : w / 2 * L / Math.abs(dx)); i.style.height = `${Math.max(0, L - cut).toFixed(1)}px`
+      i.style.transform = `translate(${(X + dx * cut / L).toFixed(1)}px,${(Y + dy * cut / L).toFixed(1)}px) rotate(${(Math.atan2(-dx, dy)).toFixed(4)}rad)`
     }
   }
 
@@ -116,7 +122,7 @@ export async function mount(stage, bar, { calm = false } = {}) {
   }
   new IntersectionObserver(e => { near = e.at(-1).isIntersecting; last = 0; wake(); if (near && !started && e.at(-1).intersectionRatio > 0.35) { started = true; setTimeout(() => S.sway && S.k < 0.02 && go({ k: 1 }, 2600), 700) } }, { threshold: [0, 0.4] }).observe(stage)
   document.addEventListener("visibilitychange", () => { last = 0; wake() })
-  new ResizeObserver(() => { const was = small.was; W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return; small.was = small(); gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); if (was !== undefined && was !== small()) show(S.mode, true); for (const t of tags) t.w = 0; if (near) { frame(S.now || 0); gl.render(scene, cam); draw() } }).observe(stage)
+  new ResizeObserver(() => { const was = room.was; W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return; room.was = room(); gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); if (was !== undefined && was !== room()) show(S.mode, true); for (const t of tags) t.w = 0; if (near) { frame(S.now || 0); gl.render(scene, cam); draw() } }).observe(stage)
 
   // ---- mouse, finger, keys
   const ray = new T.Raycaster(), P = new T.Vector2(); let moved = 0, lit = []

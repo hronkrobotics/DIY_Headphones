@@ -110,7 +110,7 @@ pre { padding: var(--gap); overflow-x: auto; background: var(--pale); }
 .stage.is-live .still { visibility: hidden; }
 .stage .wait { position: absolute; left: 0; right: 0; bottom: var(--gap); text-align: center; }
 .stage .names { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.stage .names span { position: absolute; left: 0; top: 0; color: var(--ink); white-space: nowrap; }
+.stage .names span { position: absolute; left: 0; top: 0; background: var(--pale); color: var(--ink); line-height: 1.375; white-space: nowrap; }
 .stage .names i { position: absolute; left: 0; top: 0; width: var(--thin); background: var(--ink); transform-origin: 0 0; }
 .part-tip { position: absolute; left: 0; top: 0; max-width: 18rem; padding: var(--size-text); border: var(--thin) solid var(--line); background: var(--white); pointer-events: none; }
 .part-tip strong { display: block; }
