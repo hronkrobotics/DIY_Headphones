@@ -1,23 +1,23 @@
 {
  "title": "Pulling the cushion off",
- "text": "We pulled on the magnets in their pockets with 6 kg, held only by the six screws. The ring bends 0.01 mm and uses 6 % of its strength.",
- "peak": 0.065,
+ "text": "We pulled on the magnets in their pockets with 6 kg, held only by the six screws. The ring bends 0.01 mm and uses 7 % of its strength.",
+ "peak": 0.067,
  "scale": 10,
+ "model": "bc95f7c0",
  "parts": {
   "baffle_R": {
-   "use": 0.065,
+   "use": 0.067,
    "at": [
-    69.0,
-    -31.5,
-    13.2
+    68.4,
+    17.5,
+    35.5
    ],
    "MPa": {
-    "along": 2.4,
-    "across": -0.1,
-    "shear": 0.1
+    "along": 1.7,
+    "across": 2.0,
+    "shear": 0.5
    },
    "moves": 0.01
   }
- },
- "model": "860e30aa"
+ }
 }

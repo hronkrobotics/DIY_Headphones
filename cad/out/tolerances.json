@@ -58,41 +58,41 @@
  },
  "tuned": {
   "a_arm_slides": {
-   "nominal": 0.36,
-   "worst_min": 0.039,
-   "worst_max": 0.46,
-   "typical": 0.224,
-   "p05": 0.118,
-   "p995": 0.318,
+   "nominal": 0.7,
+   "worst_min": 0.379,
+   "worst_max": 0.8,
+   "typical": 0.564,
+   "p05": 0.458,
+   "p995": 0.658,
    "share_bad": 0.0
   },
   "a_wobble_short": {
-   "nominal": 0.581,
-   "worst_min": 0.097,
-   "worst_max": 0.743,
-   "typical": 0.42,
-   "p05": 0.225,
-   "p995": 0.613,
+   "nominal": 1.13,
+   "worst_min": 0.646,
+   "worst_max": 1.292,
+   "typical": 0.969,
+   "p05": 0.774,
+   "p995": 1.162,
    "engaged": 52.1,
    "lever": 84.1
   },
   "a_wobble_long": {
-   "nominal": 2.67,
-   "worst_min": 0.445,
-   "worst_max": 3.411,
-   "typical": 1.928,
-   "p05": 1.032,
-   "p995": 2.823,
+   "nominal": 5.191,
+   "worst_min": 2.966,
+   "worst_max": 5.933,
+   "typical": 4.45,
+   "p05": 3.553,
+   "p995": 5.345,
    "engaged": 13.9,
    "lever": 103.0
   },
   "a_twist_deg": {
-   "nominal": 4.438,
-   "worst_min": 0.74,
-   "worst_max": 5.671,
-   "typical": 3.206,
-   "p05": 1.728,
-   "p995": 4.694
+   "nominal": 8.63,
+   "worst_min": 4.931,
+   "worst_max": 9.862,
+   "typical": 7.398,
+   "p05": 5.92,
+   "p995": 8.885
   },
   "b_gap_after_clamping": {
    "nominal": 0.588,
@@ -276,15 +276,15 @@
    "share_bad": 0.0
   },
   "f_magnet_gap": {
-   "nominal": 0.6,
-   "worst_min": 0.55,
-   "worst_max": 0.65,
-   "typical": 0.6,
-   "p05": 0.557,
-   "p995": 0.643,
-   "pull_nominal": 0.54,
-   "pull_typical": 0.54,
-   "pull_worst": 0.52
+   "nominal": 0.1,
+   "worst_min": 0.05,
+   "worst_max": 0.15,
+   "typical": 0.1,
+   "p05": 0.057,
+   "p995": 0.143,
+   "pull_nominal": 0.89,
+   "pull_typical": 0.89,
+   "pull_worst": 0.84
   },
   "g_plate_in_recess": {
    "nominal": 0.3,
@@ -387,41 +387,41 @@
  },
  "rough": {
   "a_arm_slides": {
-   "nominal": 0.36,
-   "worst_min": -0.182,
-   "worst_max": 0.66,
-   "typical": 0.188,
-   "p05": -0.023,
-   "p995": 0.379,
-   "share_bad": 0.011
+   "nominal": 0.7,
+   "worst_min": 0.158,
+   "worst_max": 1.0,
+   "typical": 0.528,
+   "p05": 0.317,
+   "p995": 0.719,
+   "share_bad": 0.0
   },
   "a_wobble_short": {
-   "nominal": 0.581,
-   "worst_min": 0.0,
-   "worst_max": 1.066,
-   "typical": 0.419,
-   "p05": 0.03,
-   "p995": 0.81,
+   "nominal": 1.13,
+   "worst_min": 0.323,
+   "worst_max": 1.614,
+   "typical": 0.968,
+   "p05": 0.579,
+   "p995": 1.358,
    "engaged": 52.1,
    "lever": 84.1
   },
   "a_wobble_long": {
-   "nominal": 2.67,
-   "worst_min": 0.0,
-   "worst_max": 4.895,
-   "typical": 1.928,
-   "p05": 0.138,
-   "p995": 3.717,
+   "nominal": 5.191,
+   "worst_min": 1.483,
+   "worst_max": 7.416,
+   "typical": 4.45,
+   "p05": 2.659,
+   "p995": 6.239,
    "engaged": 13.9,
    "lever": 103.0
   },
   "a_twist_deg": {
-   "nominal": 4.438,
-   "worst_min": 0.0,
-   "worst_max": 8.137,
-   "typical": 3.198,
-   "p05": 0.204,
-   "p995": 6.176
+   "nominal": 8.63,
+   "worst_min": 2.466,
+   "worst_max": 12.328,
+   "typical": 7.39,
+   "p05": 4.396,
+   "p995": 10.367
   },
   "b_gap_after_clamping": {
    "nominal": 0.588,
@@ -605,15 +605,15 @@
    "share_bad": 0.0
   },
   "f_magnet_gap": {
-   "nominal": 0.6,
-   "worst_min": 0.5,
-   "worst_max": 0.7,
-   "typical": 0.6,
-   "p05": 0.514,
-   "p995": 0.686,
-   "pull_nominal": 0.54,
-   "pull_typical": 0.54,
-   "pull_worst": 0.5
+   "nominal": 0.1,
+   "worst_min": 0.0,
+   "worst_max": 0.2,
+   "typical": 0.1,
+   "p05": 0.014,
+   "p995": 0.186,
+   "pull_nominal": 0.89,
+   "pull_typical": 0.89,
+   "pull_worst": 0.79
   },
   "g_plate_in_recess": {
    "nominal": 0.3,

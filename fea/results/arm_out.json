@@ -1,11 +1,12 @@
 {
  "title": "Cup pushed sideways",
- "text": "With the arm pulled all the way out, the cup was pushed with 25 N, about the weight of 2.5 kg. The most loaded spot used 31 % of its strength; it would take about 77 N to damage it.",
- "peak": 0.308,
+ "text": "With the arm pulled all the way out, the cup was pushed with 25 N, about the weight of 2.5 kg. The most loaded spot used 40 % of its strength; it would take about 64 N to damage it.",
+ "peak": 0.401,
  "scale": 1,
+ "model": "bc95f7c0",
  "parts": {
   "shoulder_R": {
-   "use": 0.189,
+   "use": 0.185,
    "at": [
     57.6,
     -12.1,
@@ -14,9 +15,9 @@
    "MPa": {
     "along": 1.7,
     "across": 4.9,
-    "shear": 3.1
+    "shear": 3.0
    },
-   "moves": 0.68
+   "moves": 0.67
   },
   "cover_R": {
    "use": 0.043,
@@ -26,7 +27,7 @@
     123.9
    ],
    "MPa": {
-    "along": 2.5,
+    "along": 2.4,
     "across": -1.6,
     "shear": 1.1
    },
@@ -40,26 +41,25 @@
     121.9
    ],
    "MPa": {
-    "along": 2.2,
+    "along": 2.1,
     "across": 4.2,
     "shear": 3.3
    },
    "moves": 0.01
   },
   "arm_R": {
-   "use": 0.308,
+   "use": 0.401,
    "at": [
-    76.5,
-    1.9,
-    71.8
+    76.6,
+    -1.8,
+    71.7
    ],
    "MPa": {
-    "along": 22.8,
-    "across": 4.2,
-    "shear": 0.4
+    "along": 29.7,
+    "across": 6.1,
+    "shear": 0.9
    },
-   "moves": 1.65
+   "moves": 2.2
   }
- },
- "model": "860e30aa"
+ }
 }

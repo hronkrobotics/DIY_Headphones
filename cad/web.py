@@ -6,7 +6,7 @@ DOCS = HERE.parent/'docs'
 # id: (name, printed / bought / cut, what it does)
 INFO = dict(
  cushion=('Ear cushion', 'bought', 'A common oval replacement cushion with magnets. It pulls off and clicks back on.'),
- holders=('Magnets', 'bought', 'Round, 5 x 2 mm, pressed into the baffle from behind, without glue. The cushion snaps onto them.'),
+ holders=('Magnets', 'bought', 'Round, 5 x 2 mm, on the side of the cushion. A drop of glue holds each one in its hole. The cushion snaps onto them.'),
  baffle=('Baffle', 'printed', 'The heart of the cup. The cushion plugs into one side, the speaker screws to the other.'),
  driver=('Speaker, 50 mm', 'bought', 'The speaker. It plays straight into the cushion.'),
  clamp=('Clamp ring', 'printed', 'Presses the speaker onto its foam all around. Four screws hold it.'),

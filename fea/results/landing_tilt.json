@@ -1,18 +1,18 @@
 {
- "model": "860e30aa",
+ "model": "bc95f7c0",
  "title": "Landing on the headband at a slant",
  "text": "The cups reach the end of their hinges so hard that a hinge half is likely to crack. The steel may stay bent.",
- "peak": 8.51,
+ "peak": 9.18,
  "parts": {
   "hinge": {
-   "use": 8.505
+   "use": 9.181
   },
   "arm": {
-   "use": 0.427
+   "use": 0.48
   },
   "steel": {
    "use": 1.5,
-   "stays": -1.4
+   "stays": -1.0
   }
  }
 }

@@ -3,6 +3,7 @@
  "text": "We pushed the plug in with 4 kg and bent it sideways and up with 2 kg. The plug holder and the wall around it move at most 0.2 mm and use at most 64 % of their strength.",
  "peak": 0.642,
  "scale": 5,
+ "model": "bc95f7c0",
  "parts": {
   "shell_L": {
    "use": 0.642,
@@ -74,6 +75,5 @@
    },
    "moves": 0.29
   }
- },
- "model": "860e30aa"
+ }
 }

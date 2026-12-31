@@ -14,7 +14,7 @@ PARTS = [
     'Multimeter, calipers and a kitchen scale',
     'Wire stripper, side cutter, tweezers, flat pliers, and crimping pliers for PH 2.0 plugs',
     'For the steel: a cutting disc or a triangular file, a flat file, safety glasses and work gloves',
-    'Sandpaper 240 and 400, strong tape',
+    'Sandpaper 240 and 400, strong tape, superglue gel and cling film',
    ], pic='tools', note='Everything else is in the [parts list](BOM.md).'),
   S('measure', 'Measure the parts you bought', [
     'Measure every part in the table with calipers.',
@@ -24,6 +24,7 @@ PARTS = [
 | --- | --- | --- | --- |
 | Cushion | foam thickness, step from the fabric to the magnets | `CU_T CU_BOSS` | 21.5, 2.3 |
 | | plastic plate around the magnets, half width and half height | `CU_FLANGE` | 35.4, 45.4 |
+| | middle of the magnet band, half width and half height | `MAG_AT` in `cad/made.py` | 28.0, 38.3 |
 | | basket: half size at the top, at its floor, depth | `BK_TOP BK_END BK_D` | 25.5 × 35.5, 19.8 × 30, 11.2 |
 | Speaker | diameter, height of the rim | `DR_D DR_FRAME` | 50, 7.7 |
 | | front mesh: diameter, how far it stands out | `DR_MESH_D DR_PROUD` | 46, 2.6 |
@@ -73,7 +74,8 @@ PARTS = [
 | `slide_ring` | 2 | TPU 95A | none |
 | `light` | 1 | clear PETG | none |
 | `tool_body` `tool_yoke` `tool_knob` `tool_gauge`, to bend the steel | 1 each | PETG or PLA | none |
-| `test_plate`, for the sound tests | 1 | any | none |''',
+| `test_plate`, for the sound tests | 1 | any | none |
+| `test_ring`, to try the cushion and its magnets | 1 | any | none |''',
    note='**No carbon fibre for the right shell and its outer plate.** It can block Bluetooth. Print the spare hinge halves too: they are what [breaks first in a fall](STRENGTH.md#what-a-fall-really-does).'),
   S('fits', 'Clean the parts and try how they fit', [
     'Cut off the supports. Sand the outside wet, first 240, then 400. Wet, because the fibres itch and you should not breathe them in.',
@@ -84,7 +86,7 @@ PARTS = [
 | steel strip in the slot of a shoulder | slides in by hand, hardly any wobble |
 | arm in a shoulder, with its soft ring | slides with light friction, does not rattle |
 | ball of the arm between two hinge halves with pads | turns smoothly, does not fall out |
-| magnet in one hole of the baffle | goes in with a firm push and stays |
+| magnet in one hole of the baffle | goes in with a light push, the glue comes later |
 | baffle in a shell | drops in, no gap around it |
 | outer plate in a shell | drops in, its edge stands out a little |
 | charger in its holder | slides in to the stop |'''),
@@ -125,13 +127,14 @@ PARTS = [
    ], need=['2 bent strips'], pic='step_cut', check='Both strips look the same when you lay them on each other, and nothing scratches your finger.', note='Keep the strip cool while you grind: dip it into water. If the steel turns blue, it has lost its spring there.'),
  ]),
  ('Speakers and cushions', 'Do this part twice, once for each side. Both sides are the same.', [
-  S('magnets', 'Press the magnets into the baffle', [
-    'Lay a cushion on the table with its magnets up.',
-    'Put the baffle on it, the way it will sit later.',
-    'Drop one magnet into each of the 14 holes. The cushion pulls it in, and it turns to its right side by itself.',
-    'Press each magnet down to the bottom of its hole with a flat stick.',
-   ], need=['`baffle`', 'cushion', '14 magnets 5 × 2 mm'], pic='step_magnets', check='Turn the baffle over: its front is flat, and no magnet falls out. The cushion snaps on by itself.', times='twice',
-   note='No glue. Three small ribs in each hole hold the magnet. If one is loose, put a strip of thin tape around it. Magnets of 5 × 3 mm fit too and hold about a third stronger. Keep them away from children and from bank cards.'),
+  S('magnets', 'Glue the magnets into the baffle', [
+    'Lay a cushion on the table with its magnets up, and put cling film over it. The film keeps the glue off.',
+    'Try it without glue first: hold the baffle on the cushion. The basket goes through the opening, and the 14 holes lie over the magnetic band.',
+    'Set 14 magnets on the film, one where each hole will be. The cushion turns each one to its right side by itself.',
+    'Put a small drop of glue into each hole of the baffle.',
+    'Lower the baffle onto the magnets and press it down until it lies flat. Let the glue dry, then lift it off and pull the film away.',
+   ], need=['`baffle`', 'cushion', '14 magnets 5 × 2 mm', 'glue', 'cling film'], pic='step_magnets', check='No magnet stands out of the baffle and none comes loose. The cushion snaps on by itself.', times='twice',
+   note='Use superglue gel or two-part glue. Three small ribs in each hole hold the magnet while it dries. To get a magnet out again, push a paper clip through the small hole behind it. Not sure about your cushion? Print `test_ring` first, a thin slice of the baffle, and try it on. Keep magnets away from children and from bank cards.'),
   S('driver', 'Fix the speaker with its ring', [
     'Stick thin foam tape on the round seat, as one closed ring.',
     'Lay the speaker on it, with its front down, towards the ear.',
@@ -166,7 +169,7 @@ PARTS = [
   S('ring', 'Snap the soft ring onto the arm', [
     'Stretch the soft ring over the upper end of the arm.',
     'Let it snap into the shallow groove just below the end.',
-   ], need=['`slide_ring`'], pic='step_ring', check='The ring sits in its groove all around.', times='twice', note='This ring stops the arm from rattling in the headband.'),
+   ], need=['`slide_ring`'], pic='step_ring', check='The ring sits in its groove all around.', times='twice', note='Try the arm in the headband before you put the ring on: it has to slide freely and may rattle a little. If it sticks, sand the part that goes in. The ring then takes the rattle away.'),
   S('half_in', 'Close the hinge', [
     'Lay the half without a nose on the ball. Its two holes go over the spacers.',
     'Push a washer and then a rubber ring on each of the two screws, and turn them into the spacers.',

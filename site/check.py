@@ -41,7 +41,7 @@ def stylesheet():
 # ---- rules for the pages
 WORDS = {r'\bseamless|\beffortless|\belevat(?:e|es|ing) your|\bunleash|\bunlock|\bempower|\bsupercharg|\bgame.?chang|\bcutting.edge|\bstate.of.the.art|\bworld.class|\bnext.level|\brevolution|\breimagin|\bdelve|\bmeticulous|\bstunning|\bleverag|\bstreamlin|\bpeace of mind|\bsay goodbye|\blook no further|\bbest of both|\bwhether you': 'It sounds like an advert. Say what the thing does, with a number if there is one.',
          r"\bnot just\b|\bisn.t just\b|\bmore than just\b|\bnot only\b": 'Say what it is, not what it is not only.', '\u2014': 'No long dashes. Make two sentences, or use a comma.', r'(?<![\w<])!(?!\[)|\w!(?=\s|$)': 'No exclamation marks.',
-         '[\u2600-\u27bf\U0001f300-\U0001faff]': 'No emoji. Use a word.', r'\bepoxy\b': 'The magnets are pressed in, nothing is glued with it. Correct the text.'}
+         '[\u2600-\u27bf\U0001f300-\U0001faff]': 'No emoji. Use a word.', r'\bepoxy\b': 'The guide says superglue gel or two-part glue for the magnets. Use these words.'}
 SECRET = ROOT/'site/private_words.txt'                                      # not in git: words that must not go public, one pattern per line. They would give something away if they stood here
 class Page(html.parser.HTMLParser):
     "what is in a page: classes, names, links, files, headings and words"
@@ -175,7 +175,11 @@ def browser():
             except Exception: bad(f'index.html at {w} px', 'the 3D model does not start', 'Open the page in a browser and read its console.'); close(pg); continue
             for tab in pg.locator('.tab-list [data-mode]').all():
                 tab.click(); az = pg.evaluate('document.querySelector("#stage").view.state.az'); found = set()
-                for d in (-9, 0, 9): pg.evaluate(f'document.querySelector("#stage").view.set({{k: 1, az: {az+d}}})'); pg.wait_for_timeout(250); found |= set(pg.evaluate(CROSSED))
+                for d in (-9, 0, 9):
+                    pg.evaluate(f'document.querySelectorAll(".stage .names span").forEach(e => e.style.transform = ""); document.querySelector("#stage").view.set({{k: 1, az: {az+d}}})')
+                    try: pg.wait_for_function('[...document.querySelectorAll(".stage .names span")].every(e => e.style.transform)', timeout=20000)     # a busy computer draws late, and before the first drawing all names lie in one corner
+                    except Exception: found.add('some names never get a place'); continue
+                    pg.wait_for_timeout(250); found |= set(pg.evaluate(CROSSED))
                 for q in sorted(found): bad(f'index.html at {w} px, 3D view "{tab.inner_text()}"', q, 'Give one of them another side or distance in NAMES, docs/js/view.js.')
             close(pg)
         pg = B.open('build.html', 1280); at = 'build.html'; line = pg.locator('.progress strong'); n = pg.locator('[data-step]').count(); pg.on('dialog', lambda d: d.accept())

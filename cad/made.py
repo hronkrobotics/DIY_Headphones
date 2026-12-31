@@ -106,7 +106,7 @@ def baffle():
     bs = [(28.8*math.cos(math.radians(a)), DR_Y+28.8*math.sin(math.radians(a))) for a in DRV_DEG]
     p += [cyl(x, y, zf-2.0, Z_SEAT+DR_FRAME-.3, 8) for x, y in bs] + [cyl(0, DR_Y, Z_SEAT, Z_SEAT+2.6, 53.8)]
     p -= cyl(0, DR_Y, Z_SEAT, 60, DR_D+.4); p -= cyl(0, DR_Y, zf, 60, DR_MESH_D+.8)
-    p -= loft_z([(-3, BK_TOP[0]+g+1.4, BK_TOP[1]+g+1.4, N), (-.01, BK_TOP[0]+g, BK_TOP[1]+g, N), (zf, BK_END[0]+g, BK_END[1]+g, 2.8)])
+    p -= loft_z([(-3, BK_TOP[0]+g+.4, BK_TOP[1]+g+.4, N), (-.01, BK_TOP[0]+g, BK_TOP[1]+g, N), (zf, BK_END[0]+g, BK_END[1]+g, 2.8)])
     p -= [cyl(x, y, Z_SEAT+DR_FRAME-7, 60, INS) for x, y in bs]
     for d in SCREWS: x, y = boss_at(d); p -= [cyl(x, y, -3, 9, 3.6), Pos(x, y, .85) * Cone(3.3, 1.7, 1.7), cyl(x, y, -3, .02, 6.6)]
     for q in MAG_DEG: p -= pocket(*se(*MAG_AT, N, q), *([BACK] if q == 90 else []))
@@ -124,16 +124,19 @@ def driver_screws():
     z = Z_SEAT+DR_FRAME+CLAMP; r = []
     for a in DRV_DEG: x, y = 28.8*math.cos(math.radians(a)), DR_Y+28.8*math.sin(math.radians(a)); r.append(cyl(x, y, z, z+1.65, 5.7)-extrude(Pos(x, y, z+.6)*RegularPolygon(1, 6, major_radius=False), 3)+cyl(x, y, z-8, z+.05, 2.95))
     return Compound(children=[s for q in r for s in q.solids()])
-MAG_AT = (29.9, 39.9)                                                     # the magnets sit on this oval, over the magnetic band of the cushion
+MAG_AT = (28.0, 38.3)                                                     # the magnets sit on this oval, over the middle of the magnetic band of the cushion
 MAG_DEG = sorted({a % 360 for q in (-64, -40.3, -11.3, 22.8, 51.7, 73.4) for a in (q, 180-q)} | {90, 270})       # the same on both sides, clear of the screws
 def pocket(x, y, top=PLATE+1.0):
-    "for one magnet, open at the back: a bevel to start with, then a hole with three small ribs. They give way when you press the magnet in, and hold it"
-    (d, c), r = MAG_HOLE, .5; p = cyl(x, y, MAG_SKIN, top+1, d); a0 = math.degrees(math.atan2(y, x))
-    for k in (0, 120, 240): a = math.radians(a0+k); q = c/2+r; p -= cyl(x+q*math.cos(a), y+q*math.sin(a), MAG_SKIN-1, top-1.3, 2*r)
-    return p+Pos(x, y, top-.29)*Cone(d/2, d/2+.6, .6)
+    "for one magnet, open towards the cushion: a hole with three small ribs that hold the magnet, a sloped bottom that prints without support, and a small hole behind it. Room for a drop of glue under the magnet"
+    (d, c), r = MAG_HOLE, .5; p = cyl(x, y, -1, MAG_IN, d); a0 = math.degrees(math.atan2(y, x))
+    for k in (60, 180, 300): a = math.radians(a0+k); q = c/2+r; p -= cyl(x+q*math.cos(a), y+q*math.sin(a), .5, MAG_IN, 2*r)
+    h = (d-MAG_BACK)/2; return p+Pos(x, y, MAG_IN+h/2)*Cone(d/2, MAG_BACK/2, h)+cyl(x, y, MAG_IN+h-.1, top+1, MAG_BACK)
 def holders():
-    "round magnets, pressed into the baffle from behind. The baffle lies on the cushion for this, so each magnet turns to its right side by itself, and the cushion can never pull it out"
-    return Compound(children=[cyl(*se(*MAG_AT, N, q), MAG_SKIN, MAG_SKIN+MAG[1], MAG[0]) for q in MAG_DEG])
+    "round magnets, pressed into the baffle from the side of the cushion, on a drop of glue"
+    return Compound(children=[cyl(*se(*MAG_AT, N, q), MAG_LOW, MAG_LOW+MAG[1], MAG[0]) for q in MAG_DEG])
+def test_ring():
+    "a thin slice of the baffle: try the cushion and the magnets on it before you print the real one"
+    return baffle() & slab(48, 58, Z_LIP-1, MAG_IN+.95)
 # --- hinge: a ball at the lower end of the arm, held between two halves. Frame: middle of the ball, x to the front, y up, z away from the head
 def wedge(a, b, r=30.): "between two directions, measured from up towards z, 16 mm wide"; P = [(0, 0)]+[(r*math.cos(math.radians(a+(b-a)*i/6)), r*math.sin(math.radians(a+(b-a)*i/6))) for i in range(7)]; return Solid.extrude(Face(Wire.make_polygon([Vector(-8, y, z) for y, z in P])), Vector(16, 0, 0))
 def ball(r): return Rot(0, 90, 0)*Sphere(r)                                # its poles lie where the flat sides cut them off
@@ -151,13 +154,15 @@ def arm():
     r = ARM_ID/2; c = .5**.5; p = along(flat_round(ARM_D, ARM_F), 0, ARM_ARC) + (ball(BALL) & box(-ARM_F/2, ARM_F/2, -20, 20, -20, 20))
     y0, R = TUBE_END, 2.6; e = Line((0, y0), (r, y0)) + ThreePointArc((r, y0), (r+R*(1-c), y0-R*c), (r+R, y0-R)) + Line((r+R, y0-R), (r+R, y0-R-4)) + Line((r+R, y0-R-4), (0, y0-R-4)) + Line((0, y0-R-4), (0, y0))
     p -= [along(Circle(r), -9, ARM_ARC+2), revolve(make_face(e), Axis.Y), arm_end()*Pos(0, 0, -.35)*Cone(r-.2, r+.9, 1.1)]
-    a, b = (q-(OPEN-STOP) for q in REACH); q = ARM_D/2-.7; p -= bow(Pos(0, q+2)*Rectangle(3.3, 4), a, b); p -= [arm_end(u)*Pos(0, q, 0)*Rot(-90, 0, 0)*Pos(0, 0, 2)*Cylinder(1.65, 4) for u in (a, b)]      # groove for the tip of the set screw, its ends are the stops
+    a, b = (q-(OPEN-STOP) for q in REACH); q = ARM_D/2-SLIM-.7; p -= bow(Pos(0, q+2)*Rectangle(3.3, 4), a, b); p -= [arm_end(u)*Pos(0, q, 0)*Rot(-90, 0, 0)*Pos(0, 0, 2)*Cylinder(1.65, 4) for u in (a, b)]      # groove for the tip of the set screw, its ends are the stops
+    u0 = REACH[0]-OPEN                                                      # from here up the arm goes into the shoulder. Its flat side on the printer stays where it is, the other one gives twice as much
+    for i in range(4): k = SLIM*(i+1)/4; p -= bow(Rectangle(14, 14)-(Circle(ARM_D/2-k) & Pos(k, 0)*Rectangle(ARM_F-2*k, 14)), u0-2+.5*i, ARM_ARC+1 if i == 3 else u0-1.5+.5*i)
     return p - bow(flat_round(14, 14)-flat_round(ARM_D-2, ARM_F-1.2), *RING)                                        # seat of the soft ring
 RING = (ARM_ARC-5.0, ARM_ARC-2.2)
 TUBE_END = -3.6                                                             # the hole starts to widen here, below the middle of the ball
 def slide_ring():
     "soft ring near the upper end of the arm: it bends a little on two sides, so the arm slides smoothly and does not rattle"
-    d = ARM_D+2*SLIDE+.3; return bow(flat_round(d, ARM_F+2*SLIDE+.1)-flat_round(d-1.6, ARM_F-1.1), RING[0]+.1, RING[1]-.1)
+    d = ARM_D+2*SLIDE+.1; return bow(flat_round(d, ARM_F+2*SLIDE)-flat_round(d-1.6, ARM_F-1.1), RING[0]+.1, RING[1]-.1)
 SOCK_T, EAR_T, POST_Z = BALL+PAD+FLOOR, 7.0, PIN_Z+5.5                         # height of a half in the middle and at its two ears, end of the posts in the shell
 BACK = PIN_Z-SOCK_T-.25                                                   # the step of the baffle behind the inner half
 TURN = (-14., 32.)                                                        # so far does the arm lean when somebody pushes it hard against its two stops: it lies flat on them then. It meets them 4 to 9 degrees earlier, close to the ball, because ball and halves give way a little

@@ -3,6 +3,7 @@
  "text": "The two screws of the hinge press the halves onto the ball with about 16 N each. The most loaded spot used 8 % of its strength.",
  "peak": 0.078,
  "scale": 1,
+ "model": "bc95f7c0",
  "parts": {
   "socket_in_R": {
    "use": 0.078,
@@ -33,21 +34,21 @@
    "moves": 0.03
   },
   "pad_in_R": {
-   "use": 0.075,
+   "use": 0.071,
    "at": [
     79.0,
     -3.8,
     38.6
    ],
    "MPa": {
-    "along": 2.3,
-    "across": -3.6,
-    "shear": 0.4
+    "along": 0.5,
+    "across": -0.8,
+    "shear": 0.8
    },
    "moves": 0.09
   },
   "pad_out_R": {
-   "use": 0.075,
+   "use": 0.069,
    "at": [
     91.3,
     3.8,
@@ -55,25 +56,24 @@
    ],
    "MPa": {
     "along": 0.3,
-    "across": -1.2,
-    "shear": 0.8
+    "across": -0.5,
+    "shear": 0.7
    },
    "moves": 0.09
   },
   "arm_R": {
-   "use": 0.034,
+   "use": 0.037,
    "at": [
-    84.1,
+    84.6,
     2.2,
-    42.0
+    40.3
    ],
    "MPa": {
-    "along": 2.6,
+    "along": 2.7,
     "across": -0.1,
-    "shear": 0.2
+    "shear": 0.1
    },
    "moves": 0.0
   }
- },
- "model": "860e30aa"
+ }
 }

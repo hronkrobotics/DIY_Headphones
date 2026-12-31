@@ -119,7 +119,7 @@ class View:
 
 def arm_sheet():
     s = Sheet('arm', 'Arm', 'PET-CF', 'Print lying on a flat', '2:1, end 4:1', 1); a = arm(); D, Ff, R = ARM_D/2, ARM_F/2, BALL; end = arm_end(); tip = end.origin-end.y_dir*D
-    gw = T.code('made.py', r'p -= bow\(Pos\(0, q\+2\)\*Rectangle\(([\d.]+), 4\), a, b\)'); gz = ARM_D/2-T.code('made.py', r'q = ARM_D/2-([\d.]+); p -= bow')
+    gw = T.code('made.py', r'p -= bow\(Pos\(0, q\+2\)\*Rectangle\(([\d.]+), 4\), a, b\)'); gz = ARM_D/2-SLIM-T.code('made.py', r'q = ARM_D/2-SLIM-([\d.]+); p -= bow')
     v = View(s, a, (-1, 0, 0), (0, 0, 1), 2, (100, 58)); w = View(s, a, (0, 0, -1), (-1, 0, 0), 2, (100, 130)); um = sum(REACH)/2-(OPEN-STOP)
     e = View(s, arm_end(um).location.inverse()*a & box(-10, 10, -10, 10, -1, 1), (0, 0, 1), (0, -1, 0), 4, (240, 66), cut=((0, 0, 0), (0, 0, -1)))
     s.title(100, 14, 'SIDE: flat face towards you'); s.title(100, 103, 'From OUTSIDE'); s.title(240, 38, 'SECTION through the groove')
@@ -128,9 +128,9 @@ def arm_sheet():
     m = arm_end(ARM_ARC*.52).origin; s.leader(v(m), (v(m)[0]-16, 88), [f'[R{RHO:.1f}]'], False)
     s.leader(v(0, -R*.7, -R*.7), (46, 80), [f'S⌀{shaft(2*R)}'], False); q = arm_end(ARM_ARC*.7); q = v(q.origin-q.y_dir*D); s.fcf(q[0]+12, q[1]-19, 'profile', '0.20', ('A',), tip=q)
     s.datum(v(0, -R, 0), (v(0, -R, 0)[0]-9, 58), 'A')
-    s.dim(w(-Ff, tip.Y-12, 0), w(Ff, tip.Y-12, 0), w.box[2]+8, shaft(ARM_F), 'v'); s.datum(w(-Ff, 42, 0), (w(0, 42, 0)[0], w(-Ff, 0, 0)[1]-9), 'B')
+    s.dim(w(-Ff+2*SLIM, tip.Y-12, 0), w(Ff, tip.Y-12, 0), w.box[2]+8, shaft(ARM_F-2*SLIM), 'v'); s.datum(w(-Ff, 42, 0), (w(0, 42, 0)[0], w(-Ff, 0, 0)[1]-9), 'B')
     s.fcf(48, w(-Ff, 0, 0)[1]-13, 'flatness', '0.10', tip=w(-Ff, 18, 0)); s.fcf(100, w(Ff, 0, 0)[1]+8, 'parallelism', '0.15', ('B',), tip=w(Ff, 34, 0))
-    s.dim(e(-Ff, 0, 0), e(Ff, 0, 0), 96, shaft(ARM_F), where=e(0, 0, 0)[0]+30); s.leader(e(-D*.55, -D*.83, 0), (212, 48), [f'⌀{shaft(2*D)}'], False)
+    s.dim(e(-Ff+2*SLIM, 0, 0), e(Ff, 0, 0), 96, shaft(ARM_F-2*SLIM), where=e(0, 0, 0)[0]+30); s.leader(e(-D*.55, -D*.83, 0), (212, 48), [f'⌀{shaft(2*D-2*SLIM)}'], False)
     s.leader(e(ARM_ID/2*.7, -ARM_ID/2*.7, 0), (262, 46), [f'⌀{bore_(ARM_ID)}'])
     s.leader(e(0, gz, 0), (238, 114), ['Groove for the', 'stop screw', f'{gw:.1f} wide, floor', f'{shaft(gz)} from', 'the middle'])
     s.text(112, 158, 'Ball flats and shaft flats are one surface.', 'start'); s.text(112, 165, 'Lying on a table it touches everywhere.', 'start'); s.save()
@@ -203,7 +203,7 @@ def baffle_sheet():
     s.datum(z(PLATE, -36), (z(PLATE, 0)[0]-16, z(0, -36)[1]), 'A'); s.fcf(z(PLATE, 0)[0]-36, 30, 'flatness', '0.15', tip=z(PLATE, 40))
     s.dim(z(0, -46), z(PLATE, -46), e.box[3]+9, shaft(PLATE))
     m = MAG_AT[1]; q = p & box(-6, 6, m-5.2, m+4.4, -1, 5); c = View(s, q, (-1, 0, 0), (0, 0, -1), 5, (238, 146), cut=((0, 0, 0), (1, 0, 0))); s.title(238, 122, 'POCKET for a magnet'); f = lambda y, zz: c(0, y, zz); d = MAG_HOLE[0]
-    s.dim(f(m-d/2, 3), f(m+d/2, 3), 171, f'⌀{bore_(d)}', where=f(m, 0)[0]+34); s.dim(f(m+2, 0), f(m+2, MAG_SKIN), c.box[0]-6, f'{MAG_SKIN-.05:.2f}-{MAG_SKIN+.05:.2f}', 'v', where=f(m, 0)[1]-7)
+    s.dim(f(m-d/2, 1), f(m+d/2, 1), 171, f'⌀{bore_(d)}', where=f(m, 0)[0]+34); s.dim(f(m+d/2, 0), f(m+d/2, MAG_IN), c.box[0]-6, f'{MAG_IN-.05:.2f}-{MAG_IN+.1:.2f}', 'v', where=f(m, 0)[1]-7)
     s.fcf(134, 142, 'position', '⌀0.50', ('A', 'B')); s.text(134, 159, f'{len(MAG_DEG)}x, three ribs inside', 'start'); s.text(134, 166, f'leave a circle ⌀{bore_(MAG_HOLE[1])}', 'start')
     s.save()
 

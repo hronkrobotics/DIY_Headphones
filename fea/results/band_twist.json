@@ -3,6 +3,7 @@
  "text": "We grabbed one cup and turned it to the front. The band gives way: the cup moves 31 mm with 14 N, and nothing uses more than 77 % of its strength.",
  "peak": 0.773,
  "scale": 1,
+ "model": "bc95f7c0",
  "parts": {
   "shoulder_R": {
    "use": 0.36,
@@ -60,6 +61,5 @@
    },
    "moves": 8.03
   }
- },
- "model": "860e30aa"
+ }
 }

@@ -29,7 +29,7 @@ Do this before you print anything big. Cups printed for boards that do not work 
 - Multimeter, calipers and a kitchen scale
 - Wire stripper, side cutter, tweezers, flat pliers, and crimping pliers for PH 2.0 plugs
 - For the steel: a cutting disc or a triangular file, a flat file, safety glasses and work gloves
-- Sandpaper 240 and 400, strong tape
+- Sandpaper 240 and 400, strong tape, superglue gel and cling film
 
 > Everything else is in the [parts list](BOM.md).
 
@@ -45,6 +45,7 @@ Do this before you print anything big. Cups printed for boards that do not work 
 | --- | --- | --- | --- |
 | Cushion | foam thickness, step from the fabric to the magnets | `CU_T CU_BOSS` | 21.5, 2.3 |
 | | plastic plate around the magnets, half width and half height | `CU_FLANGE` | 35.4, 45.4 |
+| | middle of the magnet band, half width and half height | `MAG_AT` in `cad/made.py` | 28.0, 38.3 |
 | | basket: half size at the top, at its floor, depth | `BK_TOP BK_END BK_D` | 25.5 × 35.5, 19.8 × 30, 11.2 |
 | Speaker | diameter, height of the rim | `DR_D DR_FRAME` | 50, 7.7 |
 | | front mesh: diameter, how far it stands out | `DR_MESH_D DR_PROUD` | 46, 2.6 |
@@ -129,6 +130,7 @@ Start with one small part and measure it. After that you know that your plastic 
 | `light` | 1 | clear PETG | none |
 | `tool_body` `tool_yoke` `tool_knob` `tool_gauge`, to bend the steel | 1 each | PETG or PLA | none |
 | `test_plate`, for the sound tests | 1 | any | none |
+| `test_ring`, to try the cushion and its magnets | 1 | any | none |
 
 **Check:** No part has a crack between its layers when you try to bend it by hand.
 
@@ -147,7 +149,7 @@ Start with one small part and measure it. After that you know that your plastic 
 | steel strip in the slot of a shoulder | slides in by hand, hardly any wobble |
 | arm in a shoulder, with its soft ring | slides with light friction, does not rattle |
 | ball of the arm between two hinge halves with pads | turns smoothly, does not fall out |
-| magnet in one hole of the baffle | goes in with a firm push and stays |
+| magnet in one hole of the baffle | goes in with a light push, the glue comes later |
 | baffle in a shell | drops in, no gap around it |
 | outer plate in a shell | drops in, its edge stands out a little |
 | charger in its holder | slides in to the stop |
@@ -233,22 +235,23 @@ Two strips of spring steel press the cups on. They come straight from the shop. 
 
 Do this part twice, once for each side. Both sides are the same.
 
-### 13. Press the magnets into the baffle
+### 13. Glue the magnets into the baffle
 
 *Twice*
 
-![Step 13: Press the magnets into the baffle](docs/img/step_magnets.webp)
+![Step 13: Glue the magnets into the baffle](docs/img/step_magnets.webp)
 
-**You need:** `baffle`, cushion, 14 magnets 5 × 2 mm
+**You need:** `baffle`, cushion, 14 magnets 5 × 2 mm, glue, cling film
 
-1. Lay a cushion on the table with its magnets up.
-2. Put the baffle on it, the way it will sit later.
-3. Drop one magnet into each of the 14 holes. The cushion pulls it in, and it turns to its right side by itself.
-4. Press each magnet down to the bottom of its hole with a flat stick.
+1. Lay a cushion on the table with its magnets up, and put cling film over it. The film keeps the glue off.
+2. Try it without glue first: hold the baffle on the cushion. The basket goes through the opening, and the 14 holes lie over the magnetic band.
+3. Set 14 magnets on the film, one where each hole will be. The cushion turns each one to its right side by itself.
+4. Put a small drop of glue into each hole of the baffle.
+5. Lower the baffle onto the magnets and press it down until it lies flat. Let the glue dry, then lift it off and pull the film away.
 
-**Check:** Turn the baffle over: its front is flat, and no magnet falls out. The cushion snaps on by itself.
+**Check:** No magnet stands out of the baffle and none comes loose. The cushion snaps on by itself.
 
-> No glue. Three small ribs in each hole hold the magnet. If one is loose, put a strip of thin tape around it. Magnets of 5 × 3 mm fit too and hold about a third stronger. Keep them away from children and from bank cards.
+> Use superglue gel or two-part glue. Three small ribs in each hole hold the magnet while it dries. To get a magnet out again, push a paper clip through the small hole behind it. Not sure about your cushion? Print `test_ring` first, a thin slice of the baffle, and try it on. Keep magnets away from children and from bank cards.
 
 ### 14. Fix the speaker with its ring
 
@@ -344,7 +347,7 @@ Do this part twice. The hinge is a ball, held between two printed halves. Two sc
 
 **Check:** The ring sits in its groove all around.
 
-> This ring stops the arm from rattling in the headband.
+> Try the arm in the headband before you put the ring on: it has to slide freely and may rattle a little. If it sticks, sand the part that goes in. The ring then takes the rattle away.
 
 ### 20. Close the hinge
 

@@ -3,7 +3,7 @@
  "text": "We pressed with 5 kg in the middle of the outer plate. It moves 0.3 mm and uses 19 % of its strength.",
  "peak": 0.194,
  "scale": 5,
- "model": "860e30aa",
+ "model": "bc95f7c0",
  "parts": {
   "face_R": {
    "use": 0.194,

@@ -3,6 +3,7 @@
  "text": "We let the end of a strip lie loose in its slot with the real small gaps and bent it as far as when putting it on. The walls of the slot used 36 % of their strength.",
  "peak": 0.405,
  "scale": 1,
+ "model": "bc95f7c0",
  "parts": {
   "shoulder_R": {
    "use": 0.361,
@@ -46,6 +47,5 @@
    },
    "moves": 4.27
   }
- },
- "model": "860e30aa"
+ }
 }

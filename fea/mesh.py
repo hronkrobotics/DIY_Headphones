@@ -2,7 +2,7 @@
 Without names: only compares what is there and writes fea/results/mesh.json. 
 MILD: tests that find no balance with elements that long, they get a smaller step. FINE: tests that changed by more than 15 %, once more with shorter elements in the bodies that matter, run by the name 'fine'."""
 import json, os, pathlib, subprocess, sys, time
-ROOT = pathlib.Path(__file__).resolve().parent.parent; F, MILD = 1.42, dict(arm_out=1.2, arm_front=1.2); OLD = ROOT/'fea/results'; FINE = dict(hinge_stop='1,.6,.6,.7')                                        # shell, inner half, outer half, arm
+ROOT = pathlib.Path(__file__).resolve().parent.parent; F, MILD = 1.42, dict(arm_out=1.2, arm_front=1.2); OLD = ROOT/'fea/results'; FINE = dict(hinge_stop='1,.6,.6,.7', arm_pull='.75')                                        # shell, inner half, outer half, arm
 RUNS = dict(band_worn='band.py stretch', band_open='band.py large', band_pocket='band.py pocket', band_lock='band.py lock', band_twist='band.py twist', hinge_clamp='arm.py clamp', arm_out='arm.py sideways', arm_front='arm.py sideways', arm_pull='arm.py pull', hinge_stop='arm.py stop',
             cup_thumb='cup.py thumb', cup_button='cup.py button', cup_usb='cup.py usb', cup_bag='cup.py bag', cup_cushion='cup.py cushion', cup_screw='cup.py screw', drop_face='drop.py face', drop_front='drop.py front', drop_top='drop.py top', drop_bottom='drop.py bottom')
 sys.path.insert(0, str(ROOT/'fea')); from page import part

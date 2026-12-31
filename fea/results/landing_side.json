@@ -1,17 +1,17 @@
 {
- "model": "860e30aa",
+ "model": "bc95f7c0",
  "title": "Landing flat on one ear cup",
- "text": "The cups reach the end of their hinges so hard that a hinge half is likely to crack. The steel stays as it is.",
- "peak": 3.65,
+ "text": "The cups reach the end of their hinges so hard that a hinge half is likely to crack. The steel may stay bent.",
+ "peak": 3.85,
  "parts": {
   "hinge": {
-   "use": 3.652
+   "use": 3.853
   },
   "arm": {
-   "use": 0.217
+   "use": 0.241
   },
   "steel": {
-   "use": 0.993,
+   "use": 1.009,
    "stays": 0.0
   }
  }

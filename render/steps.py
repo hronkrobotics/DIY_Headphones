@@ -50,7 +50,7 @@ PICS = {
  'cut': dict(frame='world', side='R', done=['gauge'], new={'finished': (0, 0, 0)}, view=[0, -.55, 1.3], h=700, shadow=1, arrows=[]),
  'inserts_shell': dict(frame='in', side='L', done=['shell_L'], new={'inserts_baffle_L': (0, 0, 24), 'inserts_hinge_L': (0, 0, 24), 'inserts_tray_L': (0, 0, 24)}, view=[.3, -1, 1.35]),
  'inserts_baffle': dict(frame='out', side='R', done=['baffle_R'], new={'inserts_driver_R': (0, 0, 22)}, view=[.3, -1, .95]),
- 'magnets': dict(frame='out', side='R', done=CUSH('R')+['baffle_R'], new={'holders_R': (0, 0, 30)}, view=[.3, -1, .95]),
+ 'magnets': dict(frame='out', side='R', done=CUSH('R')+['holders_R'], new={'baffle_R': (0, 0, 34)}, view=[.3, -1, .95]),
  'driver': dict(frame='out', side='R', done=['baffle_R', 'inserts_driver_R', 'holders_R'], new={'driver_R': (0, 0, 32), 'clamp_R': (0, 0, 50), 'driver_screws_R': (0, 0, 66)}, view=[.3, -1, .6]),
  'speaker_plug': dict(frame='out', side='R', done=['baffle_R', 'inserts_driver_R', 'holders_R', 'driver_R', 'clamp_R', 'driver_screws_R'], new={'cable_R_driver': (0, 0, 0), 'plugm_R': (0, 0, 0)}, point={'plugm_R': (20, 0, 8)}, view=[.5, -1, .8]),
  'pads': dict(frame='in', side='R', done=[], new={'socket_out_R': (-20, 0, 0), 'pad_out_R': (-20, 0, 17), 'socket_in_R': (20, 0, 0), 'pad_in_R': (20, 0, 17)}, turn={'socket_in_R': 180, 'pad_in_R': 180}, rest={'pad_out_R': (-20, 0, 0), 'pad_in_R': (20, 0, 0)}, still=('socket_out_R', 'socket_in_R'), paint={'pad_out_R': 'accent', 'pad_in_R': 'accent', 'socket_out_R': 'done', 'socket_in_R': 'done'}, view=[.2, -1, 1.0], h=760),

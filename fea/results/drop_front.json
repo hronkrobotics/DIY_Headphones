@@ -1,143 +1,143 @@
 {
  "title": "Dropped on its front",
- "text": "One cup fell 1.2 m onto a wooden floor and landed on its front. The part hit hardest is the outer shell, at 136 % of what it can take in one knock.",
- "peak": 1.361,
+ "text": "One cup fell 1.2 m onto a wooden floor and landed on its front. The part hit hardest is the plate that holds the driver, at 183 % of what it can take in one knock.",
+ "peak": 1.832,
  "scale": 1,
- "model": "860e30aa",
+ "model": "bc95f7c0",
  "parts": {
   "shell_L": {
-   "use": 2.641,
-   "at": [
-    -88.3,
-    4.8,
-    49.4
-   ],
-   "MPa": {
-    "along": 118.9,
-    "across": -117.7,
-    "shear": 83.2
-   },
-   "moves": 3.62,
-   "cup": [
-    -4.8,
-    49.4,
-    20.0
-   ],
-   "joint": 0.0,
-   "to": [
-    "socket_out_L"
-   ],
-   "away": 1.361,
-   "away_at": [
-    39.8,
-    -3.7,
-    13.7
-   ],
-   "floor": false
-  },
-  "baffle_L": {
-   "use": 1.614,
-   "at": [
-    -71.6,
-    -41.5,
-    4.6
-   ],
-   "MPa": {
-    "along": 25.9,
-    "across": 63.9,
-    "shear": 24.2
-   },
-   "moves": 2.71,
-   "cup": [
-    41.5,
-    4.6,
-    3.2
-   ],
-   "joint": 0.0,
-   "to": [
-    "shell_L"
-   ],
-   "away": 1.335,
-   "away_at": [
-    24.8,
-    4.7,
-    3.5
-   ],
-   "floor": false
-  },
-  "face_L": {
-   "use": 1.358,
+   "use": 2.238,
    "at": [
     -104.4,
-    20.9,
-    14.2
+    -18.2,
+    -34.9
    ],
    "MPa": {
-    "along": 17.2,
-    "across": 51.3,
-    "shear": 23.3
+    "along": 90.1,
+    "across": -107.3,
+    "shear": 70.5
    },
-   "moves": 3.6,
+   "moves": 3.22,
    "cup": [
-    -20.9,
-    14.2,
+    18.2,
+    -34.9,
     36.1
    ],
    "joint": 0.0,
    "to": [
     "cradle_L"
    ],
-   "away": 0.318,
+   "away": 1.492,
    "away_at": [
-    23.6,
-    16.5,
-    37.5
+    39.0,
+    13.7,
+    15.0
+   ],
+   "floor": false
+  },
+  "baffle_L": {
+   "use": 1.832,
+   "at": [
+    -72.2,
+    -7.0,
+    48.3
+   ],
+   "MPa": {
+    "along": 34.8,
+    "across": 71.8,
+    "shear": 28.3
+   },
+   "moves": 2.96,
+   "cup": [
+    7.0,
+    48.3,
+    3.8
+   ],
+   "joint": 0.0,
+   "to": [
+    "shell_L"
+   ],
+   "away": 1.832,
+   "away_at": [
+    22.8,
+    11.6,
+    4.5
+   ],
+   "floor": false
+  },
+  "face_L": {
+   "use": 1.344,
+   "at": [
+    -104.4,
+    24.2,
+    16.3
+   ],
+   "MPa": {
+    "along": 26.6,
+    "across": 38.2,
+    "shear": 32.8
+   },
+   "moves": 3.2,
+   "cup": [
+    -24.2,
+    16.3,
+    36.1
+   ],
+   "joint": 0.0,
+   "to": [
+    "cradle_L"
+   ],
+   "away": 0.186,
+   "away_at": [
+    27.7,
+    7.6,
+    39.3
    ],
    "floor": false
   },
   "cradle_L": {
-   "use": 2.035,
+   "use": 1.634,
    "at": [
     -104.4,
-    -18.4,
-    -34.8
+    19.3,
+    -34.0
    ],
    "MPa": {
-    "along": 50.4,
-    "across": 80.0,
-    "shear": 16.5
+    "along": 108.1,
+    "across": -59.9,
+    "shear": 46.9
    },
-   "moves": 3.7,
+   "moves": 3.43,
    "cup": [
-    18.4,
-    -34.8,
+    -19.3,
+    -34.0,
     36.1
    ],
    "joint": 0.0,
    "to": [
     "shell_L"
    ],
-   "away": 0.57,
+   "away": 0.56,
    "away_at": [
-    19.7,
+    -19.7,
     21.1,
     36.1
    ],
    "floor": false
   },
   "socket_out_L": {
-   "use": 1.974,
+   "use": 1.466,
    "at": [
-    -87.3,
+    -87.4,
     4.7,
     50.1
    ],
    "MPa": {
-    "along": 246.7,
-    "across": -101.5,
-    "shear": 44.7
+    "along": 122.5,
+    "across": -51.0,
+    "shear": 42.1
    },
-   "moves": 2.97,
+   "moves": 2.85,
    "cup": [
     -4.7,
     50.1,
@@ -147,57 +147,57 @@
    "to": [
     "shell_L"
    ],
-   "away": 0.59,
+   "away": 0.522,
    "away_at": [
-    0.4,
+    1.3,
     49.5,
-    22.9
+    22.6
    ],
    "floor": false
   },
   "socket_in_L": {
-   "use": 0.148,
+   "use": 0.128,
    "at": [
-    -78.9,
-    4.9,
-    40.1
+    -76.5,
+    -0.4,
+    42.7
    ],
    "MPa": {
-    "along": 4.4,
-    "across": 5.0,
-    "shear": 2.4
+    "along": 16.0,
+    "across": -2.8,
+    "shear": 2.6
    },
-   "moves": 3.1,
+   "moves": 3.16,
    "cup": [
-    -4.9,
-    40.1,
-    10.6
+    0.4,
+    42.7,
+    8.1
    ],
    "joint": 0.0,
    "to": [
     "pad_in_L"
    ],
-   "away": 0.144,
+   "away": 0.116,
    "away_at": [
     -6.7,
-    40.5,
+    46.9,
     9.0
    ],
    "floor": false
   },
   "usb_tray_L": {
-   "use": 0.109,
+   "use": 0.093,
    "at": [
     -93.7,
     28.9,
     -35.4
    ],
    "MPa": {
-    "along": 8.4,
-    "across": 2.9,
-    "shear": 2.4
+    "along": 2.3,
+    "across": 2.6,
+    "shear": 1.9
    },
-   "moves": 3.11,
+   "moves": 2.82,
    "cup": [
     -28.9,
     -35.4,
@@ -207,7 +207,7 @@
    "to": [
     "shell_L"
    ],
-   "away": 0.047,
+   "away": 0.043,
    "away_at": [
     -18.2,
     -24.9,
@@ -216,32 +216,32 @@
    "floor": false
   },
   "clamp_L": {
-   "use": 0.092,
+   "use": 0.097,
    "at": [
     -90.6,
     -15.9,
-    21.1
+    21.2
    ],
    "MPa": {
-    "along": 4.4,
-    "across": -1.4,
-    "shear": 2.6
+    "along": 4.3,
+    "across": 2.8,
+    "shear": 2.0
    },
-   "moves": 2.81,
+   "moves": 3.06,
    "cup": [
     15.9,
-    21.1,
+    21.2,
     22.3
    ],
    "joint": 0.0,
    "to": [
     "driver"
    ],
-   "away": 0.052,
+   "away": 0.05,
    "away_at": [
-    15.8,
-    22.6,
-    23.4
+    15.9,
+    22.8,
+    23.3
    ],
    "floor": false
   }

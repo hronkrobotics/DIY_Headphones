@@ -70,13 +70,13 @@ def fits(printer):
     R = {}
     # a) arm in the shoulder
     cd, cf = ARM_D+2*SLIDE, ARM_F+2*SLIDE; Lmin = engaged(fit.OUT[1])
-    v = dict(HD=hole(cd), D=out(ARM_D), HF=hole(cf), F=out(ARM_F), bow=(0, fl*Lmin/100))
-    R['a_arm_slides'] = res(lambda x: np.minimum(x['HD']-x['D'], x['HF']-x['F'])-x['bow'], v, 2*SLIDE, lambda s: s <= 0)
+    v = dict(HD=hole(cd), D=out(ARM_D-2*SLIM), HF=hole(cf), F=out(ARM_F-2*SLIM), bow=(0, fl*Lmin/100))
+    R['a_arm_slides'] = res(lambda x: np.minimum(x['HD']-x['D'], x['HF']-x['F'])-x['bow'], v, 2*(SLIDE+SLIM), lambda s: s <= 0)
     for name, o in (('short', fit.OUT[0]), ('long', fit.OUT[1])):
         Le = engaged(o); lever = reach(o)+PIN_Y+Le/2
-        R[f'a_wobble_{name}'] = dict(res(lambda x: np.maximum(x['HF']-x['F'], 0)/Le*lever, dict(HF=hole(cf), F=out(ARM_F)), 2*SLIDE/Le*lever), engaged=round(Le, 1), lever=round(lever, 1))
+        R[f'a_wobble_{name}'] = dict(res(lambda x: np.maximum(x['HF']-x['F'], 0)/Le*lever, dict(HF=hole(cf), F=out(ARM_F-2*SLIM)), 2*(SLIDE+SLIM)/Le*lever), engaged=round(Le, 1), lever=round(lever, 1))
     flat_len = 2*math.sqrt((ARM_D/2)**2-(ARM_F/2)**2)
-    R['a_twist_deg'] = res(lambda x: np.degrees(np.maximum(x['HF']-x['F'], 0)/flat_len), dict(HF=hole(cf), F=out(ARM_F)), math.degrees(2*SLIDE/flat_len))
+    R['a_twist_deg'] = res(lambda x: np.degrees(np.maximum(x['HF']-x['F'], 0)/flat_len), dict(HF=hole(cf), F=out(ARM_F-2*SLIM)), math.degrees(2*(SLIDE+SLIM)/flat_len))
     # b) ball, two halves, pads
     sn = math.sin(math.radians(sum(SEAT)/2)); face = C['half_face']; sq = .2
     v = dict(rb=pm(BALL, t/2), pA=out(PAD), pB=out(PAD), rsA=((hole(2*(BALL+PAD))[0])/2, (hole(2*(BALL+PAD))[1])/2), rsB=((hole(2*(BALL+PAD))[0])/2, (hole(2*(BALL+PAD))[1])/2),
@@ -122,7 +122,7 @@ def fits(printer):
     mag = pm(MAG[0], .1); f_ = lambda v: (v[0]+.05, v[1]+.05)                                            # the holes are short and open, so they come out a little less small
     R['f_magnet_grip'] = res(lambda x: x['m']-x['ribs'], dict(m=mag, ribs=f_(hole(MAG_HOLE[1]))), MAG[0]-MAG_HOLE[1], lambda s: s <= 0)
     R['f_magnet_room'] = res(lambda x: x['H']-x['m'], dict(H=f_(hole(MAG_HOLE[0])), m=mag), MAG_HOLE[0]-MAG[0], lambda s: s < 0)
-    R['f_magnet_gap'] = res(lambda x: x['skin'], dict(skin=pm(MAG_SKIN, .05 if printer == 'tuned' else .1)), MAG_SKIN)
+    R['f_magnet_gap'] = res(lambda x: x['skin'], dict(skin=pm(MAG_LOW, .05 if printer == 'tuned' else .1)), MAG_LOW)
     # g) outer plate
     R['g_plate_in_recess'] = res(lambda x: x['H']-x['S'], dict(H=hole(2*FA), S=out(2*(FA-C['recess_gap']))), 2*C['recess_gap'], lambda s: s < 0)
     board_pos = .1

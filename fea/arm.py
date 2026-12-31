@@ -48,7 +48,7 @@ def pull(N=80):
     ax = outside(5.5); screw = pieces()['set_screw_R'][0]; tip = at(5.5)+ax*((screw-at(5.5))@ax).max(); d = OUT_MAX+.13; down = np.array([np.cos(turn(BALL0[None])[0]+d/RHO), 0, -np.sin(turn(BALL0[None])[0]+d/RHO)])
     side = lambda c: np.linalg.norm((c-tip)-np.outer((c-tip)@ax, ax), axis=1)                                           # distance from the axis of the stop screw
     m = longest((3, 2), ['set_screw_R'], dict(tip=lambda c, n, w: of(w, 'set_screw_R') & ((c-tip)@ax > -.9), end=lambda c, n, w: of(w, 'arm_R') & (side(c) < 2.4) & ((c-tip)@ax > -1.2) & ((c-tip)@ax < .6)), d)
-    got = run(m, lambda r: abs(np.dot(r.force['ball'], down)), fix={'held': 'xyz'}, move={'ball': (down[0]*.4, None, down[2]*.4)}, contact=[('tip', 'end', 0), ('slide', 'bore', .02)], steps=[.25, .5, .75, 1])
+    got = run(m, lambda r: abs(np.dot(r.force['ball'], down)), fix={'held': 'xyz'}, move={'ball': (down[0]*.4, None, down[2]*.4)}, contact=[('tip', 'end', 0), ('slide', 'bore', .02)], steps=[.25, .5, .75, 1], noise=.005, quiet='loud' not in sys.argv)          # noise: at the first touch the forces are almost zero and the contact flickers
     f, r = got[-1]; r = close(got, N); say(f'pull {N} N (from step {r.force0:.0f} N); 100 % at about {N/r.peak:.0f} N', r)
     if K == 1: r.save('arm_pull', 'Cup pulled down', f'With the arm fully out, the cup was pulled down with {N} N, about the weight of {N/9.81:.0f} kg, against the little stop screw. The most loaded spot used {100*r.peak:.0f} % of its strength.', view=(-.6, 1, .2))
 def turned(lean, top):

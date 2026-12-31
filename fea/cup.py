@@ -97,8 +97,9 @@ def cushion():
     c = Cup('R')
     def boss(d): t = math.radians(d); q = (abs(math.cos(t)/33)**N+abs(math.sin(t)/43)**N)**(-1/N); return np.array([q*math.cos(t), q*math.sin(t)])
     B_ = [boss(d) for d in (62, 118, 204, 232, 308, 336)]; dist = lambda p: np.min([np.linalg.norm(p[:, :2]-b, axis=1) for b in B_], axis=0)
+    Q = json.loads((OUT/'geo.json').read_text())['magnets']; near = lambda p: np.min([np.hypot(p[:, 0]-x, p[:, 1]-y) for x, y in Q], axis=0)          # the glue under the magnets pulls on the sloped bottoms of the holes
     m = Model([['baffle_R']], dict(screws=c.face('baffle_R', lambda p, n: (dist(p) < 3.35) & (p[:, 2] > 0) & (p[:, 2] < 1.75) & (n[:, 2] < -.3)),
-        floor=c.face('baffle_R', lambda p, n: (abs(p[:, 2]-MAG_SKIN) < .06) & (n[:, 2] > .9))), edge=2.5*K, eps=.05)
+        floor=c.face('baffle_R', lambda p, n: (near(p) < 2.7) & (p[:, 2] > MAG_IN-.02) & (p[:, 2] < MAG_IN+2) & (n[:, 2] < -.5))), edge=2.5*K, eps=.05)
     r = m.press(dict(screws='xyz'), dict(floor=c.d((0, 0, -60)))); show(r, c, 'cushion 60 N')
     save(r, c, 'cup_cushion', 'Pulling the cushion off', f'We pulled on the magnets in their pockets with 6 kg, held only by the six screws. The ring bends {r.parts["baffle_R"]["moves"]:.2f} mm and uses {100*r.peak:.0f} % of its strength.', (.5, .5, -1), scale=10)
 def screw():

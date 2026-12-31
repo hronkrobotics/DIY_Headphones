@@ -21,7 +21,7 @@ About **C$310** for one pair if you buy everything new in single pieces. The spe
 | Plugs: PH 2.0 mm with 4 pins (2 pairs) and 2 pins (1 pair), 1.25 mm with 2 pins (2 pairs) | 1 set | C$10 | Sold as "male and female" pairs. These are plugs A to E in [Wiring](WIRING.md#what-plugs-into-what). |
 | Braided sleeve, 3 mm | 0.5 m | C$3 | The kind that stretches. |
 | Heat-shrink tube, cable ties 2.5 mm wide | 1 set | C$5 | |
-| Magnets, round, 5 × 2 mm, N35 or stronger | 28 | C$8 | Neodymium, sold in bags of 50. 5 × 3 mm fits too and holds stronger. |
+| Magnets, round, 5 × 2 mm, N35 or stronger | 28 | C$8 | Neodymium, sold in bags of 50. N52 holds stronger. Thicker ones do not fit. |
 | Spring steel strip, 8 × 0.8 mm | 1 m | C$15 | Hardened (often called 65Mn or C75S), sold as a straight strip or a loose roll. You need half of it, the rest is for practice. |
 | Ball bearings 608 (3), hex bolts M8 × 40 with nuts (4) | 1 set | C$8 | Only for the bending tool. 608 are the bearings of skate wheels. |
 | M3 heat-set inserts, 4.1 mm hole, at most 5 mm long | 25 | C$6 | |

@@ -17,7 +17,7 @@ def air(P, c):
     return dome(Z_LIP, Z_FACE).volume/1000-well-sum(volume(P[p]) for p in inside), well
 def bed(n):
     "the way each part lies on the printer"
-    t = dict(baffle=Location(), shell_right=Location(), shell_left=Location(), face_right=Rot(180, 0, 0), face_left=Rot(180, 0, 0), cradle=Location(), usb_tray=Rot(-90, 0, 0), clamp=Location(), arm=Rot(0, 90, 0), socket=Rot(180, 0, 0), socket_nose=Rot(180, 0, 0), light=Rot(180, 0, 0), mesh=Location(), pad=Location(), test_plate=Rot(180, 0, 0), tool_body=Location(), tool_yoke=Rot(0, 90, 0), tool_knob=Rot(180, 0, 0), tool_gauge=Location()).get(n)
+    t = dict(baffle=Location(), shell_right=Location(), shell_left=Location(), face_right=Rot(180, 0, 0), face_left=Rot(180, 0, 0), cradle=Location(), usb_tray=Rot(-90, 0, 0), clamp=Location(), arm=Rot(0, 90, 0), socket=Rot(180, 0, 0), socket_nose=Rot(180, 0, 0), light=Rot(180, 0, 0), mesh=Location(), pad=Location(), test_plate=Rot(180, 0, 0), test_ring=Rot(180, 0, 0), tool_body=Location(), tool_yoke=Rot(0, 90, 0), tool_knob=Rot(180, 0, 0), tool_gauge=Location()).get(n)
     if n == 'shoulder': q = band.station(0); t = Plane(origin=(0, 0, 0), x_dir=q.x_dir, z_dir=q.z_dir).location.inverse()                  # stands on its lower end
     if n == 'slide_ring': t = made.arm_end(made.RING[0]+.1).location.inverse()                                   # its lower end is flat on the plate
     if n.startswith('cover'): q = band.station(band.LID_S); t = Plane(origin=(0, 0, 0), x_dir=q.x_dir, z_dir=q.z_dir).location.inverse()
@@ -43,7 +43,7 @@ def bending_tool():
     return Compound(label='Bending tool', children=K)
 def write(n):
     "one part as STEP and as STL, the way it lies on the printer"
-    s = FLAT[n]() if n in FLAT else import_brep(str(next(CACHE.glob(f'{n}+*+{stamp(n)}.brep')))); export_step(s, str(OUT/f'step/{n}.step')); f = OUT/f'stl/{n}.stl'; mesh = closed_mesh(turn(n, s), f, (.02, .12), (.02, .1), (.01, .1), (.01, .06)); v = volume({0: s})
+    s = FLAT[n]() if n in FLAT else import_brep(str(next(CACHE.glob(f'{n}+*+{stamp(n)}.brep')))); export_step(s, str(OUT/f'step/{n}.step')); f = OUT/f'stl/{n}.stl'; mesh = closed_mesh(turn(n, s), f, (.02, .12), (.02, .1), (.01, .1), (.01, .06), (.007, .06), (.01, .04), (.005, .03)); v = volume({0: s})
     assert mesh.is_watertight and abs(mesh.volume/1000/v-1) < .02, f'{n}: the print file has a hole or a wrong face, {mesh.volume/1000:.2f} instead of {v:.2f} cm3'; return n
 def write_tool(): export_step(bending_tool(), str(OUT/'step/bending_tool.step'))
 if __name__ == '__main__':

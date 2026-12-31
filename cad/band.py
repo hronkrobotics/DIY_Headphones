@@ -111,7 +111,7 @@ def cover_right(): return cover('R')
 def cover_left(): return cover('L')
 def set_screw():
     "M3 x 3. Its tip runs in the groove of the arm, so the arm cannot fall out"
-    z = ARM_D/2-.65; return on(5.5)*(cyl(0, 0, z, z+3, 2.95)-extrude(Pos(0, 0, z+1.55)*RegularPolygon(.75, 6, major_radius=False), 3))
+    z = ARM_D/2-SLIM-.65; return on(5.5)*(cyl(0, 0, z, z+3, 2.95)-extrude(Pos(0, 0, z+1.55)*RegularPolygon(.75, 6, major_radius=False), 3))
 def steel():
     "one of the two strips. Between the shoulders it has the radius it was bent to, the slots of the shoulders hold its ends on their arc. The ears of the two lids sit in its notches"
     K = (END-GRIP, END-GRIP/2, END, HALF, LEN-END, LEN-END+GRIP/2, LEN-END+GRIP); up, lo = ([on(s, RAIL_Y-STEEL[0]/2, o-IN).origin for s in K] for o in (-STEEL[1]/2, STEEL[1]/2)); arcs = lambda P: [Edge.make_three_point_arc(*P[i:i+3]) for i in (0, 2, 4)]

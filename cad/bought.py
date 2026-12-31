@@ -8,7 +8,7 @@ def cushion_foam():
     return loft_z([(z, a, b, CU_N) for z, a, b in out]) - loft_z([(z, a, b, CU_N) for z, a, b in inn])
 def cushion_frame():
     "plastic flange and basket"
-    p = slab(*CU_FLANGE, Z_LIP, -.6) - slab(24.6, 34.6, Z_LIP-1, 0)
+    p = slab(*CU_FLANGE, Z_LIP, -.6) - slab(BK_TOP[0]-.9, BK_TOP[1]-.9, Z_LIP-1, 0)
     w = loft_z([(-.6, BK_TOP[0]+.2, BK_TOP[1]+.2, N), (0, *BK_TOP, N), (BK_D, *BK_END, 2.8)]) - loft_z([(-.7, BK_TOP[0]-1, BK_TOP[1]-1, N), (BK_D+.01, BK_END[0]-1.5, BK_END[1]-1.5, 2.8)])
     for sx in (1, -1):
         for y in (-12.7, 12.7):

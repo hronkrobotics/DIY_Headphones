@@ -3,6 +3,7 @@
  "text": "We pulled the cups as far apart as it takes to put them on a wide head. The steel uses 63 % of its strength.",
  "peak": 0.628,
  "scale": 1,
+ "model": "bc95f7c0",
  "parts": {
   "shoulder_R": {
    "use": 0.545,
@@ -46,6 +47,5 @@
    },
    "moves": 18.53
   }
- },
- "model": "860e30aa"
+ }
 }

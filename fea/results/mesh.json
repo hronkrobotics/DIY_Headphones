@@ -1,5 +1,5 @@
 {
- "model": "860e30aa",
+ "model": "bc95f7c0",
  "factor": 1.42,
  "tests": {
   "band_worn": {
@@ -35,33 +35,34 @@
   "hinge_clamp": {
    "factor": 1.42,
    "usual": 0.078,
-   "larger": 0.079,
-   "change": 0.013
+   "larger": 0.083,
+   "change": 0.064
   },
   "arm_out": {
    "factor": 1.2,
-   "usual": 0.308,
-   "larger": 0.291,
-   "change": -0.055
+   "usual": 0.401,
+   "larger": 0.308,
+   "change": -0.232
   },
   "arm_front": {
    "factor": 1.2,
-   "usual": 0.301,
-   "larger": 0.282,
-   "change": -0.063
+   "usual": 0.291,
+   "larger": 0.302,
+   "change": 0.038
   },
   "arm_pull": {
    "factor": 1.42,
-   "usual": 0.883,
-   "larger": 0.814,
-   "change": -0.078
+   "usual": 0.701,
+   "larger": 0.835,
+   "change": 0.191,
+   "finer": 0.681
   },
   "hinge_stop": {
    "factor": 1.42,
-   "usual": 1.008,
-   "larger": 0.822,
-   "change": -0.185,
-   "finer": 0.961
+   "usual": 0.979,
+   "larger": 1.437,
+   "change": 0.468,
+   "finer": 0.946
   },
   "cup_thumb": {
    "factor": 1.42,
@@ -89,39 +90,39 @@
   },
   "cup_cushion": {
    "factor": 1.42,
-   "usual": 0.065,
-   "larger": 0.068,
-   "change": 0.046
+   "usual": 0.067,
+   "larger": 0.061,
+   "change": -0.09
   },
   "cup_screw": {
    "factor": 1.42,
-   "usual": 0.235,
-   "larger": 0.233,
-   "change": -0.009
+   "usual": 0.236,
+   "larger": 0.219,
+   "change": -0.072
   },
   "drop_face": {
    "factor": 1.42,
-   "usual": 1.174,
-   "larger": 1.066,
-   "change": -0.092
+   "usual": 1.625,
+   "larger": 1.518,
+   "change": -0.066
   },
   "drop_front": {
    "factor": 1.42,
-   "usual": 1.361,
-   "larger": 1.336,
-   "change": -0.018
+   "usual": 1.832,
+   "larger": 1.389,
+   "change": -0.242
   },
   "drop_top": {
    "factor": 1.42,
-   "usual": 1.857,
-   "larger": 1.996,
-   "change": 0.075
+   "usual": 2.067,
+   "larger": 1.644,
+   "change": -0.205
   },
   "drop_bottom": {
    "factor": 1.42,
-   "usual": 1.992,
-   "larger": 1.786,
-   "change": -0.103
+   "usual": 1.927,
+   "larger": 1.589,
+   "change": -0.175
   }
  }
 }

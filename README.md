@@ -27,7 +27,7 @@ No carbon fibre for the right cup, because it can block Bluetooth. [Step 6](BUIL
 
 - **The band is the spring.** Two thin strips of spring steel hide in the edges of the soft mesh and press the cups on gently. A [printed tool](BUILD.md#part-3-bend-the-springs) gives them their curve. If it is too tight or too loose for you, roll them once more.
 - **The hinge is a ball.** The arm ends in a ball that sits between two printed halves, like a phone holder in a car. Two screws set how easily the cup tilts. At both ends of its swing the arm stops against these halves, not against the thin shell.
-- **The cushion clicks on.** These common oval cushions have magnets on their back, and small round magnets in the cup catch them. They are pressed in, without glue.
+- **The cushion clicks on.** These common oval cushions have magnets on their back, and small round magnets in the cup catch them. They sit right under the cushion, so nothing lies between them.
 - **The whole cup is the air space behind the speaker.** That gives more bass than a small box inside the cup.
 - **Both sides weigh nearly the same.** The boards sit in the right cup, the battery beside its charger in the left one. Four thin wires in the headband join them.
 - **Everything opens with a hex key.** The screws hide under the cushions. Battery, speakers and headband have [plugs](WIRING.md#what-plugs-into-what).

@@ -3,6 +3,7 @@
  "text": "We pushed a button with 3 kg and the power switch with 4 kg. The wall moves at most 0.1 mm and uses 18 % of its strength.",
  "peak": 0.182,
  "scale": 5,
+ "model": "bc95f7c0",
  "parts": {
   "shell_L": {
    "use": 0.182,
@@ -32,6 +33,5 @@
    },
    "moves": 0.01
   }
- },
- "model": "860e30aa"
+ }
 }

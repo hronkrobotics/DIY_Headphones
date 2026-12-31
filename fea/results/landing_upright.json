@@ -1,17 +1,17 @@
 {
- "model": "860e30aa",
+ "model": "bc95f7c0",
  "title": "Landing on the bottom of both cups",
  "text": "The headband and the hinges hold, and nothing stays bent.",
  "peak": 0.48,
  "parts": {
   "hinge": {
-   "use": 0.48
+   "use": 0.482
   },
   "arm": {
-   "use": 0.171
+   "use": 0.195
   },
   "steel": {
-   "use": 0.663,
+   "use": 0.685,
    "stays": 0.0
   }
  }

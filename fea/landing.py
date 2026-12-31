@@ -23,7 +23,7 @@ MASS_CUP = np.array([MASS['right'], MASS['left']]); IN_CUP = MASS_CUP*(64**2+104
 STEP = 2.6 if 'fine' in sys.argv else 4.                                  # length of an element
 
 # ---------------------------------------------------------------------------------------------- the shape at rest
-def arm_section(D=ARM_D, F=ARM_F, ID=ARM_ID):
+def arm_section(D=ARM_D-2*SLIM, F=ARM_F-2*SLIM, ID=ARM_ID):
     "round with two flat sides and a hole: area, I, section modulus"
     g = np.linspace(-D/2, D/2, 801); X, Y = np.meshgrid(g, g); sec = (X*X+Y*Y <= (D/2)**2) & (np.abs(Y) <= F/2) & (X*X+Y*Y >= (ID/2)**2); da = (g[1]-g[0])**2
     I = (X**2*sec).sum()*da; return sec.sum()*da, I, I/(D/2)

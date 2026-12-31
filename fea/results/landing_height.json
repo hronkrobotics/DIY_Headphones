@@ -1,6 +1,6 @@
 {
  "top": {
-  "hinge": 26,
+  "hinge": 28,
   "arm": null,
   "steel": 18
  },
@@ -12,12 +12,12 @@
  "side": {
   "hinge": 18,
   "arm": null,
-  "steel": null
+  "steel": 118
  },
  "upright": {
   "hinge": null,
   "arm": null,
   "steel": null
  },
- "model": "860e30aa"
+ "model": "bc95f7c0"
 }

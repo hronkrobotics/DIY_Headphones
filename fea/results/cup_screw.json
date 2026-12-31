@@ -1,37 +1,37 @@
 {
  "title": "A screw done up tight",
  "text": "We let one screw clamp the back plate to its post with 30 kg. The post and the hole for the screw head use at most 24 % of their strength.",
- "peak": 0.235,
+ "peak": 0.236,
  "scale": 10,
+ "model": "bc95f7c0",
  "parts": {
   "shell_R": {
-   "use": 0.235,
+   "use": 0.236,
    "at": [
-    76.0,
-    22.0,
-    37.7
+    76.3,
+    20.9,
+    35.8
    ],
    "MPa": {
-    "along": 1.0,
-    "across": 6.1,
-    "shear": 2.8
+    "along": 0.4,
+    "across": 5.0,
+    "shear": 3.8
    },
    "moves": 0.01
   },
   "baffle_R": {
-   "use": 0.215,
+   "use": 0.168,
    "at": [
     68.4,
-    22.2,
-    40.0
+    21.8,
+    40.4
    ],
    "MPa": {
-    "along": 4.0,
-    "across": -5.1,
-    "shear": 4.7
+    "along": 3.0,
+    "across": -8.7,
+    "shear": 3.6
    },
    "moves": 0.01
   }
- },
- "model": "860e30aa"
+ }
 }

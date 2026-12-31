@@ -3,7 +3,7 @@
  "text": "We laid 30 kg on one cup resting on its cushion. The plate sinks 1.1 mm and the most loaded spot uses 54 % of its strength.",
  "peak": 0.543,
  "scale": 5,
- "model": "860e30aa",
+ "model": "bc95f7c0",
  "parts": {
   "face_R": {
    "use": 0.543,
@@ -20,30 +20,30 @@
    "moves": 1.05
   },
   "shell_R": {
-   "use": 0.483,
+   "use": 0.426,
    "at": [
-    97.8,
-    37.2,
-    -9.8
+    99.5,
+    36.2,
+    -11.8
    ],
    "MPa": {
-    "along": 9.4,
-    "across": 13.0,
-    "shear": 5.2
+    "along": 7.4,
+    "across": 9.9,
+    "shear": 6.1
    },
-   "moves": 0.81
+   "moves": 0.79
   },
   "baffle_R": {
-   "use": 0.098,
+   "use": 0.132,
    "at": [
-    73.0,
-    7.1,
-    48.4
+    72.6,
+    -7.0,
+    48.3
    ],
    "MPa": {
-    "along": 3.6,
-    "across": 1.7,
-    "shear": 1.2
+    "along": 4.9,
+    "across": 2.1,
+    "shear": 1.3
    },
    "moves": 0.02
   }
