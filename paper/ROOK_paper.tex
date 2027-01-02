@@ -54,7 +54,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{10pt}
 
-\fcolorbox{black!45}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Draft manuscript, 27 December 2026.} Written in the format of HardwareX. Not submitted and not reviewed. The headphones are designed and tested in simulation. No pair has been built yet, so every number about them is calculated, and the table of measurements is still empty. Text in \todo{red brackets} is what the author has to add before submission.}}
+\fcolorbox{black!45}{black!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Draft manuscript, 27 December 2026.} Written in the format of HardwareX. Not submitted and not reviewed. CAD and design are complete and the first prototype is underway. Every number about the headphones is calculated, and the table of measurements is still empty. Text in \todo{red brackets} is what the author has to add before submission.}}
 
 \textbf{Article title}\\
 ROOK: an open-source, 3D-printed over-ear headphone with adjustable clamping force for listening and fit experiments
@@ -69,7 +69,7 @@ Haroon Khalid*
 \todo{email address, and a handle if there is one}
 
 \textbf{Abstract}\\
-ROOK is a closed, wireless over-ear headphone that is designed to be printed, assembled and repaired with hand tools, and all of its design files are open. Two strips of spring steel inside a soft printed mesh press the cups on. A printed tool bends them, so the clamping force can be set between \val{fit.bend.76} and \val{fit.bend.68}~N. This makes the headphone a platform for experiments on fit, where commercial models are closed and their force is fixed. The paper describes the design, parts for about 310 Canadian dollars, the assembly, and a method to judge printed parts before they are built: finite element models that know the direction of the print layers, \val{tol.draws} virtual builds for the fits, and a simple model of the bass. The finite element code reproduces \val{bench.n} cases with known answers within \val{bench.max}\pc{}. Of 16 everyday and rough loads, 15 stay within the strength of the parts, and one reaches it. A fall from 1.2~m damages a hinge or a cup in all eight directions that were tried. Nothing has been measured on a built pair yet. The paper therefore fixes a prediction and a limit for each planned test.
+ROOK is a closed, wireless over-ear headphone that is designed to be printed, assembled and repaired with hand tools, and all of its design files are open. Two strips of spring steel inside a soft printed mesh press the cups on. A printed tool bends them, so the clamping force can be set between \val{fit.bend.76} and \val{fit.bend.68}~N. This makes the headphone a platform for experiments on fit, where commercial models are closed and their force is fixed. The paper describes the design, parts for about 310 Canadian dollars, the assembly, and a method to judge printed parts before they are built: finite element models that know the direction of the print layers, \val{tol.draws} virtual builds for the fits, and a simple model of the bass. The finite element code reproduces \val{bench.n} cases with known answers within \val{bench.max}\pc{}. Of 16 everyday and rough loads, 15 stay within the strength of the parts, and one reaches it. A fall from 1.2~m damages a hinge or a cup in all eight directions that were tried. The measurements on the first pair are still to come. The paper therefore fixes a prediction and a limit for each planned test.
 
 \textbf{Keywords}\\
 audio hardware; fused filament fabrication; finite element analysis; tolerance analysis; drop test; repairability
@@ -309,7 +309,7 @@ Set the hinge screws so that the cups lie flat on the head by themselves. Wear t
 \section{Validation and characterization}
 \label{sec:validation}
 \subsection{Status and strategy}
-No pair has been built yet. This section therefore has two parts that must not be mixed up. The first part, Sections~\ref{sec:methods} and \ref{sec:results}, holds calculated results and the checks of the calculation. The second part, Section~\ref{sec:plan}, is the plan for the measurements. Its predictions and limits were written down before anything was measured, and its column for measured values is empty. The strategy follows the usual order for test plans: ask one question per test, fix the setup, the number of repeats and the limit in advance, vary one thing at a time, report every reading, and state the uncertainty \cite{moffat1988,falco2018}.
+The first pair is still a prototype in the making. This section therefore has two parts that must not be mixed up. The first part, Sections~\ref{sec:methods} and \ref{sec:results}, holds calculated results and the checks of the calculation. The second part, Section~\ref{sec:plan}, is the plan for the measurements. Its predictions and limits were written down before anything was measured, and its column for measured values is empty. The strategy follows the usual order for test plans: ask one question per test, fix the setup, the number of repeats and the limit in advance, vary one thing at a time, report every reading, and state the uncertainty \cite{moffat1988,falco2018}.
 
 \subsection{Methods}
 \label{sec:methods}
@@ -527,7 +527,7 @@ All values are calculated.
 \item Clamping force \val{fit.small.force_N} to \val{fit.large.force_N}~N on these heads, and \val{fit.bend.76} to \val{fit.bend.68}~N on an average head for strips bent to 76 to 68~mm.
 \item Loudest level \val{level.with}~dB, playing time \val{hours.160} to \val{hours.80}~hours.
 \item Holds 30~kg on one cup (\val{use.cup_bag}\pc{} of its strength) and a pull of 80~N at a cup (\val{use.arm_pull}\pc{}).
-\item \textbf{Not built yet.} Fit, force, strength, sound and playing time still have to be measured.
+\item \textbf{Calculated, not measured.} Fit, force, strength, sound and playing time still have to be measured.
 \item \textbf{Not safe in falls.} A hinge can break when the pair falls 10 to 30~cm onto its headband or one cup, and the shell of a cup when it falls about 30~cm onto its lower edge or its upper corner.
 \item \textbf{Heavy.} \val{cad.total}~g, which can influence comfort in long experiments.
 \item \textbf{Data from others.} The strength comes from solid, annealed bars of the filament makers. Real prints with infill, damp filament or a cold nozzle can be much weaker. Ageing, creep and repeated loads are not part of the models.

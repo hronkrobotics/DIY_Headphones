@@ -4,7 +4,7 @@ Bluetooth headphones you 3D print and build at home: 50 mm speakers, soft cushio
 
 ![The headphones](docs/img/readme.webp)
 
-> **Designed and tested on the computer, not built yet.** Fit, strength, weight and loudness are calculated. Some bought parts are drawn from shop photos, so [measure yours](BUILD.md#2-measure-the-parts-you-bought) before you print.
+> **CAD and design complete, initial prototyping underway: 3D printing parts.** Fit, strength, weight and loudness are calculated. Some bought parts are drawn from shop photos, so [measure yours](BUILD.md#2-measure-the-parts-you-bought) before you print.
 
 **[See it in 3D](https://rook.hronk.ca)** · **[Build it](BUILD.md)** · [Parts and price](BOM.md) · [Wiring](WIRING.md) · [Sound](TESTS.md) · [Strength](STRENGTH.md) · [Fits and drawings](TOLERANCES.md) · [Paper (draft)](paper/ROOK_paper.pdf)
 

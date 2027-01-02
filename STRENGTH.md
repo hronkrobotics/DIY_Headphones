@@ -1,6 +1,6 @@
 # Strength tests
 
-ROOK has not been built yet, so a computer did the stretching, twisting and dropping. It took the real shape of every printed part, its plastic, and the direction of its layers, because a print is much weaker across its layers than along them. The method is called finite element analysis, or FEA.
+Before the first pair goes together, a computer did the stretching, twisting and dropping. It took the real shape of every printed part, its plastic, and the direction of its layers, because a print is much weaker across its layers than along them. The method is called finite element analysis, or FEA.
 
 **How to read the numbers.** Every test looks for the spot that works hardest and says how much of its strength it uses there. Up to 100 % the part springs back. Above that it may stay bent or crack at this spot. In the pictures, dark red marks these places. The bending is drawn larger than it is where you would not see it otherwise. The soft mesh carries almost nothing, so it is left out of the calculation and drawn as a thin veil.
 
